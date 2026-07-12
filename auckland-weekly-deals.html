@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RQ2Q5HSWJ6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RQ2Q5HSWJ6');
+</script>
+<meta name="google-site-verification" content="FE30DyvAnx0YsitiBjoCC8reCyqjpTQsUU8T7jPVHko" />
+<title>Local Deals by Day — Devonport, Takapuna &amp; Milford | Weekly Deals, Happy Hours &amp; Events Auckland</title>
+<meta name="description" content="Browse weekly deals, happy hours, quiz nights, sports and events in Devonport, Takapuna and Milford, Auckland — updated every week. Filter by day, suburb and category.">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta property="og:title" content="Local Deals by Day — Devonport, Takapuna &amp; Milford">
+<meta property="og:description" content="Dining, activity and special event deals by weekday for the Devonport, Takapuna and Milford area.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://local-deals-by-day.co.nz">
+<meta property="og:image" content="https://local-deals-by-day.co.nz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://local-deals-by-day.co.nz">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local Deals by Day — Devonport, Takapuna &amp; Milford">
+<meta name="twitter:image" content="https://local-deals-by-day.co.nz/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Local Deals by Day",
+  "url": "https://local-deals-by-day.co.nz",
+  "description": "Weekly deals, happy hours, quiz nights, sports and events in Devonport, Takapuna and Milford, Auckland",
+  "areaServed": [
+    {"@type": "Place", "name": "Devonport, Auckland"},
+    {"@type": "Place", "name": "Takapuna, Auckland"},
+    {"@type": "Place", "name": "Milford, Auckland"}
+  ]
+}
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --ink: #1a2332;
+    --ink-muted: #5a6478;
+    --paper: #fafaf7;
+    --card: #ffffff;
+    --accent: #0e7c7b;
+    --accent-soft: #e6f3f2;
+    --border: #e8e6df;
+    --today: #fff4d6;
+    --today-border: #e6c65c;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .filter-chip { transition: all 0.15s ease; }
+  .filter-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .filter-chip:not(.active):hover { border-color: var(--ink); }
+  .day-section.today { background: var(--today); border-left: 3px solid var(--today-border); }
+  .deal-card { transition: transform 0.1s ease, box-shadow 0.1s ease; }
+  .deal-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,35,50,0.08); }
+  .deal-card.featured {
+    border: 2px solid #c2185b;
+    background: linear-gradient(135deg, #fff5f8, #fff);
+    box-shadow: 0 0 0 3px rgba(194,24,91,0.12), 0 4px 14px rgba(194,24,91,0.18);
+    animation: featurePulse 2.2s ease-in-out infinite;
+  }
+  @keyframes featurePulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(194,24,91,0.12), 0 4px 14px rgba(194,24,91,0.18); }
+    50%      { box-shadow: 0 0 0 6px rgba(194,24,91,0.05), 0 4px 20px rgba(194,24,91,0.32); }
+  }
+  .featured-flag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #c2185b;
+    padding: 2px 8px;
+    border-radius: 4px;
+    animation: featureFlash 1.4s ease-in-out infinite;
+  }
+  @keyframes featureFlash {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.55; }
+  }
+  .cat-badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cat-food         { background: #fef3e2; color: #8a5a1a; }
+  .cat-drinks       { background: #eef0fb; color: #3a4a8a; }
+  .cat-happyhour    { background: #fde8ec; color: #9a2840; }
+  .cat-activity     { background: #e6f0e8; color: #2a6840; }
+  .cat-entertainment{ background: #f0e8f8; color: #5a2880; }
+  .cat-discount     { background: #e8f4e8; color: #1a6030; }
+  .cat-event        { background: #e8f0f8; color: #1a3860; }
+  .cat-sport-football { background: #e6f4ec; color: #1a6535; }
+  .cat-sport-rugby    { background: #f5e8f0; color: #7a1a4a; }
+  .cat-genre-music    { background: #eee8ff; color: #4c1d95; }
+  .conf-tip { position: relative; cursor: default; line-height: 1; }
+  .conf-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 5px);
+    right: 0;
+    background: #1a2332;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 50;
+  }
+  .conf-tip:hover::after { opacity: 1; }
+  /* scroll-padding prevents sticky filter bar from covering section headings */
+  html { scroll-padding-top: 175px; }
+  @media (max-width: 639px) { html { scroll-padding-top: 290px; } }
+  /* mobile filter collapse */
+  #filterRows { overflow: hidden; }
+  #filterRows.collapsed { display: none; }
+  #filterToggle { display: none; }
+  @media (max-width: 639px) { #filterToggle { display: flex; } }
+</style>
+</head>
+<body>
+
+<!-- Info banner -->
+<div class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
+  177 deals across 39 venues &middot; Devonport, Takapuna &amp; Milford &middot; Updated June 2026
+</div>
+
+<!-- Header -->
+<header class="border-b" style="border-color:var(--border);background:var(--card);">
+  <div class="max-w-4xl mx-auto px-4 py-5 flex items-start justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Local Deals, by Day</h1>
+      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Devonport, Takapuna &amp; Milford's recurring specials and events, all in one place.</p>
+      <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> deals &middot; updated weekly</p>
+    </div>
+    <div class="text-right shrink-0 pt-1">
+      <button id="contactBtn" class="text-xs underline" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
+      <div id="contactEmail" style="display:none;" class="text-xs mt-1" style="color:var(--ink-muted);">
+        <a href="mailto:jacobb334@gmail.com" style="color:var(--accent);">jacobb334@gmail.com</a>
+        &middot;
+        <a href="https://www.facebook.com/profile.php?id=61591511104775" target="_blank" rel="noopener" style="color:var(--accent);">Facebook</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky filter bar -->
+<div class="sticky top-0 z-20 border-b backdrop-blur" id="filterBar" style="border-color:var(--border);background:rgba(250,250,247,0.95);">
+  <div class="max-w-4xl mx-auto px-4 py-3 space-y-2">
+
+    <!-- Search bar -->
+    <div class="relative">
+      <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-sm" style="color:var(--ink-muted);">&#128269;</span>
+      <input id="searchInput" type="text" placeholder="Search deals, venues, happy hours, rugby…"
+        class="w-full pl-8 pr-8 py-1.5 rounded-full text-sm border"
+        style="border-color:var(--border);background:var(--card);color:var(--ink);outline:none;">
+      <button id="searchClear" style="display:none;position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--ink-muted);font-size:1rem;line-height:1;">&#x2715;</button>
+    </div>
+
+    <!-- Suburb selector — primary entry point (prominent, always visible) -->
+    <div class="rounded-lg border px-3 py-2.5" style="border-color:#a7f3d0;background:#ecfdf5;">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="text-sm font-bold flex items-center gap-1.5" style="color:var(--ink);">
+          <span>&#128205;</span> Select your suburb/s
+        </span>
+        <button id="filterToggle" class="items-center gap-1 text-xs font-medium px-3 py-1 rounded-full border shrink-0"
+                style="border-color:var(--border);color:var(--ink-muted);background:var(--card);">
+          More filters <span id="filterToggleIcon">▾</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Devonport" style="border-color:var(--border);">Devonport</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Takapuna"  style="border-color:var(--border);">Takapuna</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Milford"   style="border-color:var(--border);">Milford</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Hauraki/Bayswater"   style="border-color:var(--border);">Hauraki/Bayswater</button>
+      </div>
+      <p class="text-xs mt-2" style="color:var(--ink-muted);">All areas selected by default &mdash; tap to focus on yours, then scroll down for deals &amp; events.</p>
+    </div>
+
+    <!-- Seniors quick filter — one tap, always visible (seniors don't need to open More filters) -->
+    <div class="flex items-center gap-2 flex-wrap rounded-lg border px-3 py-2" style="border-color:#f0d9a8;background:#fffaf0;">
+      <button id="seniorsQuick" class="filter-chip px-3 py-1.5 rounded-full text-sm font-semibold border" style="border-color:var(--border);">Show senior discounts only</button>
+      <button id="seniorsQuickClear" type="button" class="px-3 py-1.5 rounded-full text-sm border" style="display:none;border-color:var(--border);color:var(--ink-muted);background:var(--card);">&#x2715; Show all deals</button>
+    </div>
+
+    <!-- Collapsible filter rows — hidden on mobile by default, always visible on sm+ -->
+    <div id="filterRows" class="space-y-2 collapsed">
+
+      <!-- Day -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold uppercase tracking-wider shrink-0" style="color:var(--ink-muted);width:4.5rem;">Day</span>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-day="all"       style="border-color:var(--border);">All</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Monday"    style="border-color:var(--border);">Mon</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Tuesday"   style="border-color:var(--border);">Tue</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Wednesday" style="border-color:var(--border);">Wed</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Thursday"  style="border-color:var(--border);">Thu</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Friday"    style="border-color:var(--border);">Fri</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Saturday"  style="border-color:var(--border);">Sat</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-day="Sunday"    style="border-color:var(--border);">Sun</button>
+      </div>
+
+      <!-- Category -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-semibold uppercase tracking-wider shrink-0" style="color:var(--ink-muted);width:4.5rem;">Category</span>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="food"          style="border-color:var(--border);">Food</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="drinks"        style="border-color:var(--border);">Drinks</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="happyhour"     style="border-color:var(--border);">Happy Hour</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="activity"      style="border-color:var(--border);">Activity</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="entertainment" style="border-color:var(--border);">Entertainment</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-category="discount"      style="border-color:var(--border);">Discount</button>
+      </div>
+
+      <!-- Venue type + Confidence (same row) -->
+      <div class="flex items-center gap-x-6 gap-y-2 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold uppercase tracking-wider shrink-0" style="color:var(--ink-muted);width:4.5rem;">Venue</span>
+          <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-chain="all"        style="border-color:var(--border);">All</button>
+          <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-chain="standalone" style="border-color:var(--border);">Standalone</button>
+          <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-chain="chain"      style="border-color:var(--border);">Chain</button>
+          <span class="text-xs select-none" style="color:var(--border);">|</span>
+          <button class="filter-chip        px-3 py-1 rounded-full text-sm border" id="takeawayToggle"     style="border-color:var(--border);">Takeaways</button>
+          <button class="filter-chip active px-3 py-1 rounded-full text-sm border" id="dailyToggle"        style="border-color:var(--border);">Every Day</button>
+          <button class="filter-chip active px-3 py-1 rounded-full text-sm border" id="sportsToggle"       style="border-color:var(--border);">Sports</button>
+          <button class="filter-chip active px-3 py-1 rounded-full text-sm border" id="worldCupToggle"     style="border-color:var(--border);">World Cup</button>
+          <span class="text-xs select-none" style="color:var(--border);">|</span>
+          <button class="filter-chip        px-3 py-1 rounded-full text-sm border" id="seniorsToggle"      style="border-color:var(--border);">Seniors Discounts</button>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold uppercase tracking-wider shrink-0" style="color:var(--ink-muted);">Confidence</span>
+          <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-confidence="all"  style="border-color:var(--border);">All</button>
+          <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-confidence="high" style="border-color:var(--border);">High only</button>
+        </div>
+      </div>
+
+    </div><!-- /filterRows -->
+  </div>
+</div>
+
+<!-- Week view -->
+<main class="max-w-4xl mx-auto px-4 py-6" id="weekView"></main>
+
+<!-- Upcoming: one-off deals (future) + special events -->
+<section class="max-w-4xl mx-auto px-4 pt-2 pb-8" id="upcomingSection" style="display:none;">
+  <div class="border-t pt-6" style="border-color:var(--border);">
+    <div class="flex items-baseline gap-3 mb-1">
+      <h2 class="text-xl font-semibold tracking-tight">Upcoming Events</h2>
+      <span class="text-xs" style="color:var(--ink-muted);">one-off &amp; seasonal</span>
+    </div>
+    <p class="text-sm mb-4" style="color:var(--ink-muted);">Not this week, but worth keeping an eye on.</p>
+    <div id="upcomingList"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs" style="color:var(--ink-muted);">
+  <p>Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.</p>
+  <p class="mt-1">Local Deals, by Day &middot; Devonport, Takapuna &amp; Milford</p>
+</footer>
+
+<script>
+// ---------- DATA ----------
+let DEALS = [];
+let SPECIAL_EVENTS = [];
+let VENUES_MAP = {}; // venue name → venue record
+
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const CAT_LABELS = {
+  food: "Food",
+  drinks: "Drinks",
+  happyhour: "Happy Hour",
+  activity: "Activity",
+  entertainment: "Entertainment",
+  discount: "Discount"
+};
+
+// ---------- FILTER STATE ----------
+const SUBURB_ORDER       = ["Devonport","Takapuna","Milford","Hauraki/Bayswater"];
+const selectedSuburbs    = new Set(["Devonport","Takapuna","Milford","Hauraki/Bayswater"]);
+const selectedCategories = new Set(Object.keys(CAT_LABELS));
+let selectedDay       = "all";   // "all" or a DAYS string
+let chainFilter       = "all";   // "all" | "standalone" | "chain"
+let confidenceFilter  = "all";   // "all" | "high"
+let showTakeaways     = false;   // takeaway venues hidden by default
+let showDailyDeals    = true;    // deals that run every day of the week
+let showSports        = true;    // sports events shown by default
+let showWorldCup      = true;    // World Cup NZ games shown by default (own toggle)
+let showSeniorsOnly   = false;   // when true, show only deals with seniors discounts
+let searchQuery       = "";      // live search string
+let DAILY_DEAL_KEYS   = new Set(); // populated after data load
+
+// ---------- CURRENT WEEK ----------
+// Compute Mon–Sun dates for the current week once on load.
+function computeWeekDates() {
+  const today = new Date();
+  const dow = today.getDay(); // 0=Sun
+  const daysSinceMonday = dow === 0 ? 6 : dow - 1;
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(today);
+    d.setDate(today.getDate() - daysSinceMonday + i);
+    const mm   = String(d.getMonth() + 1).padStart(2, "0");
+    const dd   = String(d.getDate()).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return {
+      dayName:  d.toLocaleDateString("en-NZ", { weekday: "long" }),
+      monthDay: `${mm}-${dd}`,
+      iso:      `${yyyy}-${mm}-${dd}`
+    };
+  });
+}
+const WEEK_DATES   = computeWeekDates();
+const WEEK_ISO_SET = new Set(WEEK_DATES.map(w => w.iso));
+const WEEK_START   = WEEK_DATES[0].iso;
+const TODAY_ISO    = (() => {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+})();
+
+// A deal or event can carry an `active_from` ISO date (e.g. a seasonal deal that
+// only starts later). Until that date arrives it is hidden from the site
+// entirely; on/after the date it appears automatically. No date = always active.
+function isActiveNow(record) {
+  return !record.active_from || record.active_from <= TODAY_ISO;
+}
+
+function todayName() {
+  return new Date().toLocaleDateString("en-NZ", { weekday: "long" });
+}
+
+// ---------- DATA LOAD ----------
+async function loadData() {
+  try {
+    const r = await fetch("deals.json", { cache: "no-cache" });
+    if (r.ok) DEALS = (await r.json()).filter(isActiveNow);
+  } catch (e) {}
+  try {
+    const r = await fetch("special_events.json", { cache: "no-cache" });
+    if (r.ok) SPECIAL_EVENTS = (await r.json()).filter(isActiveNow);
+  } catch (e) {}
+  try {
+    const r = await fetch("venues.json", { cache: "no-cache" });
+    if (r.ok) {
+      const venues = await r.json();
+      VENUES_MAP = {};
+      venues.forEach(v => { VENUES_MAP[v.venue] = v; });
+    }
+  } catch (e) {}
+}
+
+// ---------- DEAL TYPE HELPERS ----------
+
+// Does this deal appear on `dayName` in the current week view?
+function dealAppliesToDay(deal, dayName) {
+  const type = deal.type || "weekly";
+  if (type === "weekly") {
+    if (!deal.day) return true; // null day = runs every day
+    return deal.day === dayName;
+  }
+  if (type === "annual") {
+    // month_day = "MM-DD"; show if current week contains that date and it falls on dayName
+    if (!deal.month_day) return false;
+    return WEEK_DATES.some(w => w.dayName === dayName && w.monthDay === deal.month_day);
+  }
+  if (type === "one-off") {
+    if (!deal.date) return false;
+    return WEEK_DATES.some(w => w.dayName === dayName && w.iso === deal.date);
+  }
+  return false;
+}
+
+// Is this a one-off deal that's upcoming but NOT in the current week?
+function isUpcomingDeal(deal) {
+  if ((deal.type || "weekly") !== "one-off") return false;
+  if (!deal.date) return false;
+  return !WEEK_ISO_SET.has(deal.date) && deal.date >= WEEK_START;
+}
+
+// ---------- SEARCH ----------
+// Maps common search terms to category/sport/fields for generous matching
+const SEARCH_ALIASES = {
+  'happy hour': 'happyhour', 'happyhour': 'happyhour', 'hh': 'happyhour',
+  'rugby': 'Rugby Union', 'rugby union': 'Rugby Union', 'npc': 'Rugby Union',
+  'football': 'Football', 'soccer': 'Football', 'nsu': 'Football',
+  'quiz': 'activity', 'trivia': 'activity',
+  'food': 'food', 'drink': 'drinks', 'drinks': 'drinks',
+  'event': 'entertainment', 'live music': 'entertainment',
+  'discount': 'discount', 'deal': '',
+};
+
+function matchesSearch(item) {
+  if (!searchQuery) return true;
+  const q = searchQuery.toLowerCase().trim();
+  // Expand aliases
+  const alias = SEARCH_ALIASES[q];
+  // Fields to search across
+  const haystack = [
+    item.title, item.desc, item.venue, item.suburb,
+    item.category, item.sport, item.day,
+    CAT_LABELS[item.category] || '',
+    item.sport || '',
+  ].filter(Boolean).join(' ').toLowerCase();
+
+  // Direct substring match (generous — partial words work)
+  if (haystack.includes(q)) return true;
+  // Alias match
+  if (alias && haystack.includes(alias.toLowerCase())) return true;
+  // Match each word of multi-word query separately (AND logic)
+  const words = q.split(/\s+/).filter(w => w.length > 1);
+  if (words.length > 1 && words.every(w => haystack.includes(w))) return true;
+  return false;
+}
+
+// ---------- SORT HELPERS ----------
+const CAT_ORDER_NORMAL = { food: 0, entertainment: 1, discount: 2, drinks: 3, happyhour: 4 };
+const CAT_ORDER_DAILY  = { happyhour: 0, food: 1, entertainment: 2, discount: 3, drinks: 4 };
+function sortDeals(deals) {
+  return [...deals].sort((a, b) => {
+    const aDaily = DAILY_DEAL_KEYS.has(a.venue + '||' + a.title) ? 1 : 0;
+    const bDaily = DAILY_DEAL_KEYS.has(b.venue + '||' + b.title) ? 1 : 0;
+    if (aDaily !== bDaily) return aDaily - bDaily;
+    const order = aDaily ? CAT_ORDER_DAILY : CAT_ORDER_NORMAL;
+    return (order[a.category] ?? 3) - (order[b.category] ?? 3);
+  });
+}
+function sortRugbyFirst(events) {
+  const rank = ev => ev.featured ? -1 : ev.world_cup ? 0 : (ev.sport === 'Rugby Union' ? 1 : 2);
+  return [...events].sort((a, b) => rank(a) - rank(b));
+}
+
+// Group events that represent the same fixture (same title + date) shown at
+// multiple venues into a single listing per suburb (e.g. a World Cup game
+// screened at several Devonport bars becomes one card listing all of them).
+function groupEvents(events) {
+  const groups = [];
+  const index = new Map();
+  events.forEach(ev => {
+    const key = `${ev.title}||${ev.date}`;
+    if (index.has(key)) {
+      groups[index.get(key)].venues.push(ev.venue);
+    } else {
+      index.set(key, groups.length);
+      groups.push({ ...ev, venues: [ev.venue] });
+    }
+  });
+  return groups;
+}
+
+// ---------- FILTER ----------
+function dealPassesFilters(deal) {
+  if (!selectedSuburbs.has(deal.suburb)) return false;
+  if (!selectedCategories.has(deal.category)) return false;
+  if (confidenceFilter === "high" && deal.confidence !== "high") return false;
+  const venueRecord = VENUES_MAP[deal.venue];
+  if (venueRecord && (venueRecord.status === "closed" || venueRecord.status === "ghost")) return false;
+  const isTakeaway = venueRecord && venueRecord.category_hint === "takeaway";
+  if (isTakeaway && !showTakeaways) return false;
+  if (!showDailyDeals && DAILY_DEAL_KEYS.has(deal.venue + '||' + deal.title)) return false;
+  if (showSeniorsOnly && !deal.seniors) return false;
+  if (chainFilter !== "all") {
+    const v = VENUES_MAP[deal.venue];
+    const isChain = v ? !!v.is_chain : false;
+    if (chainFilter === "chain"      && !isChain) return false;
+    if (chainFilter === "standalone" &&  isChain) return false;
+  }
+  if (!matchesSearch(deal)) return false;
+  return true;
+}
+
+// ---------- RENDER ----------
+function render() {
+  const today = todayName();
+  const view  = document.getElementById("weekView");
+
+  const filtered = DEALS.filter(dealPassesFilters);
+  document.getElementById("dealCount").textContent = filtered.length;
+
+  if (selectedSuburbs.size === 0) {
+    view.innerHTML = `<div class="text-center py-16" style="color:var(--ink-muted);">Select at least one suburb to see deals.</div>`;
+    renderUpcoming(filtered);
+    return;
+  }
+
+  // Weekly view: deals that apply to a day in the current week (weekly + annual + one-off in week)
+  const weekDeals     = filtered.filter(d => !isUpcomingDeal(d));
+  const upcomingDeals = filtered.filter(isUpcomingDeal);
+
+  // Day order: today first (or just the selected day)
+  const todayIdx   = DAYS.indexOf(today);
+  const orderedAll = todayIdx >= 0
+    ? [...DAYS.slice(todayIdx), ...DAYS.slice(0, todayIdx)]
+    : DAYS;
+  const daysToShow = selectedDay === "all" ? orderedAll : [selectedDay];
+
+  view.innerHTML = daysToShow.map(day => {
+    const dayDeals  = weekDeals.filter(d => dealAppliesToDay(d, day));
+    // Special events that fall on this day in the current week
+    const dayEvents = showSeniorsOnly ? [] : SPECIAL_EVENTS.filter(ev =>
+      ev.date && WEEK_DATES.some(w => w.dayName === day && w.iso === ev.date)
+      && selectedSuburbs.has(ev.suburb)
+      && (ev.category !== 'sport' || (ev.world_cup ? showWorldCup : showSports))
+      && matchesSearch(ev)
+    );
+    const totalItems = dayDeals.length + dayEvents.length;
+    const isToday = day === today;
+
+    return `
+      <section class="day-section ${isToday ? "today" : ""} rounded-lg mb-4 overflow-hidden"
+               style="${isToday ? "" : "background:transparent;"}">
+        <div class="flex items-baseline gap-3 px-4 pt-4 pb-2">
+          <h2 class="text-lg font-semibold">${day}</h2>
+          ${isToday ? `<span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
+                            style="background:var(--today-border);color:#6b4e00;">Today</span>` : ""}
+          <span class="text-xs ml-auto" style="color:var(--ink-muted);">
+            ${totalItems} deal${totalItems === 1 ? "" : "s"}
+          </span>
+        </div>
+        <div class="px-4 pb-4 space-y-2">
+          ${totalItems === 0
+            ? `<div class="text-sm italic py-3" style="color:var(--ink-muted);">Nothing on ${day} matching your filters.</div>`
+            : (() => {
+                const activeSuburbs = SUBURB_ORDER.filter(s => selectedSuburbs.has(s));
+                let cards;
+                if (activeSuburbs.length > 1) {
+                  const subLabel = s => `<div class="text-xs font-semibold uppercase tracking-wider pt-1 pb-0.5" style="color:var(--ink-muted);">${s}</div>`;
+                  const splitDeals = (deals, events) => {
+                    const food = deals.filter(d => d.category === 'food');
+                    const rest = deals.filter(d => d.category !== 'food');
+                    const featuredEvents = events.filter(e => e.featured);
+                    const normalEvents   = events.filter(e => !e.featured);
+                    return [...featuredEvents.map(renderEventCard), ...food.map(renderCard), ...normalEvents.map(renderEventCard), ...rest.map(renderCard)];
+                  };
+                  cards = activeSuburbs.flatMap(suburb => {
+                    const sDeals  = sortDeals(dayDeals.filter(d => d.suburb === suburb));
+                    const sEvents = sortRugbyFirst(groupEvents(dayEvents.filter(e => e.suburb === suburb)));
+                    return (sEvents.length || sDeals.length) ? [subLabel(suburb), ...splitDeals(sDeals, sEvents)] : [];
+                  });
+                } else {
+                  const food = sortDeals(dayDeals).filter(d => d.category === 'food');
+                  const rest = sortDeals(dayDeals).filter(d => d.category !== 'food');
+                  const events = sortRugbyFirst(groupEvents(dayEvents));
+                  const featuredEvents = events.filter(e => e.featured);
+                  const normalEvents   = events.filter(e => !e.featured);
+                  cards = [...featuredEvents.map(renderEventCard), ...food.map(renderCard), ...normalEvents.map(renderEventCard), ...rest.map(renderCard)];
+                }
+                return cards.join("");
+              })()
+          }
+        </div>
+      </section>`;
+  }).join("");
+
+  renderUpcoming(upcomingDeals);
+}
+
+function renderCard(d) {
+  const timeStr = d.start && d.end ? `${formatTime(d.start)} – ${formatTime(d.end)}`
+                : d.start          ? `from ${formatTime(d.start)}`
+                : "";
+  const catLabel  = CAT_LABELS[d.category] || d.category;
+  const sourceUrl = d.source_url || "#";
+  const isMedium  = d.confidence && d.confidence !== "high";
+  const confTip   = isMedium
+    ? `Unverified — confirm with venue before visiting`
+    : `Verified — confirmed from venue's own channel`;
+  const confIcon  = `<span class="conf-tip text-xs select-none"
+    style="color:${isMedium ? '#d97706' : '#c0c8d4'};"
+    data-tip="${confTip}">ⓘ</span>`;
+  const dateTag = (d.type === "one-off" && d.date)
+    ? `<span>&#128197; ${formatEventDate(d.date)}</span>`
+    : "";
+
+  const venue = VENUES_MAP[d.venue] || {};
+  const venueName = venue.google_maps_url
+    ? `<a href="${venue.google_maps_url}" target="_blank" rel="noopener"
+          style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${d.venue}</a>`
+    : d.venue;
+  const ratingBadge = venue.google_rating
+    ? `<span class="text-xs font-medium" style="color:#b45309;">&#9733; ${venue.google_rating}</span>`
+    : "";
+
+  return `
+    <article class="deal-card rounded-lg p-3 border" style="background:var(--card);border-color:var(--border);">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-start gap-2 mb-1">
+          <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
+            <span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catLabel}</span>
+            ${d.seniors ? `<span class="cat-badge px-2 py-0.5 rounded" style="background:var(--accent-soft, #e0e7ff);color:var(--accent, #4338ca);">Seniors</span>` : ""}
+            <span class="text-xs" style="color:var(--ink-muted);">${venueName} &middot; ${d.suburb} ${ratingBadge}</span>
+          </div>
+          ${confIcon}
+        </div>
+        <h3 class="font-semibold text-[15px] leading-snug">${d.title}</h3>
+        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${d.desc}</p>
+        <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
+          ${dateTag}
+          ${timeStr ? `<span>&#128336; ${timeStr}</span>` : ""}
+          ${d.verified_date ? `<span>&middot; verified ${d.verified_date}</span>` : ""}
+          <a href="${sourceUrl}" target="_blank" rel="noopener"
+             class="ml-auto underline" style="color:var(--accent);">source</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function sportBadge(ev) {
+  if (ev.world_cup) return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">&#127942; World Cup</span>`;
+  if (ev.sport === 'Rugby Union') return `<span class="cat-badge cat-sport-rugby px-2 py-0.5 rounded">Rugby Union</span>`;
+  if (ev.sport === 'Football')   return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">Football</span>`;
+  if (ev.genre) return `<span class="cat-badge cat-genre-music px-2 py-0.5 rounded">&#9835; ${ev.genre}</span>`;
+  return `<span class="cat-badge cat-event px-2 py-0.5 rounded">Event</span>`;
+}
+
+function renderEventCard(ev) {
+  const dateStr = ev.date ? formatEventDate(ev.date) : "Recurring / seasonal";
+  const timeStr = ev.start ? `&#128336; from ${formatTime(ev.start)}` : "";
+  const confBadge = ev.confidence && ev.confidence !== 'high'
+    ? `<span class="text-xs" style="color:#d97706;">&#9432; Unverified</span>` : "";
+  const venueLabel = ev.venues && ev.venues.length > 1
+    ? `${ev.venues.length} venues: ${ev.venues.join(', ')}`
+    : ev.venue;
+  return `
+    <article class="deal-card rounded-lg p-3 border mb-2 ${ev.featured ? "featured" : ""}" style="background:var(--card);border-color:var(--border);">
+      <div class="flex items-center gap-2 flex-wrap mb-1">
+        ${ev.featured ? `<span class="featured-flag">${ev.featured_label || "&#127942; Featured"}</span>` : ""}
+        ${sportBadge(ev)}
+        <span class="text-xs" style="color:var(--ink-muted);">${venueLabel} &middot; ${ev.suburb}</span>
+        ${confBadge}
+      </div>
+      <h4 class="font-semibold ${ev.featured ? "text-[17px]" : "text-[15px]"} leading-snug">${ev.title}</h4>
+      <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${ev.desc}</p>
+      <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
+        <span>&#128197; ${dateStr}</span>
+        ${timeStr ? `<span>${timeStr}</span>` : ""}
+        ${ev.teamsheet_url
+          ? `<a href="${ev.teamsheet_url}" target="_blank" rel="noopener"
+                class="ml-auto underline font-semibold" style="color:#c2185b;">&#128203; Team Sheets</a>`
+          : ""}
+        ${ev.source_url
+          ? `<a href="${ev.source_url}" target="_blank" rel="noopener"
+                class="${ev.teamsheet_url ? "" : "ml-auto"} underline" style="color:var(--accent);">source</a>`
+          : ""}
+      </div>
+    </article>`;
+}
+
+function renderUpcoming(upcomingDeals) {
+  const section = document.getElementById("upcomingSection");
+  const list    = document.getElementById("upcomingList");
+
+  // Merge upcoming one-off deals + future/undated special events
+  const items = upcomingDeals.map(d => ({ ...d, _kind: "deal" }));
+
+  // Seniors-only view shows just senior discounts — special events aren't discounts.
+  if (!showSeniorsOnly) SPECIAL_EVENTS.forEach(ev => {
+    if (!selectedSuburbs.has(ev.suburb)) return;
+    if (ev.category === 'sport' && !(ev.world_cup ? showWorldCup : showSports)) return;
+    if (!matchesSearch(ev)) return;
+    // Include if upcoming (future date) or undated/recurring
+    if (!ev.date || ev.date >= WEEK_START) {
+      // Exclude events already shown in the week view
+      if (!ev.date || !WEEK_ISO_SET.has(ev.date)) {
+        items.push({ ...ev, _kind: "event" });
+      }
+    }
+  });
+
+  if (!items.length) { section.style.display = "none"; return; }
+
+  // Sort by date ascending (undated last)
+  items.sort((a, b) => {
+    const da = a.date || "z";
+    const db = b.date || "z";
+    return da < db ? -1 : da > db ? 1 : 0;
+  });
+
+  section.style.display = "";
+  list.innerHTML = items.map(item =>
+    item._kind === "deal" ? renderCard(item) : renderEventCard(item)
+  ).join("");
+}
+
+// ---------- UTILS ----------
+function formatTime(t) {
+  if (!t) return "";
+  const [h, m] = t.split(":").map(Number);
+  const period = h >= 12 ? "pm" : "am";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return m === 0 ? `${h12}${period}` : `${h12}:${String(m).padStart(2,"0")}${period}`;
+}
+
+function formatEventDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString("en-NZ", { day:"numeric", month:"short", year:"numeric" });
+}
+
+// ---------- INTERACTIONS ----------
+
+// Suburbs (toggle)
+document.querySelectorAll("[data-suburb]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const s = btn.dataset.suburb;
+    selectedSuburbs.has(s) ? selectedSuburbs.delete(s) : selectedSuburbs.add(s);
+    btn.classList.toggle("active", selectedSuburbs.has(s));
+    render();
+  });
+});
+
+// Day (radio)
+document.querySelectorAll("[data-day]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedDay = btn.dataset.day;
+    document.querySelectorAll("[data-day]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+// Categories (toggle)
+document.querySelectorAll("[data-category]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const c = btn.dataset.category;
+    selectedCategories.has(c) ? selectedCategories.delete(c) : selectedCategories.add(c);
+    btn.classList.toggle("active", selectedCategories.has(c));
+    render();
+  });
+});
+
+// Chain (radio)
+document.querySelectorAll("[data-chain]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    chainFilter = btn.dataset.chain;
+    document.querySelectorAll("[data-chain]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+// Takeaway toggle
+document.getElementById("takeawayToggle").addEventListener("click", function() {
+  showTakeaways = !showTakeaways;
+  this.classList.toggle("active", showTakeaways);
+  render();
+});
+
+// Every Day toggle
+document.getElementById("dailyToggle").addEventListener("click", function() {
+  showDailyDeals = !showDailyDeals;
+  this.classList.toggle("active", showDailyDeals);
+  render();
+});
+
+// Sports toggle
+document.getElementById("sportsToggle").addEventListener("click", function() {
+  showSports = !showSports;
+  this.classList.toggle("active", showSports);
+  render();
+});
+
+// World Cup toggle
+document.getElementById("worldCupToggle").addEventListener("click", function() {
+  showWorldCup = !showWorldCup;
+  this.classList.toggle("active", showWorldCup);
+  render();
+});
+
+// Seniors discounts — the prominent quick button, the advanced-row chip, and the
+// "show all" clear button all drive one shared state so they stay in sync.
+function setSeniorsOnly(on) {
+  showSeniorsOnly = on;
+  document.getElementById("seniorsToggle").classList.toggle("active", on);
+  const quick = document.getElementById("seniorsQuick");
+  quick.classList.toggle("active", on);
+  quick.textContent = on ? "Showing senior discounts" : "Show senior discounts only";
+  document.getElementById("seniorsQuickClear").style.display = on ? "inline-flex" : "none";
+  render();
+}
+document.getElementById("seniorsToggle").addEventListener("click", () => setSeniorsOnly(!showSeniorsOnly));
+document.getElementById("seniorsQuick").addEventListener("click", () => setSeniorsOnly(!showSeniorsOnly));
+document.getElementById("seniorsQuickClear").addEventListener("click", () => setSeniorsOnly(false));
+
+// Confidence (radio)
+document.querySelectorAll("[data-confidence]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    confidenceFilter = btn.dataset.confidence;
+    document.querySelectorAll("[data-confidence]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+});
+
+// ---------- SEARCH ----------
+(function() {
+  const input = document.getElementById("searchInput");
+  const clear = document.getElementById("searchClear");
+  input.addEventListener("input", () => {
+    searchQuery = input.value;
+    clear.style.display = searchQuery ? "block" : "none";
+    render();
+  });
+  clear.addEventListener("click", () => {
+    searchQuery = "";
+    input.value = "";
+    clear.style.display = "none";
+    render();
+  });
+})();
+
+// ---------- CONTACT REVEAL ----------
+document.getElementById("contactBtn").addEventListener("click", function() {
+  const el = document.getElementById("contactEmail");
+  el.style.display = el.style.display === "none" ? "inline" : "none";
+});
+
+// ---------- MOBILE FILTER TOGGLE ----------
+(function() {
+  const toggle = document.getElementById("filterToggle");
+  const rows   = document.getElementById("filterRows");
+  const icon   = document.getElementById("filterToggleIcon");
+  if (!toggle || !rows) return;
+
+  // On sm+ screens, always show filter rows regardless of collapsed state
+  function applyCollapse() {
+    const isMobile = window.innerWidth < 640;
+    if (!isMobile) {
+      rows.classList.remove("collapsed");
+    }
+  }
+  applyCollapse();
+  window.addEventListener("resize", applyCollapse);
+
+  toggle.addEventListener("click", () => {
+    const isCollapsed = rows.classList.toggle("collapsed");
+    icon.textContent = isCollapsed ? "▾" : "▴";
+  });
+
+  // Update scroll-padding-top to match the actual filter bar height
+  function updateScrollPadding() {
+    const bar = document.getElementById("filterBar");
+    if (bar) document.documentElement.style.scrollPaddingTop = bar.offsetHeight + "px";
+  }
+  // Update after any interaction that might change bar height
+  document.getElementById("filterBar").addEventListener("click", () => setTimeout(updateScrollPadding, 50));
+  window.addEventListener("resize", updateScrollPadding);
+  setTimeout(updateScrollPadding, 100);
+})();
+
+// ---------- BOOT ----------
+render(); // renders empty state instantly
+loadData().then(() => {
+  // Compute which deals run all 7 days (same venue + title on Mon–Sun)
+  const dayMap = {};
+  DEALS.forEach(d => {
+    const t = d.type || 'weekly';
+    if (t === 'weekly' && d.day) {
+      const key = d.venue + '||' + d.title;
+      if (!dayMap[key]) dayMap[key] = new Set();
+      dayMap[key].add(d.day);
+    }
+  });
+  Object.entries(dayMap).forEach(([key, days]) => {
+    if (days.size === 7 && DAYS.every(day => days.has(day))) DAILY_DEAL_KEYS.add(key);
+  });
+  // null-day weekly deals are inherently daily
+  DEALS.forEach(d => {
+    const t = d.type || 'weekly';
+    if (t === 'weekly' && !d.day) DAILY_DEAL_KEYS.add(d.venue + '||' + d.title);
+  });
+  render();
+}); // re-renders once data is loaded
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "97ee4d19f6544d718992a71f376c9ea0"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>

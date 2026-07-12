@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://local-deals-by-day.co.nz/sitemap.xml
