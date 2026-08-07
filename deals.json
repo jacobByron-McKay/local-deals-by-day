@@ -90,7 +90,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Tuesday",
@@ -105,7 +105,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Monday",
@@ -120,7 +120,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Tuesday",
@@ -135,7 +135,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Wednesday",
@@ -150,7 +150,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Thursday",
@@ -165,7 +165,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Sunday",
@@ -465,7 +465,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Monday",
@@ -480,7 +480,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Tuesday",
@@ -495,7 +495,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Wednesday",
@@ -510,7 +510,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Thursday",
@@ -525,7 +525,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Friday",
@@ -540,7 +540,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Saturday",
@@ -555,7 +555,7 @@
     "confidence": "high"
   },
   {
-    "venue": "The Esplanade Hotel",
+    "venue": "The Esplanade Hotel (Bar & Grill)",
     "suburb": "Devonport",
     "address": "1 Victoria Road, Devonport",
     "day": "Sunday",
@@ -645,7 +645,7 @@
     "confidence": "medium"
   },
   {
-    "venue": "Florrie McGreal's Irish Pub",
+    "venue": "Florrie McGreals Irish Pub",
     "suburb": "Takapuna",
     "address": "138 Hurstmere Road, Takapuna",
     "day": "Tuesday",
@@ -660,7 +660,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Florrie McGreal's Irish Pub",
+    "venue": "Florrie McGreals Irish Pub",
     "suburb": "Takapuna",
     "address": "138 Hurstmere Road, Takapuna",
     "day": "Sunday",
@@ -781,7 +781,7 @@
     "seniors": true
   },
   {
-    "venue": "Takapuna Beachside Cinemas (formerly Berkeley Cinemas)",
+    "venue": "Takapuna Beachside Cinemas (Berkeley)",
     "suburb": "Takapuna",
     "address": "32-34 Anzac Street, Takapuna, Auckland",
     "day": "Wednesday",
@@ -796,7 +796,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Nicolino Restaurant & Bar",
+    "venue": "Nicolino Restaurant & Cube Bar",
     "suburb": "Devonport",
     "address": "103 Victoria Road, Devonport, Auckland",
     "day": "Thursday",
@@ -2971,7 +2971,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Monday",
@@ -2989,7 +2989,7 @@
     "confidence": "medium"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Tuesday",
@@ -3007,7 +3007,7 @@
     "confidence": "medium"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Wednesday",
@@ -3025,7 +3025,7 @@
     "confidence": "medium"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Thursday",
@@ -3043,7 +3043,7 @@
     "confidence": "medium"
   },
   {
-    "venue": "Takapuna Bar",
+    "venue": "The Takapuna Bar",
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Friday",
@@ -3547,7 +3547,7 @@
     "confidence": "high"
   },
   {
-    "venue": "Botticelli Restaurant and Wine Bar",
+    "venue": "Botticelli",
     "suburb": "Takapuna",
     "address": "8 Anzac Street, Takapuna",
     "day": null,

@@ -51,9 +51,26 @@
     --accent: #0e7c7b;
     --accent-soft: #e6f3f2;
     --border: #e8e6df;
+    /* Deliberately darker than --border. A listing card is white on near-white paper,
+       so a hairline --border edge was invisible and the gap between two cards read as
+       ordinary line spacing - a visitor misread a deal as belonging to the venue named
+       in the NEXT card (reported on Facebook, 26 Jul 2026). --border stays as-is for
+       chips, rules and inputs. */
+    --card-edge: #cfc8b8;
     --today: #fff4d6;
     --today-border: #e6c65c;
   }
+  /* Community Action cards */
+  .ca-card { background: var(--card); border: 1px solid #a7d3cf; }
+  .ca-flag {
+    font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px;
+  }
+  .ca-btn {
+    display: inline-block; background: var(--accent); color: #fff; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 12px;
+  }
+  .ca-btn:hover { filter: brightness(1.08); }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     background: var(--paper);
@@ -63,7 +80,9 @@
   .filter-chip.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .filter-chip:not(.active):hover { border-color: var(--ink); }
   .day-section.today { background: var(--today); border-left: 3px solid var(--today-border); }
-  .deal-card { transition: transform 0.1s ease, box-shadow 0.1s ease; }
+  /* One listing = one clearly bounded block. The resting shadow lifts the card off the paper
+     so where a listing starts and stops is obvious without a separator rule between them. */
+  .deal-card { transition: transform 0.1s ease, box-shadow 0.1s ease; box-shadow: 0 1px 2px rgba(22,38,58,0.06); }
   .deal-card:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,35,50,0.08); }
   .deal-card.featured {
     border: 2px solid #c2185b;
@@ -127,15 +146,267 @@
   /* mobile filter collapse */
   #filterRows { overflow: hidden; }
   #filterRows.collapsed { display: none; }
+  /* Bottom-right "Close filters". With every section open the panel runs past a
+     phone screen, so the dismiss control belongs where you finish reading it
+     rather than back up at the top of the suburb box. Mobile only, like #filterToggle. */
+  .filter-close-row { display: none; justify-content: flex-end; padding-top: 0.35rem; }
+  @media (max-width: 639px) { .filter-close-row { display: flex; } }
+  #filterCloseBtn {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.875rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    padding: 0.5rem 0.9rem; border-radius: 9999px; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  #filterCloseBtn .x { font-size: 1.25em; font-weight: 800; line-height: 0; }
+  /* Clear, easy-to-tap collapse control for the filter section. */
+  .min-btn {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.8125rem; font-weight: 600; line-height: 1; white-space: nowrap;
+    padding: 0.4rem 0.75rem; border-radius: 9999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--ink-muted);
+  }
+  .min-btn .x { font-size: 1.25em; font-weight: 800; line-height: 0; }
+  /* Open (close) state: filled accent so the X reads clearly as "tap to close". */
+  .min-btn.open { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (max-width: 639px) {
+    /* A touch bigger on phones for an easy tap target. */
+    .min-btn { font-size: 0.875rem; padding: 0.5rem 0.9rem; }
+  }
   #filterToggle { display: none; }
   @media (max-width: 639px) { #filterToggle { display: flex; } }
+  /* With every filter section open the sticky bar can grow taller than a phone
+     screen. Sticky keeps it pinned at top:0, so it covered the whole viewport
+     and the deals below could never be scrolled to. Cap it and let it scroll
+     inside itself; 65% leaves roughly two cards of the list visible, so it
+     stays obvious that there is more to scroll to. */
+  @media (max-width: 639px) {
+    #filterBar {
+      max-height: 65vh;
+      max-height: 65dvh;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+    /* iOS zooms the whole page when a focused input's font-size is < 16px. That
+       zoom shoves the sticky bar around and can leave the search field hidden
+       under the keyboard. 16px stops the auto-zoom (accessibility-safe — the
+       viewport tag still allows manual pinch-zoom). */
+    #searchInput { font-size: 16px; }
+    /* While a field in the bar is focused, pin the bar with position:fixed so a
+       shrinking results list (render() runs on every keystroke) can't clamp the
+       scroll and drop the field down behind the keyboard. A spacer keeps the
+       list below from jumping. */
+    #filterBar.kb-pinned {
+      position: fixed;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      /* `top` is set inline by JS to the bar's current position on focus, so it
+         freezes where it already sits instead of jumping flush to the top (which
+         tucks behind Chrome's address bar on first tap). */
+    }
+  }
+  /* ── Venue detail modal + ratings + comments + map (ported from Welly) ── */
+  .sd-overlay { position:fixed; inset:0; z-index:50; background:rgba(20,28,40,0.5); display:none; align-items:flex-start; justify-content:center; padding:24px 14px; overflow-y:auto; }
+  .sd-overlay.open { display:flex; }
+  .sd-card { background:var(--card); border-radius:14px; max-width:560px; width:100%; padding:22px 22px 26px; position:relative; box-shadow:0 20px 60px rgba(20,28,40,0.25); }
+  .sd-close { position:absolute; top:12px; right:14px; background:none; border:0; font-size:26px; line-height:1; color:var(--ink-muted); cursor:pointer; }
+  .sd-hint { font-size:13px; color:var(--ink-muted); line-height:1.5; }
+  .wd-venue-link { background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
+  .wd-venue-link:hover { color:var(--accent); }
+  .vp-name { font-size:20px; font-weight:700; line-height:1.2; padding-right:24px; }
+  .vp-chip { font-size:11px; font-weight:600; vertical-align:middle; background:#eef0fb; color:#3a4a8a; padding:2px 7px; border-radius:5px; }
+  .vp-meta { font-size:13px; color:var(--ink-muted); margin-top:3px; }
+  .vp-addr { font-size:13px; color:var(--ink-muted); margin-top:8px; line-height:1.45; }
+  .vp-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .vp-btn { font-size:13px; font-weight:600; padding:7px 12px; border-radius:8px; text-decoration:none; border:1px solid var(--border); color:var(--ink); background:var(--card); white-space:nowrap; cursor:pointer; }
+  .vp-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .vp-btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .vp-btn.primary:hover { filter:brightness(1.06); color:#fff; }
+  .vp-section-title { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted); margin:20px 0 10px; }
+  .vp-deal { border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; background:var(--paper); }
+  .vp-deal-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .vp-when { font-size:12px; font-weight:600; color:var(--accent); }
+  .vp-deal-title { font-size:14px; font-weight:600; margin-top:5px; line-height:1.3; }
+  .vp-deal-desc { font-size:13px; color:var(--ink-muted); margin-top:3px; line-height:1.45; }
+  .vp-deal.tappable { cursor:pointer; transition:border-color .1s ease, background .1s ease; }
+  .vp-deal.tappable:hover { border-color:var(--accent); background:var(--card); }
+  .vp-deal-cta { font-size:11px; font-weight:600; color:var(--accent); margin-top:6px; display:inline-block; }
+  .dd-title-btn { background:none; border:0; padding:0; margin:0; font:inherit; color:inherit; text-align:left; cursor:pointer; }
+  .dd-title-btn:hover { text-decoration:underline; text-underline-offset:2px; text-decoration-color:var(--accent); }
+  .wd-deal-rate { background:none; border:0; padding:0; margin:0; font:inherit; font-size:12px; font-weight:600; color:var(--accent); cursor:pointer; display:inline-flex; align-items:center; gap:3px; }
+  .wd-deal-rate:hover { text-decoration:underline; }
+  .vr { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+  .vr-stars { display:inline-flex; gap:2px; }
+  .vr-star { background:none; border:0; padding:0 1px; font-size:26px; line-height:1; cursor:pointer; color:#d4d8e0; transition:color .08s, transform .08s; }
+  .vr-star:hover { transform:scale(1.12); }
+  .vr-star.on { color:#f5a623; }
+  .vr-summary { font-size:13px; color:var(--ink-muted); }
+  .vr-summary b { color:var(--ink); font-weight:700; }
+  .vr-yours { color:var(--accent); font-weight:600; }
+  .vr-google { font-size:12px; font-weight:600; color:#b45309; background:#fff7ed; border:1px solid #fcd9a8; border-radius:6px; padding:3px 7px; margin-left:auto; }
+  .vc-list { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+  .vc-item { border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:var(--paper); }
+  .vc-body { font-size:13px; line-height:1.45; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+  .vc-time { font-size:11px; color:var(--ink-muted); display:block; margin-top:4px; }
+  .vc-hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+  .vc-input { width:100%; box-sizing:border-box; font:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--ink); resize:vertical; }
+  .vc-input:focus { outline:none; border-color:var(--accent); }
+  .vc-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+  .vc-note { font-size:12px; color:var(--ink-muted); }
+  .map-view { position:fixed; inset:0; z-index:60; background:var(--paper); display:none; flex-direction:column; }
+  .map-view.open { display:flex; }
+  .map-bar { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--card); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .map-title { font-weight:700; font-size:15px; }
+  .map-day { font-size:13px; color:var(--ink-muted); display:inline-flex; align-items:center; gap:6px; }
+  .map-day select { font:inherit; font-size:13px; padding:5px 8px; border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--ink); }
+  .map-btn { font-size:13px; font-weight:600; padding:6px 11px; border-radius:8px; border:1px solid var(--border); color:var(--ink); background:var(--card); cursor:pointer; }
+  .map-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .map-count { font-size:12px; color:var(--ink-muted); }
+  .map-close { margin-left:auto; background:none; border:0; font-size:26px; line-height:1; color:var(--ink-muted); cursor:pointer; padding:0 4px; }
+  .map-canvas { flex:1; width:100%; }
+  /* Map venue search + autocomplete */
+  .map-search { position:relative; flex:1 1 190px; min-width:150px; max-width:280px; }
+  .map-search input { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 30px 7px 11px;
+                      border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--ink); outline:none; }
+  .map-search input:focus { border-color:var(--accent); }
+  .map-search-clear { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0;
+                      font-size:15px; line-height:1; color:var(--ink-muted); cursor:pointer; display:none; padding:2px; }
+  .map-search-clear.show { display:block; }
+  .map-ac { position:absolute; left:0; right:0; top:100%; margin-top:4px; background:var(--card); border:1px solid var(--border);
+            border-radius:8px; box-shadow:0 8px 24px rgba(22,38,58,0.18); max-height:280px; overflow-y:auto; z-index:1000; display:none; }
+  .map-ac.show { display:block; }
+  .map-ac-item { padding:8px 11px; font-size:13px; cursor:pointer; border-bottom:1px solid var(--border); color:var(--ink-muted); }
+  .map-ac-item:last-child { border-bottom:none; }
+  .map-ac-item.active, .map-ac-item:hover { background:var(--accent-soft); }
+  .map-ac-item b { color:var(--ink); font-weight:600; }
+  .map-ac-sub { font-size:11px; color:var(--ink-muted); margin-top:1px; }
+  .map-ac-none { padding:9px 11px; font-size:12px; color:var(--ink-muted); }
+  /* Deal cards read as tappable (whole card opens the deal's landing page) */
+  .deal-card { cursor:pointer; }
+  .deal-card button, .deal-card a { cursor:pointer; }
+  /* Mobile: keep the map popup card legible and never taller than the screen — it scrolls
+     inside itself instead of running off the top, so you can read the whole thing without
+     needing to pinch-zoom (which would fight the map's own pinch-zoom). */
+  @media (max-width: 639px) {
+    .leaflet-popup-content { max-height: 58vh; overflow-y: auto; overscroll-behavior: contain; }
+    .map-popup-name { font-size: 15px; }
+    .map-popup-deal { font-size: 13px; }
+    .map-popup-when { font-size: 12px; }
+    .map-popup-add-one { font-size: 12px; padding: 5px 10px; }
+    .map-popup-btn { font-size: 13px; padding: 7px 12px; }
+  }
+  .map-popup-name { font-weight:700; font-size:14px; margin-bottom:4px; }
+  .map-popup-deal { font-size:12px; line-height:1.4; margin:3px 0; }
+  .map-popup-when { color:var(--accent); font-weight:600; }
+  .map-popup-btn { display:inline-block; margin-top:7px; font-size:12px; font-weight:600; color:#fff; background:var(--accent); border-radius:7px; padding:5px 9px; text-decoration:none; cursor:pointer; }
+  /* What's new — notice board (collapsed pill + drop-down panel) */
+  .wn-badge { font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:#fff; background:#ff8a5c; padding:2px 7px; border-radius:999px; line-height:1.35; }
+  .wn-panel { margin-top:8px; border:1px solid var(--border); border-radius:12px; background:var(--card); overflow:hidden; box-shadow:0 6px 20px rgba(22,38,58,0.08); }
+  .wn-list { padding:4px 4px 2px; max-height:320px; overflow-y:auto; }
+  .wn-item { display:flex; gap:10px; align-items:flex-start; padding:11px 12px; }
+  .wn-item + .wn-item { border-top:1px solid var(--border); }
+  .wn-tag { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; padding:3px 7px; border-radius:6px; white-space:nowrap; margin-top:1px; flex-shrink:0; }
+  .wn-tag-new    { background:#ffe9de; color:#b3502a; }
+  .wn-tag-added  { background:#dceff1; color:#0a6273; }
+  .wn-tag-update { background:var(--accent-soft); color:var(--accent); }
+  .wn-body { flex:1; min-width:0; }
+  .wn-text { font-size:14px; line-height:1.4; color:var(--ink); }
+  .wn-date { font-size:11px; color:var(--ink-muted); margin-top:2px; }
+  .wn-fb { display:flex; align-items:center; justify-content:center; gap:8px; margin:4px; padding:11px; border-radius:9px; background:#1877f2; color:#fff; font-size:14px; font-weight:600; text-decoration:none; }
+  .wn-fb:hover { filter:brightness(1.06); }
+  .wn-fb svg { width:18px; height:18px; flex-shrink:0; }
+
+  /* ---------- Map popup contrast fix + "My plan" trip planner ---------- */
+  /* Leaflet ships `.leaflet-container a { color:#0078A8 }`, which outranks .map-popup-btn's own
+     colour on specificity and turned the popup CTA blue-on-accent (the barely-legible state).
+     Add-to-plan is now the primary popup CTA; View details drops to a readable outline button. */
+  .map-popup-plan { display:block; width:100%; box-sizing:border-box; margin:9px 0 0; padding:9px; font:inherit;
+    font-size:13px; font-weight:700; text-align:center; color:#fff; background:var(--accent); border:0;
+    border-radius:8px; cursor:pointer; }
+  .map-popup-plan:hover { filter:brightness(1.07); }
+  .map-popup-plan.added { background:#16a34a; }
+  a.map-popup-btn, .leaflet-popup-content a.map-popup-btn { display:block; margin-top:6px; text-align:center;
+    background:transparent; color:var(--accent); border:1px solid var(--accent); }
+
+  /* Subtle add-to-plan on deal cards + the deal detail view (stays out of the way) */
+  .wd-plan-add { background:none; border:0; padding:0; margin:0; font:inherit; font-size:12px; font-weight:600;
+    color:var(--ink-muted); cursor:pointer; display:inline-flex; align-items:center; gap:3px; }
+  .wd-plan-add:hover { color:var(--accent); }
+  .wd-plan-add.added { color:#16a34a; }
+  .wd-plan-add-detail { font-size:13px; padding:7px 12px; border:1px solid var(--border); border-radius:8px; color:var(--accent); }
+  .wd-plan-add-detail:hover { border-color:var(--accent); }
+  .wd-plan-add-detail.added { color:#16a34a; border-color:#16a34a; }
+
+  /* Floating launcher */
+  .wd-plan-fab { position:fixed; right:16px; bottom:16px; z-index:1200; display:none; align-items:center; gap:8px;
+    background:var(--accent); color:#fff; border:0; border-radius:999px; padding:11px 16px; font-size:14px;
+    font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.24); }
+  .wd-plan-fab.show { display:inline-flex; }
+  .wd-plan-fab-count { background:#fff; color:var(--accent); border-radius:999px; min-width:20px; height:20px;
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; padding:0 5px; }
+  .wd-plan-fab.bump { animation:wd-plan-bump .32s ease; }
+  @keyframes wd-plan-bump { 0%{ transform:scale(1); } 40%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+
+  /* Slide-in notepad */
+  .wd-plan-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.38); z-index:1300; opacity:0;
+    pointer-events:none; transition:opacity .2s; }
+  .wd-plan-backdrop.open { opacity:1; pointer-events:auto; }
+  .wd-plan-panel { position:fixed; top:0; right:0; height:100%; width:360px; max-width:90vw; z-index:1301;
+    background:var(--paper, #fff); box-shadow:-6px 0 24px rgba(0,0,0,0.2); transform:translateX(100%);
+    transition:transform .25s ease; display:flex; flex-direction:column; }
+  .wd-plan-panel.open { transform:translateX(0); }
+  .wd-plan-head { display:flex; align-items:center; gap:10px; padding:15px 16px; border-bottom:1px solid var(--border); }
+  .wd-plan-head h3 { font-size:17px; font-weight:800; margin:0; flex:1; }
+  .wd-plan-close { background:none; border:0; font-size:26px; line-height:1; color:var(--ink-muted); cursor:pointer; padding:0 4px; }
+  .wd-plan-list { flex:1; overflow-y:auto; padding:10px 12px; }
+  .wd-plan-empty { color:var(--ink-muted); font-size:14px; text-align:center; margin-top:40px; padding:0 24px; line-height:1.6; }
+  .wd-plan-item { display:flex; gap:8px; align-items:flex-start; background:var(--card, #fff); border:1px solid var(--border);
+    border-radius:10px; padding:10px; margin-bottom:9px; }
+  .wd-plan-item.dragging { opacity:0.4; }
+  .wd-plan-item-body { flex:1; min-width:0; }
+  .wd-plan-item-title { font-size:14px; font-weight:700; line-height:1.3; }
+  .wd-plan-item-meta { font-size:12px; color:var(--ink-muted); margin-top:3px; line-height:1.4; }
+  .wd-plan-leg { font-size:11px; color:var(--ink-muted); text-align:center; margin:-2px 6px 7px; letter-spacing:.1px; }
+  .wd-plan-move { display:flex; flex-direction:column; gap:1px; padding-top:1px; }
+  .wd-plan-move button, .wd-plan-remove { background:none; border:0; cursor:pointer; color:var(--ink-muted); line-height:1; }
+  .wd-plan-move button { font-size:12px; padding:2px 4px; }
+  .wd-plan-move button:hover, .wd-plan-remove:hover { color:var(--accent); }
+  .wd-plan-move button:disabled { opacity:0.22; cursor:default; }
+  .wd-plan-remove { font-size:19px; padding:0 4px; }
+  .wd-plan-remove:hover { color:#dc2626; }
+  .wd-plan-foot { border-top:1px solid var(--border); padding:12px; display:flex; flex-direction:column; gap:9px; }
+  .wd-plan-actions { display:flex; gap:8px; }
+  .wd-plan-btn { flex:1; padding:11px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; border:1px solid var(--accent); }
+  .wd-plan-btn.primary { background:var(--accent); color:#fff; }
+  .wd-plan-btn.ghost { background:transparent; color:var(--accent); }
+  .wd-plan-btn:disabled { opacity:0.45; cursor:default; }
+  .wd-plan-clear { background:none; border:0; color:var(--ink-muted); font-size:12px; cursor:pointer; padding:2px; }
+  .wd-plan-clear:hover { color:#dc2626; }
+  @media (max-width:480px){ .wd-plan-panel { width:100%; max-width:100%; } }
 </style>
 </head>
 <body>
 
 <!-- Info banner -->
 <div class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
-  177 deals across 39 venues &middot; Devonport, Takapuna &amp; Milford &middot; Updated June 2026
+  211 deals across 46 venues &middot; Devonport, Takapuna &amp; Milford &middot; Updated August 2026
+</div>
+
+<!-- Community action notice. Points at the Community Action section further down the page.
+     Content comes from the first live entry in COMMUNITY_ACTIONS, so it follows whatever is in
+     that list rather than being hardcoded. Only shows for a matching suburb, and only until the
+     visitor dismisses it. See renderCommunityActions() in the script below. -->
+<div id="communityNotice" class="border-b text-xs px-4 py-2" style="display:none;background:var(--accent-soft);border-color:#a7d3cf;color:var(--ink);">
+  <div class="max-w-4xl mx-auto flex items-start gap-3">
+    <span class="flex-1 leading-relaxed">
+      <strong>Community action:</strong>
+      <span id="communityNoticeText"></span>
+      <a id="communityNoticeLink" href="#" target="_blank" rel="noopener"
+         style="color:var(--accent);font-weight:600;text-decoration:underline;">Sign the petition</a>
+    </span>
+    <button id="communityNoticeClose" type="button" aria-label="Dismiss this notice"
+            style="background:none;border:none;color:var(--ink-muted);cursor:pointer;font-size:16px;line-height:1;padding:0 2px;">&times;</button>
+  </div>
 </div>
 
 <!-- Header -->
@@ -147,15 +418,41 @@
       <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> deals &middot; updated weekly</p>
     </div>
     <div class="text-right shrink-0 pt-1">
+      <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border" style="color:#fff;border-color:var(--accent);background:var(--accent);cursor:pointer;margin-right:8px;">&#128506; Map</button>
       <button id="contactBtn" class="text-xs underline" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
       <div id="contactEmail" style="display:none;" class="text-xs mt-1" style="color:var(--ink-muted);">
-        <a href="mailto:jacobb334@gmail.com" style="color:var(--accent);">jacobb334@gmail.com</a>
+        <a href="mailto:local.deals.by.day@gmail.com" style="color:var(--accent);">local.deals.by.day@gmail.com</a>
         &middot;
         <a href="https://www.facebook.com/profile.php?id=61591511104775" target="_blank" rel="noopener" style="color:var(--accent);">Facebook</a>
       </div>
     </div>
   </div>
 </header>
+
+<!-- What's new — notice board. Collapsed by default; the coral NEW badge lights up when there
+     are updates the visitor hasn't opened yet, and doubles as the "follow us on Facebook" funnel.
+     To add an entry: prepend it to SITE_UPDATES in the script near the bottom of this file. -->
+<div id="whatsNewBar" class="max-w-4xl mx-auto px-4 pt-4">
+  <button id="whatsNewToggle" type="button" aria-expanded="false"
+          class="w-full flex items-center justify-between gap-3 rounded-lg border px-4 py-2.5"
+          style="border-color:#a7d3cf;background:var(--accent-soft);color:var(--ink);cursor:pointer;">
+    <span class="flex items-center gap-2 text-sm font-semibold">
+      <span aria-hidden="true">&#128226;</span> What's new
+      <span id="whatsNewBadge" class="wn-badge" style="display:none;">NEW</span>
+    </span>
+    <span id="whatsNewToggleState" class="text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0"
+          style="border-color:var(--border);background:#fff;color:var(--ink-muted);">Show &#9662;</span>
+  </button>
+  <div id="whatsNewPanel" style="display:none;">
+    <div class="wn-panel">
+      <div id="whatsNewList" class="wn-list"></div>
+      <a class="wn-fb" href="https://www.facebook.com/profile.php?id=61591511104775" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+        Follow on Facebook for all updates
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- Sticky filter bar -->
 <div class="sticky top-0 z-20 border-b backdrop-blur" id="filterBar" style="border-color:var(--border);background:rgba(250,250,247,0.95);">
@@ -176,9 +473,8 @@
         <span class="text-sm font-bold flex items-center gap-1.5" style="color:var(--ink);">
           <span>&#128205;</span> Select your suburb/s
         </span>
-        <button id="filterToggle" class="items-center gap-1 text-xs font-medium px-3 py-1 rounded-full border shrink-0"
-                style="border-color:var(--border);color:var(--ink-muted);background:var(--card);">
-          More filters <span id="filterToggleIcon">▾</span>
+        <button id="filterToggle" class="min-btn shrink-0">
+          More filters <span id="filterToggleIcon" aria-hidden="true">&#9662;</span>
         </button>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
@@ -186,6 +482,8 @@
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Takapuna"  style="border-color:var(--border);">Takapuna</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Milford"   style="border-color:var(--border);">Milford</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Hauraki/Bayswater"   style="border-color:var(--border);">Hauraki/Bayswater</button>
+        <button id="allSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Select every suburb we cover">All areas</button>
+        <button id="clearSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Turn every suburb off so one tap picks just the one you want">Clear all</button>
       </div>
       <p class="text-xs mt-2" style="color:var(--ink-muted);">All areas selected by default &mdash; tap to focus on yours, then scroll down for deals &amp; events.</p>
     </div>
@@ -245,12 +543,32 @@
         </div>
       </div>
 
+
+      <div class="filter-close-row">
+        <button id="filterCloseBtn" type="button"><span class="x" aria-hidden="true">&#10005;</span> Close filters</button>
+      </div>
+
     </div><!-- /filterRows -->
   </div>
 </div>
 
 <!-- Week view -->
 <main class="max-w-4xl mx-auto px-4 py-6" id="weekView"></main>
+
+<!-- Community Action: petitions and local campaigns people have asked us to share.
+     Driven by the COMMUNITY_ACTIONS array in the script below - add another object to that array
+     to list another one. Each entry names the suburb/s it applies to, and the section hides itself
+     when nothing is live for the suburbs currently selected. -->
+<section class="max-w-4xl mx-auto px-4 pt-2 pb-2" id="communitySection" style="display:none;">
+  <div class="border-t pt-6" style="border-color:var(--border);">
+    <div class="flex items-baseline gap-3 mb-1">
+      <h2 class="text-xl font-semibold tracking-tight">Community Action</h2>
+      <span class="text-xs" style="color:var(--ink-muted);">local campaigns</span>
+    </div>
+    <p class="text-sm mb-4" style="color:var(--ink-muted);">Petitions and causes locals have asked us to pass on.</p>
+    <div id="communityList"></div>
+  </div>
+</section>
 
 <!-- Upcoming: one-off deals (future) + special events -->
 <section class="max-w-4xl mx-auto px-4 pt-2 pb-8" id="upcomingSection" style="display:none;">
@@ -275,8 +593,57 @@
 let DEALS = [];
 let SPECIAL_EVENTS = [];
 let VENUES_MAP = {}; // venue name → venue record
+let DEALS_BY_VENUE = {}; // venue name → its deal records (for the detail panel)
+const VENUE_SLUGS = {}; // slug → venue name (detail panel + #venue/<slug> deep-links)
+let DEAL_SLUGS = {};    // deal slug → { rep: record, days: Set } (per-deal detail + #deal/<slug> deep-links)
+
+// ── Ratings + comments backend (shared Supabase project with the Welly site) ──
+// Reads go direct to Supabase; writes go via /.netlify/functions/{rate,comment}.
+// Auckland venue slugs are namespaced with "akl-" so they never collide with Welly.
+const SUPABASE_URL = 'https://mnzyobedleurvsixnfzr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3CF7IrbvtllW5eMqFu8toQ_VTYtdU9A';
+const SITE_SLUG_PREFIX = 'akl-';
+
+function slugify(name) {
+  return String(name).toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const DAY_ABBR = { Monday:"Mon", Tuesday:"Tue", Wednesday:"Wed", Thursday:"Thu", Friday:"Fri", Saturday:"Sat", Sunday:"Sun" };
+
+// A Set of full day names → "Mon–Fri", "Sat, Sun", "Every day"
+function formatDayRange(daySet) {
+  const idx = DAYS.map((d, i) => daySet.has(d) ? i : -1).filter(i => i >= 0);
+  if (idx.length === 0) return "";
+  if (idx.length === 7) return "Every day";
+  const runs = []; let start = idx[0], prev = idx[0];
+  for (let k = 1; k < idx.length; k++) {
+    if (idx[k] === prev + 1) { prev = idx[k]; }
+    else { runs.push([start, prev]); start = idx[k]; prev = idx[k]; }
+  }
+  runs.push([start, prev]);
+  return runs.map(([a, b]) => a === b ? DAY_ABBR[DAYS[a]] : `${DAY_ABBR[DAYS[a]]}–${DAY_ABBR[DAYS[b]]}`).join(", ");
+}
+
+// A deal's stable identity, used as its ratings/comments bucket key (stored in the
+// backend's venue_slug column — a free-text key, so no schema change is needed). The
+// weekday is excluded so a "Mon–Fri" deal shares ONE slug across every day's card.
+// Prefixed with the Auckland site slug so it never collides with the shared Welly data.
+function dealCollapseKey(d) {
+  return [(d.type || "weekly"), d.title, d.desc || "", d.start || "", d.end || "", d.date || "", d.month_day || ""].join("||");
+}
+function hashStr(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function dealSlug(d) {
+  const vs = (VENUES_MAP[d.venue] && VENUES_MAP[d.venue]._slug) || slugify(d.venue);
+  return (SITE_SLUG_PREFIX + vs.slice(0, 44) + "-d-" + slugify(d.title || "deal").slice(0, 40) + "-" + hashStr(dealCollapseKey(d))).slice(0, 120);
+}
 const CAT_LABELS = {
   food: "Food",
   drinks: "Drinks",
@@ -357,6 +724,23 @@ async function loadData() {
       venues.forEach(v => { VENUES_MAP[v.venue] = v; });
     }
   } catch (e) {}
+
+  // Index deals by venue + assign a stable slug to each venue (for the detail panel)
+  DEALS_BY_VENUE = {};
+  DEALS.forEach(d => { (DEALS_BY_VENUE[d.venue] = DEALS_BY_VENUE[d.venue] || []).push(d); });
+  Object.keys(VENUES_MAP).forEach(name => {
+    let slug = slugify(name), base = slug, n = 2;
+    while (VENUE_SLUGS[slug] && VENUE_SLUGS[slug] !== name) { slug = base + '-' + (n++); }
+    VENUE_SLUGS[slug] = name;
+    VENUES_MAP[name]._slug = slug;
+  });
+  // Per-deal detail index: slug → representative record + the set of weekdays it runs.
+  DEAL_SLUGS = {};
+  DEALS.forEach(d => {
+    const s = dealSlug(d);
+    if (!DEAL_SLUGS[s]) DEAL_SLUGS[s] = { rep: d, days: new Set() };
+    if ((d.type || "weekly") === "weekly" && d.day) DEAL_SLUGS[s].days.add(d.day);
+  });
 }
 
 // ---------- DEAL TYPE HELPERS ----------
@@ -425,13 +809,29 @@ function matchesSearch(item) {
 // ---------- SORT HELPERS ----------
 const CAT_ORDER_NORMAL = { food: 0, entertainment: 1, discount: 2, drinks: 3, happyhour: 4 };
 const CAT_ORDER_DAILY  = { happyhour: 0, food: 1, entertainment: 2, discount: 3, drinks: 4 };
+
+// A deal inherits its venue's Google rating. Venues with no rating on file sort
+// last within their category rather than being read as a zero-star venue.
+function dealRating(deal) {
+  const v = VENUES_MAP[deal.venue];
+  const r = v && v.google_rating;
+  return typeof r === "number" ? r : null;
+}
+function byRatingDesc(a, b) {
+  const ra = dealRating(a), rb = dealRating(b);
+  if (ra === rb) return 0;
+  if (ra === null) return 1;
+  if (rb === null) return -1;
+  return rb - ra;
+}
 function sortDeals(deals) {
   return [...deals].sort((a, b) => {
     const aDaily = DAILY_DEAL_KEYS.has(a.venue + '||' + a.title) ? 1 : 0;
     const bDaily = DAILY_DEAL_KEYS.has(b.venue + '||' + b.title) ? 1 : 0;
     if (aDaily !== bDaily) return aDaily - bDaily;
     const order = aDaily ? CAT_ORDER_DAILY : CAT_ORDER_NORMAL;
-    return (order[a.category] ?? 3) - (order[b.category] ?? 3);
+    const byCat = (order[a.category] ?? 3) - (order[b.category] ?? 3);
+    return byCat || byRatingDesc(a, b);
   });
 }
 function sortRugbyFirst(events) {
@@ -479,7 +879,91 @@ function dealPassesFilters(deal) {
 }
 
 // ---------- RENDER ----------
+// Community Action — petitions and local campaigns people have asked us to share.
+// To add one: append an object below. To retire one: set active:false (or delete it).
+// `suburbs` controls who sees it; the section and the top notice both hide when nothing matches.
+const COMMUNITY_ACTIONS = [
+  {
+    id: "devonport-fasttrack-2026-07",
+    active: true,
+    suburbs: ["Devonport"],
+    group: "Devonport Heritage",
+    title: "Stop Fast Track for Devonport",
+    blurb: "Sign a petition objecting to Peninsula Capital building an eight storey high rise in central Devonport, obscuring views of Mt Victoria (Takarunga).",
+    notice: "a petition against an eight storey high rise in central Devonport that would obscure views of Mt Victoria.",
+    cta: "Sign the petition",
+    url: "https://docs.google.com/forms/d/e/1FAIpQLSeJi9mVHMWOBU8bnie3I5U0bNJxBqjFwCQvyU2wCa-6gATYng/viewform",
+    more_url: "https://www.devonportheritage.net/news/2026/7/3/can-we-stop-this"
+  }
+];
+
+// The dismissable strip under the header. Mirrors the first live action so there's one source of
+// truth. Everything is wrapped so a failure here can never stop render().
+function updateCommunityNotice(action) {
+  try {
+    const el = document.getElementById("communityNotice");
+    if (!el) return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem("ld_ca_seen_" + (action ? action.id : "")) === "1"; } catch (e) {}
+    if (!action || dismissed) { el.style.display = "none"; return; }
+    const txt = document.getElementById("communityNoticeText");
+    const lnk = document.getElementById("communityNoticeLink");
+    if (txt) txt.textContent = (action.notice || action.blurb) + " ";
+    if (lnk) { lnk.href = action.url; lnk.textContent = action.cta || "Find out more"; }
+    el.dataset.actionId = action.id;
+    el.style.display = "block";
+  } catch (e) {}
+}
+
+function renderCommunityActions() {
+  try {
+    const section = document.getElementById("communitySection");
+    const list = document.getElementById("communityList");
+    if (!section || !list) return;
+
+    const live = COMMUNITY_ACTIONS.filter(a =>
+      a.active && (!a.suburbs || !a.suburbs.length || a.suburbs.some(s => selectedSuburbs.has(s)))
+    );
+
+    if (!live.length) {
+      section.style.display = "none";
+      list.innerHTML = "";
+      updateCommunityNotice(null);
+      return;
+    }
+
+    list.innerHTML = live.map(a => `
+      <article class="ca-card rounded-lg p-4 mb-2">
+        <div class="flex items-center gap-2 flex-wrap mb-1">
+          <span class="ca-flag">Community Action</span>
+          <span class="text-xs" style="color:var(--ink-muted);">${a.group}${a.suburbs && a.suburbs.length ? " &middot; " + a.suburbs.join(", ") : ""}</span>
+        </div>
+        <h4 class="font-semibold text-[16px] leading-snug">${a.title}</h4>
+        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${a.blurb}</p>
+        <div class="flex items-center gap-4 mt-3 flex-wrap">
+          <a href="${a.url}" target="_blank" rel="noopener" class="ca-btn">${a.cta || "Find out more"}</a>
+          ${a.more_url ? `<a href="${a.more_url}" target="_blank" rel="noopener" class="text-xs underline" style="color:var(--ink-muted);">Read the background</a>` : ""}
+        </div>
+      </article>`).join("");
+
+    section.style.display = "block";
+    updateCommunityNotice(live[0]);
+  } catch (e) {}
+}
+
+try {
+  const caClose = document.getElementById("communityNoticeClose");
+  if (caClose) caClose.addEventListener("click", () => {
+    try {
+      const el = document.getElementById("communityNotice");
+      localStorage.setItem("ld_ca_seen_" + (el && el.dataset.actionId ? el.dataset.actionId : ""), "1");
+      if (el) el.style.display = "none";
+    } catch (e) {}
+  });
+} catch (e) {}
+
 function render() {
+  renderCommunityActions();
   const today = todayName();
   const view  = document.getElementById("weekView");
 
@@ -526,7 +1010,7 @@ function render() {
             ${totalItems} deal${totalItems === 1 ? "" : "s"}
           </span>
         </div>
-        <div class="px-4 pb-4 space-y-2">
+        <div class="px-4 pb-4 space-y-3">
           ${totalItems === 0
             ? `<div class="text-sm italic py-3" style="color:var(--ink-muted);">Nothing on ${day} matching your filters.</div>`
             : (() => {
@@ -564,6 +1048,116 @@ function render() {
   renderUpcoming(upcomingDeals);
 }
 
+function renderVenueProfile(name) {
+  const v = VENUES_MAP[name] || {};
+  const deals = DEALS_BY_VENUE[name] || [];
+  const rating = v.google_rating ? `<span style="color:#b45309;font-weight:600;">&#9733; ${v.google_rating}</span>` : "";
+  const meta = [v.category_hint, v.suburb, rating].filter(Boolean).join(" &middot; ");
+  const act = [];
+  if (v.google_maps_url) act.push(`<a class="vp-btn" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; Map &amp; directions</a>`);
+  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">Website</a>`);
+  if (v.facebook)  act.push(`<a class="vp-btn" href="${v.facebook}" target="_blank" rel="noopener">Facebook</a>`);
+  if (v.instagram) act.push(`<a class="vp-btn" href="${v.instagram}" target="_blank" rel="noopener">Instagram</a>`);
+  const googleBit = v.google_rating ? `<span class="vr-google" title="Google rating">Google &#9733; ${v.google_rating}</span>` : "";
+  const seen = new Set();
+  const distinct = deals.filter(d => { const s = dealSlug(d); if (seen.has(s)) return false; seen.add(s); return true; });
+  const dealsHtml = distinct.length ? distinct.map(d => {
+    const s = dealSlug(d);
+    const daySet = (DEAL_SLUGS[s] && DEAL_SLUGS[s].days) || new Set();
+    const when = daySet.size ? formatDayRange(daySet) : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : 'Every day');
+    const time = d.start && d.end ? `${formatTime(d.start)}–${formatTime(d.end)}` : (d.start ? 'from ' + formatTime(d.start) : '');
+    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${CAT_LABELS[d.category] || d.category}</span><span class="vp-when">${when}${time ? ' · ' + time : ''}</span></div><h4 class="vp-deal-title">${d.title}</h4>${d.desc ? `<p class="vp-deal-desc">${d.desc}</p>` : ''}<span class="vp-deal-cta">&#9733; Tap to rate &amp; review this deal &rarr;</span></div>`;
+  }).join('') : `<p class="sd-hint" style="margin-top:6px;">No recurring deals recorded here yet.</p>`;
+  return `
+    <h2 class="vp-name">${name}${v.is_chain ? ` <span class="vp-chip">Chain</span>` : ""}</h2>
+    <p class="vp-meta">${meta}</p>
+    ${v.address ? `<p class="vp-addr">&#128205; ${v.address}</p>` : ""}
+    ${act.length ? `<div class="vp-actions">${act.join("")}</div>` : ""}
+    ${googleBit ? `<div class="vp-actions">${googleBit}</div>` : ""}
+    <div class="vp-section-title">What's on here</div>
+    ${distinct.length ? `<p class="sd-hint" style="margin-bottom:10px;">Ratings &amp; reviews are now per-deal — tap any deal to rate it or leave a comment.</p>` : ""}
+    ${dealsHtml}`;
+}
+
+// The per-deal detail view: rate + comment on THIS deal, plus the venue's stats and
+// its other deals. Reuses the shared vr/vc widgets (hydrateVenueSocial) — the deal's
+// own slug is the ratings/comments key, so each deal accrues its own reviews.
+function renderDealDetail(slug) {
+  const entry = DEAL_SLUGS[slug];
+  if (!entry) return `<p class="sd-hint">Sorry — that deal could not be found.</p>`;
+  const d = entry.rep;
+  const v = VENUES_MAP[d.venue] || {};
+  const catLabel = CAT_LABELS[d.category] || d.category;
+  const t = d.type || "weekly";
+
+  let when;
+  if (t === "one-off")     when = d.date ? formatEventDate(d.date) : "One-off";
+  else if (t === "annual") when = "Annual";
+  else                     when = entry.days.size ? formatDayRange(entry.days) : "Every day";
+  const time = d.start && d.end ? `${formatTime(d.start)}–${formatTime(d.end)}`
+             : d.start ? `from ${formatTime(d.start)}` : "";
+  const isMedium = d.confidence && d.confidence !== "high";
+  const conf = isMedium ? `<p style="font-size:12px;color:#d97706;margin-top:8px;">&#9432; Unverified — confirm with the venue before visiting.</p>` : "";
+
+  const venueSlug = v._slug || slugify(d.venue);
+  const vRating = v.google_rating ? `<span class="vr-google" title="Google rating">Google &#9733; ${v.google_rating}</span>` : "";
+
+  const act = [];
+  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">Website</a>`);
+  if (v.facebook)  act.push(`<a class="vp-btn" href="${v.facebook}" target="_blank" rel="noopener">Facebook</a>`);
+  if (v.instagram) act.push(`<a class="vp-btn" href="${v.instagram}" target="_blank" rel="noopener">Instagram</a>`);
+
+  const seen = new Set([slug]);
+  const others = (DEALS_BY_VENUE[d.venue] || []).filter(od => { const s = dealSlug(od); if (seen.has(s)) return false; seen.add(s); return true; });
+  const othersHtml = others.map(od => {
+    const s = dealSlug(od);
+    const daySet = (DEAL_SLUGS[s] && DEAL_SLUGS[s].days) || new Set();
+    const ow = daySet.size ? formatDayRange(daySet) : (od.type === 'one-off' && od.date ? formatEventDate(od.date) : 'Every day');
+    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${od.category} px-2 py-0.5 rounded">${CAT_LABELS[od.category] || od.category}</span><span class="vp-when">${ow}</span></div><h4 class="vp-deal-title">${od.title}</h4><span class="vp-deal-cta">&#9733; Tap to rate &amp; review &rarr;</span></div>`;
+  }).join("");
+
+  return `
+    <p style="margin-bottom:4px;"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catLabel}</span></p>
+    <h2 class="vp-name">${d.title}</h2>
+    <p class="vp-meta"><a class="wd-venue-link" href="/venue/${venueSlug}.html" data-venue-open="${venueSlug}">${d.venue}</a> &middot; ${d.suburb}</p>
+    <p class="vp-when" style="margin-top:10px;">${when}${time ? " &middot; " + time : ""}</p>
+    ${conf}
+    <div class="vp-actions"><button type="button" class="wd-plan-add wd-plan-add-detail" data-plan-add="${slug}" data-plan-label-on="&#10003; In your plan" data-plan-label-off="&#43; Add to plan" aria-label="Add this deal to your plan">&#43; Add to plan</button></div>
+    ${d.desc ? `<p class="vp-deal-desc" style="font-size:14px;margin-top:8px;">${d.desc}</p>` : ""}
+    <div class="vp-actions">
+      ${v.google_maps_url ? `<a class="vp-btn primary" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; Open in Google Maps</a>` : ""}
+      ${d.source_url ? `<a class="vp-btn" href="${d.source_url}" target="_blank" rel="noopener">Source</a>` : ""}
+    </div>
+
+    <div class="vp-section-title">Rate this deal</div>
+    <div class="vr" data-vr-slug="${slug}">
+      <div class="vr-stars" role="radiogroup" aria-label="Rate this deal out of 5">
+        ${[1,2,3,4,5].map(i => `<button type="button" class="vr-star" data-star="${i}" aria-label="${i} star${i>1?'s':''}">&#9733;</button>`).join("")}
+      </div>
+      <div class="vr-summary" data-vr-summary>Loading…</div>
+    </div>
+
+    <div class="vp-section-title">Comments on this deal</div>
+    <div class="vc" data-vc-slug="${slug}">
+      <div class="vc-list" data-vc-list><p class="sd-hint">Loading comments…</p></div>
+      <form class="vc-form" data-vc-form>
+        <input type="text" class="vc-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <textarea class="vc-input" data-vc-input maxlength="1000" rows="2" placeholder="Tried this deal? Leave a comment — no account needed"></textarea>
+        <div class="vc-row">
+          <span class="vc-note" data-vc-note>Posts instantly &middot; be kind</span>
+          <button type="submit" class="vp-btn primary vc-submit">Post</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="vp-section-title">About ${d.venue}</div>
+    <p class="vp-meta">${[v.category_hint, v.suburb || d.suburb].filter(Boolean).join(" &middot; ")}</p>
+    ${v.address ? `<p class="vp-addr">&#128205; ${v.address}</p>` : ""}
+    ${vRating ? `<div class="vp-actions">${vRating}</div>` : ""}
+    ${act.length ? `<div class="vp-actions">${act.join("")}</div>` : ""}
+    ${othersHtml ? `<p class="sd-hint" style="margin-top:16px;">Other deals here — tap to rate:</p>${othersHtml}` : ""}`;
+}
+
 function renderCard(d) {
   const timeStr = d.start && d.end ? `${formatTime(d.start)} – ${formatTime(d.end)}`
                 : d.start          ? `from ${formatTime(d.start)}`
@@ -582,16 +1176,18 @@ function renderCard(d) {
     : "";
 
   const venue = VENUES_MAP[d.venue] || {};
-  const venueName = venue.google_maps_url
-    ? `<a href="${venue.google_maps_url}" target="_blank" rel="noopener"
-          style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${d.venue}</a>`
-    : d.venue;
+  const venueName = venue._slug
+    ? `<a class="wd-venue-link" href="/venue/${venue._slug}.html" data-venue-open="${venue._slug}">${d.venue}</a>`
+    : venue.google_maps_url
+      ? `<a href="${venue.google_maps_url}" target="_blank" rel="noopener"
+            style="color:inherit;text-decoration:underline;text-underline-offset:2px;">${d.venue}</a>`
+      : d.venue;
   const ratingBadge = venue.google_rating
     ? `<span class="text-xs font-medium" style="color:#b45309;">&#9733; ${venue.google_rating}</span>`
     : "";
 
   return `
-    <article class="deal-card rounded-lg p-3 border" style="background:var(--card);border-color:var(--border);">
+    <article class="deal-card rounded-lg p-3 border" data-card-slug="${dealSlug(d)}" style="background:var(--card);border-color:var(--card-edge);">
       <div class="flex-1 min-w-0">
         <div class="flex items-start gap-2 mb-1">
           <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
@@ -601,9 +1197,11 @@ function renderCard(d) {
           </div>
           ${confIcon}
         </div>
-        <h3 class="font-semibold text-[15px] leading-snug">${d.title}</h3>
+        <h3 class="font-semibold text-[15px] leading-snug"><button type="button" class="dd-title-btn" data-deal-open="${dealSlug(d)}">${d.title}</button></h3>
         <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${d.desc}</p>
         <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
+          <button type="button" class="wd-deal-rate" data-deal-open="${dealSlug(d)}" aria-label="Rate and review this deal">&#9733; Rate &amp; review</button>
+          <button type="button" class="wd-plan-add" data-plan-add="${dealSlug(d)}" data-plan-label-on="&#10003; In plan" data-plan-label-off="&#43; Plan" aria-label="Add this deal to your plan">&#43; Plan</button>
           ${dateTag}
           ${timeStr ? `<span>&#128336; ${timeStr}</span>` : ""}
           ${d.verified_date ? `<span>&middot; verified ${d.verified_date}</span>` : ""}
@@ -631,7 +1229,7 @@ function renderEventCard(ev) {
     ? `${ev.venues.length} venues: ${ev.venues.join(', ')}`
     : ev.venue;
   return `
-    <article class="deal-card rounded-lg p-3 border mb-2 ${ev.featured ? "featured" : ""}" style="background:var(--card);border-color:var(--border);">
+    <article class="deal-card rounded-lg p-3 border mb-2 ${ev.featured ? "featured" : ""}" style="background:var(--card);border-color:var(--card-edge);">
       <div class="flex items-center gap-2 flex-wrap mb-1">
         ${ev.featured ? `<span class="featured-flag">${ev.featured_label || "&#127942; Featured"}</span>` : ""}
         ${sportBadge(ev)}
@@ -703,7 +1301,9 @@ function formatTime(t) {
 function formatEventDate(iso) {
   if (!iso) return "";
   const d = new Date(iso + "T00:00:00");
-  return isNaN(d) ? iso : d.toLocaleDateString("en-NZ", { day:"numeric", month:"short", year:"numeric" });
+  // Include the weekday (e.g. "Fri, 25 Jul 2026") so a scheduled event reads at a glance the
+  // same way the weekly deals do — you can see which day it lands on.
+  return isNaN(d) ? iso : d.toLocaleDateString("en-NZ", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
 }
 
 // ---------- INTERACTIONS ----------
@@ -716,6 +1316,22 @@ document.querySelectorAll("[data-suburb]").forEach(btn => {
     btn.classList.toggle("active", selectedSuburbs.has(s));
     render();
   });
+});
+
+// "All areas" / "Clear all" — bulk suburb controls. Clearing in one tap means the next tap
+// picks exactly one suburb instead of switching three others off by hand.
+function syncSuburbChips() {
+  document.querySelectorAll("[data-suburb]").forEach(b => b.classList.toggle("active", selectedSuburbs.has(b.dataset.suburb)));
+}
+document.getElementById("allSuburbsBtn").addEventListener("click", () => {
+  document.querySelectorAll("[data-suburb]").forEach(b => selectedSuburbs.add(b.dataset.suburb));
+  syncSuburbChips();
+  render();
+});
+document.getElementById("clearSuburbsBtn").addEventListener("click", () => {
+  selectedSuburbs.clear();
+  syncSuburbChips();
+  render();
 });
 
 // Day (radio)
@@ -818,6 +1434,52 @@ document.querySelectorAll("[data-confidence]").forEach(btn => {
   });
 })();
 
+// ---------- MOBILE KEYBOARD: keep the search field pinned while typing ----------
+// On phones the search box lives in a sticky top:0 bar. Typing calls render(),
+// which shrinks the results list; the page gets shorter, the browser clamps the
+// scroll back toward the top, and the sticky bar un-pins and drops down — pushing
+// the field below the keyboard/suggestion strip. While a field in the bar is
+// focused we pin the bar with position:fixed so it can't move, using a spacer of
+// equal height so the list below doesn't jump.
+(function () {
+  const bar = document.getElementById("filterBar");
+  if (!bar) return;
+  const isSmall = () => window.matchMedia("(max-width: 639px)").matches;
+  let spacer = null;
+
+  function pin() {
+    if (bar.classList.contains("kb-pinned")) return;
+    // Freeze the bar where it currently sits, not at top:0 — on first tap (page
+    // not yet scrolled) top:0 lands behind Chrome's address bar. Cap it at 30%
+    // down so a tall header can never push it too low into the keyboard.
+    const t = Math.min(
+      Math.max(0, Math.round(bar.getBoundingClientRect().top)),
+      Math.round(window.innerHeight * 0.3)
+    );
+    spacer = document.createElement("div");
+    spacer.style.height = bar.offsetHeight + "px";
+    spacer.setAttribute("data-kb-spacer", "");
+    bar.parentNode.insertBefore(spacer, bar.nextSibling);
+    bar.style.top = t + "px";
+    bar.classList.add("kb-pinned");
+  }
+  function unpin() {
+    bar.classList.remove("kb-pinned");
+    bar.style.top = "";
+    if (spacer) { spacer.remove(); spacer = null; }
+  }
+
+  document.addEventListener("focusin", (e) => {
+    if (!isSmall() || !bar.contains(e.target) || e.target.tagName !== "INPUT") return;
+    pin();
+  });
+  document.addEventListener("focusout", (e) => {
+    if (!bar.contains(e.target)) return;
+    // Delay so tapping the clear (✕) button inside the bar doesn't unpin/repin.
+    setTimeout(() => { if (!bar.contains(document.activeElement)) unpin(); }, 100);
+  });
+})();
+
 // ---------- CONTACT REVEAL ----------
 document.getElementById("contactBtn").addEventListener("click", function() {
   const el = document.getElementById("contactEmail");
@@ -828,7 +1490,6 @@ document.getElementById("contactBtn").addEventListener("click", function() {
 (function() {
   const toggle = document.getElementById("filterToggle");
   const rows   = document.getElementById("filterRows");
-  const icon   = document.getElementById("filterToggleIcon");
   if (!toggle || !rows) return;
 
   // On sm+ screens, always show filter rows regardless of collapsed state
@@ -841,10 +1502,18 @@ document.getElementById("contactBtn").addEventListener("click", function() {
   applyCollapse();
   window.addEventListener("resize", applyCollapse);
 
-  toggle.addEventListener("click", () => {
-    const isCollapsed = rows.classList.toggle("collapsed");
-    icon.textContent = isCollapsed ? "▾" : "▴";
-  });
+  // The top control opens the panel; closing happens from the button pinned to the
+  // bottom-right of the panel, which is where your thumb lands after scrolling it.
+  function setOpen(open) {
+    rows.classList.toggle("collapsed", !open);
+    toggle.classList.toggle("open", open);
+    toggle.innerHTML = open
+      ? 'Filters <span aria-hidden="true">&#9652;</span>'
+      : 'More filters <span aria-hidden="true">&#9662;</span>';
+  }
+  toggle.addEventListener("click", () => setOpen(rows.classList.contains("collapsed")));
+  const closeBtn = document.getElementById("filterCloseBtn");
+  if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
 
   // Update scroll-padding-top to match the actual filter bar height
   function updateScrollPadding() {
@@ -879,7 +1548,633 @@ loadData().then(() => {
     if (t === 'weekly' && !d.day) DAILY_DEAL_KEYS.add(d.venue + '||' + d.title);
   });
   render();
+  document.dispatchEvent(new Event('venuedata-ready')); // lets a #venue/<slug> deep-link open on load
 }); // re-renders once data is loaded
+</script>
+
+<!-- Venue detail modal -->
+<div class="sd-overlay" id="venueModal" role="dialog" aria-modal="true" aria-label="Venue details">
+  <div class="sd-card vp-card">
+    <button class="sd-close" id="venueClose" aria-label="Close">&times;</button>
+    <div id="venueProfileBody"></div>
+  </div>
+</div>
+
+<!-- Full-screen deals map (Leaflet loads on first open) -->
+<div id="mapView" class="map-view" aria-hidden="true">
+  <div class="map-bar">
+    <span class="map-title">&#128506; Deals map</span>
+    <div class="map-search" id="mapSearchWrap">
+      <input id="mapSearchInput" type="text" placeholder="Search a venue on the map…" autocomplete="off" aria-label="Search a venue on the map">
+      <button type="button" id="mapSearchClear" class="map-search-clear" aria-label="Clear search">&#10005;</button>
+      <div id="mapSearchAc" class="map-ac" role="listbox"></div>
+    </div>
+    <label class="map-day">Day <select id="mapDaySelect"></select></label>
+    <button id="mapLocateBtn" type="button" class="map-btn">&#128205; Use my location</button>
+    <span id="mapCount" class="map-count"></span>
+    <button id="mapCloseBtn" type="button" class="map-close" aria-label="Close map">&times;</button>
+  </div>
+  <div id="mapCanvas" class="map-canvas"></div>
+</div>
+
+<script>
+// Venue detail panel controller (#venue/<slug> drives it; Back button closes it)
+(function(){
+  var modal = document.getElementById('venueModal');
+  var body  = document.getElementById('venueProfileBody');
+  var closeBtn = document.getElementById('venueClose');
+  // Where the list was scrolled to when the panel opened. Closing the panel clears the
+  // hash, and clearing a hash sends the browser to the top of the page — so put the list
+  // back where it was. Plain in-memory variable: no storage, no cookie, nothing to load.
+  var listScrollY = null;
+
+  function show(html){
+    if (!modal.classList.contains('open')) {
+      listScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+    body.innerHTML = html;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+    if (window.hydrateVenueSocial) window.hydrateVenueSocial(body);
+  }
+  function hide(){
+    var wasOpen = modal.classList.contains('open');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (wasOpen && listScrollY !== null) {
+      var y = listScrollY;
+      listScrollY = null;
+      window.scrollTo(0, y);
+      // The hash-clear jump can land a frame later, so re-assert once after paint.
+      requestAnimationFrame(function(){ window.scrollTo(0, y); });
+    }
+  }
+  function syncFromHash(){
+    var md = location.hash.match(/^#deal\/(.+)$/);
+    if (md && DEAL_SLUGS[decodeURIComponent(md[1])]) { show(renderDealDetail(decodeURIComponent(md[1]))); return; }
+    var m = location.hash.match(/^#venue\/(.+)$/);
+    var name = m && VENUE_SLUGS[decodeURIComponent(m[1])];
+    if (name) { show(renderVenueProfile(name)); } else { hide(); }
+  }
+  function clearHash(){ if (location.hash.indexOf('#venue/') === 0 || location.hash.indexOf('#deal/') === 0) { location.hash = ''; } else { hide(); } }
+  document.addEventListener('click', function(e){
+    if (!e.target.closest) return;
+    var dt = e.target.closest('[data-deal-open]');
+    if (dt) { e.preventDefault(); location.hash = 'deal/' + dt.getAttribute('data-deal-open'); return; }
+    var t = e.target.closest('[data-venue-open]');
+    if (t) {
+      // A modified click on the venue's /venue/<slug>.html link belongs to the browser
+      // (new tab, new window, save target) — only a plain left click opens the panel.
+      if (t.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0)) return;
+      e.preventDefault(); location.hash = 'venue/' + t.getAttribute('data-venue-open'); return;
+    }
+    // Tapping anywhere on a deal card (except its own buttons/links) opens the deal's landing page,
+    // which carries the prominent "Add to plan" action.
+    if (!e.target.closest('button, a, input, select, label, textarea')) {
+      var card = e.target.closest('.deal-card[data-card-slug]');
+      if (card) { location.hash = 'deal/' + card.getAttribute('data-card-slug'); }
+    }
+  });
+  if (closeBtn) closeBtn.addEventListener('click', clearHash);
+  modal.addEventListener('click', function(e){ if (e.target === modal) clearHash(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) clearHash(); });
+  window.addEventListener('hashchange', syncFromHash);
+  document.addEventListener('venuedata-ready', syncFromHash);
+})();
+</script>
+
+<script>
+// Ratings + comments (anonymous). Reads direct from Supabase; writes via Netlify functions.
+(function(){
+  function sbGet(path){
+    return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } })
+      .then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; });
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function deviceId(){
+    var k = 'wd_device', v = localStorage.getItem(k);
+    if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); localStorage.setItem(k, v); }
+    return v;
+  }
+  function timeAgo(iso){
+    var s = Math.floor((Date.now() - new Date(iso).getTime())/1000);
+    if (s < 60) return 'just now';
+    var m = Math.floor(s/60); if (m < 60) return m + 'm ago';
+    var h = Math.floor(m/60); if (h < 24) return h + 'h ago';
+    var d = Math.floor(h/24); if (d < 7) return d + 'd ago';
+    return new Date(iso).toLocaleDateString('en-NZ', { day:'numeric', month:'short' });
+  }
+  function paintStars(wrap, value){ wrap.querySelectorAll('.vr-star').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.star) <= value); }); }
+  function summaryText(avg, count){ return !count ? 'No ratings yet — tap a star to be the first' : '<b>' + avg.toFixed(1) + '</b> &#9733; (' + count + ' rating' + (count === 1 ? '' : 's') + ')'; }
+  function hydrateRating(wrap){
+    var slug = wrap.dataset.vrSlug;
+    var summary = wrap.querySelector('[data-vr-summary]');
+    var mine = Number(localStorage.getItem('wd_vote_' + slug) || 0);
+    var state = { avg: 0, count: 0 };
+    sbGet('rating_summary?venue_slug=eq.' + encodeURIComponent(slug) + '&select=avg_stars,num_ratings').then(function(rows){
+      if (rows && rows[0]) { state.avg = Number(rows[0].avg_stars) || 0; state.count = Number(rows[0].num_ratings) || 0; }
+      summary.innerHTML = summaryText(state.avg, state.count);
+      paintStars(wrap, mine || Math.round(state.avg));
+    });
+    wrap.querySelectorAll('.vr-star').forEach(function(star){
+      star.addEventListener('mouseenter', function(){ paintStars(wrap, Number(star.dataset.star)); });
+      star.addEventListener('click', function(){
+        var val = Number(star.dataset.star);
+        paintStars(wrap, val); summary.textContent = 'Saving…'; localStorage.setItem('wd_vote_' + slug, String(val));
+        fetch('/.netlify/functions/rate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ venue_slug: slug, stars: val, device_id: deviceId() }) })
+          .then(function(r){ return r.json(); }).then(function(res){
+            if (res && res.ok) { summary.innerHTML = summaryText(res.avg, res.count) + ' &middot; <span class="vr-yours">you: ' + val + '&#9733;</span>'; }
+            else { summary.innerHTML = 'Could not save — try again'; }
+          }).catch(function(){ summary.innerHTML = 'Could not save — try again'; });
+      });
+    });
+    wrap.querySelector('.vr-stars').addEventListener('mouseleave', function(){ paintStars(wrap, mine || Math.round(state.avg)); });
+  }
+  function commentHtml(c){ return '<div class="vc-item"><p class="vc-body">' + esc(c.body) + '</p><span class="vc-time">' + timeAgo(c.created_at) + '</span></div>'; }
+  function hydrateComments(wrap){
+    var slug = wrap.dataset.vcSlug;
+    var list = wrap.querySelector('[data-vc-list]');
+    var form = wrap.querySelector('[data-vc-form]');
+    var input = wrap.querySelector('[data-vc-input]');
+    var note = wrap.querySelector('[data-vc-note]');
+    sbGet('comments?venue_slug=eq.' + encodeURIComponent(slug) + '&select=body,created_at&order=created_at.desc&limit=100').then(function(rows){
+      if (!rows || !rows.length) { list.innerHTML = '<p class="sd-hint">No comments yet. Say something!</p>'; return; }
+      list.innerHTML = rows.map(commentHtml).join('');
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var b = (input.value || '').trim(); if (!b) return;
+      var hp = form.querySelector('.vc-hp').value; var btn = form.querySelector('.vc-submit');
+      btn.disabled = true; note.textContent = 'Posting…';
+      fetch('/.netlify/functions/comment', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ venue_slug: slug, body: b, hp: hp }) })
+        .then(function(r){ return r.json(); }).then(function(res){
+          btn.disabled = false;
+          if (res && res.ok && res.comment) { if (list.querySelector('.sd-hint')) list.innerHTML = ''; list.insertAdjacentHTML('afterbegin', commentHtml(res.comment)); input.value = ''; note.textContent = 'Posted — thanks!'; }
+          else { note.textContent = (res && res.error) ? res.error : 'Could not post — try again'; }
+        }).catch(function(){ btn.disabled = false; note.textContent = 'Could not post — try again'; });
+    });
+  }
+  window.hydrateVenueSocial = function(container){
+    var vr = container.querySelector('[data-vr-slug]'); if (vr) hydrateRating(vr);
+    var vc = container.querySelector('[data-vc-slug]'); if (vc) hydrateComments(vc);
+  };
+})();
+</script>
+
+<script>
+// Deals map (Leaflet + OpenStreetMap, lazy-loaded on first open)
+(function(){
+  var CDN = { lcss:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', ljs:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+    mcss1:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css', mcss2:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css',
+    mjs:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js' };
+  var AKL = [-36.8330, 174.7960]; // Devonport/Takapuna area
+  var view = document.getElementById('mapView'), canvas = document.getElementById('mapCanvas');
+  var daySel = document.getElementById('mapDaySelect'), countEl = document.getElementById('mapCount');
+  var map = null, cluster = null, meMarker = null, didFit = false;
+  var markers = {};   // venue name -> its current marker (rebuilt each day change; used by search)
+  function loadCss(href){ return new Promise(function(res){ var l=document.createElement('link'); l.rel='stylesheet'; l.href=href; l.onload=res; l.onerror=res; document.head.appendChild(l); }); }
+  function loadJs(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  function ensureLeaflet(){ if (window.L && window.L.markerClusterGroup) return Promise.resolve();
+    return Promise.all([loadCss(CDN.lcss), loadCss(CDN.mcss1), loadCss(CDN.mcss2)]).then(function(){ return loadJs(CDN.ljs); }).then(function(){ return loadJs(CDN.mjs); }); }
+  function buildDaySelect(){
+    var opts = ['<option value="all">Every day</option>'];
+    DAYS.forEach(function(d){ opts.push('<option value="'+d+'">'+d+'</option>'); });
+    daySel.innerHTML = opts.join('');
+    daySel.value = new Date().toLocaleDateString('en-NZ', { weekday:'long' });
+  }
+  function dealsForVenueOnDay(name, day){ var out = []; (DEALS||[]).forEach(function(d){ if (d.venue !== name) return; if (day === 'all' || dealAppliesToDay(d, day)) out.push(d); }); return out; }
+  function popupHtml(name, deals){
+    var v = VENUES_MAP[name] || {}, slug = v._slug || slugify(name);
+    // Collapse a deal that runs several days (same title → same dealSlug) to one row.
+    var _seenDeal = {};
+    var shown = deals.filter(function(d){ var s = dealSlug(d); if (_seenDeal[s]) return false; _seenDeal[s] = true; return true; }).slice(0,4);
+    // Each deal gets its OWN add button so you pick the one you want, instead of a single
+    // button that dumped every one of the venue's deals into the plan at once.
+    var items = shown.map(function(d){ var t = (d.start && d.end) ? formatTime(d.start)+'–'+formatTime(d.end) : (d.start ? 'from '+formatTime(d.start) : ''); return '<div class="map-popup-deal"><span class="map-popup-when">'+(d.day || 'Deal')+(t ? ' · '+t : '')+'</span><br>'+(d.title || '')+'<button type="button" class="map-popup-add-one" data-plan-add="'+dealSlug(d)+'" data-plan-label-on="&#10003; In plan" data-plan-label-off="&#43; Plan">&#43; Plan</button></div>'; }).join('');
+    return '<div class="map-popup-name">'+name+'</div>'+items+
+      '<a class="map-popup-btn" data-map-venue="'+slug+'">View details &amp; rate &rarr;</a>';
+  }
+  function rebuild(){
+    if (!map) return;
+    if (cluster) cluster.clearLayers(); else { cluster = L.markerClusterGroup({ maxClusterRadius: 45 }); map.addLayer(cluster); }
+    markers = {};
+    var day = daySel.value, n = 0;
+    Object.keys(VENUES_MAP).forEach(function(name){
+      var v = VENUES_MAP[name];
+      if (typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
+      var deals = dealsForVenueOnDay(name, day); if (!deals.length) return;
+      n++; var mk = L.marker([v.lat, v.lng]); mk.bindPopup(popupHtml(name, deals)); cluster.addLayer(mk); markers[name] = mk;
+    });
+    countEl.textContent = n + ' venue' + (n === 1 ? '' : 's') + (day === 'all' ? '' : ' on ' + day);
+  }
+  function openMap(){
+    view.classList.add('open'); view.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; countEl.textContent = 'Loading map…';
+    ensureLeaflet().then(function(){
+      if (!map){ map = L.map(canvas).setView(AKL, 13); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map); buildDaySelect(); daySel.addEventListener('change', rebuild); }
+      setTimeout(function(){
+        map.invalidateSize(); rebuild();
+        // Frame the venues we actually have. The hardcoded AKL centre at z13 shows half of
+        // Auckland while every venue sits on the North Shore, so the map opens looking empty.
+        // Fit once only, so changing the day filter doesn't yank the view out from under you.
+        if (!didFit && cluster && cluster.getLayers().length){
+          var b = cluster.getBounds();
+          if (b && b.isValid()){ map.fitBounds(b, { padding: [40, 40], maxZoom: 15 }); didFit = true; }
+        }
+      }, 80);
+    }).catch(function(){ countEl.textContent = 'Map failed to load — check your connection'; });
+  }
+  function closeMap(){ view.classList.remove('open'); view.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+  document.getElementById('mapViewBtn').addEventListener('click', openMap);
+  document.getElementById('mapCloseBtn').addEventListener('click', closeMap);
+  document.getElementById('mapLocateBtn').addEventListener('click', function(){
+    if (!map || !navigator.geolocation){ countEl.textContent = 'Location not available'; return; }
+    countEl.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function(pos){ var ll = [pos.coords.latitude, pos.coords.longitude]; if (meMarker) map.removeLayer(meMarker); meMarker = L.circleMarker(ll, { radius:8, color:'#2563eb', fillColor:'#3b82f6', fillOpacity:0.9, weight:2 }).addTo(map).bindPopup('You are here'); map.setView(ll, 15); rebuild(); },
+      function(){ countEl.textContent = 'Location unavailable (permission denied?)'; });
+  });
+  document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-map-venue]'); if (b){ e.preventDefault(); closeMap(); location.hash = 'venue/' + b.getAttribute('data-map-venue'); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && view.classList.contains('open')) closeMap(); });
+
+  // ---- Venue search on the map: type a name, jump to it and open its deals popup ----
+  (function(){
+    var input = document.getElementById('mapSearchInput');
+    var clearBtn = document.getElementById('mapSearchClear');
+    var acBox = document.getElementById('mapSearchAc');
+    if (!input || !acBox) return;
+    var items = [], active = -1;
+
+    // A venue only shows on the map if it has a deal on.
+    function hasPin(name){ return dealsForVenueOnDay(name, 'all').length > 0; }
+    function search(q){
+      q = (q || '').trim().toLowerCase();
+      if (!q) return [];
+      var out = [];
+      Object.keys(VENUES_MAP).forEach(function(name){
+        var v = VENUES_MAP[name];
+        if (typeof v.lat !== 'number' || typeof v.lng !== 'number') return;
+        if (name.toLowerCase().indexOf(q) < 0) return;
+        out.push(name);
+      });
+      out = out.filter(hasPin);
+      out.sort(function(a, b){
+        var ap = a.toLowerCase().indexOf(q) === 0, bp = b.toLowerCase().indexOf(q) === 0;
+        if (ap !== bp) return ap ? -1 : 1;
+        return a < b ? -1 : 1;
+      });
+      return out.slice(0, 8);
+    }
+    function hideAc(){ acBox.classList.remove('show'); acBox.innerHTML = ''; active = -1; }
+    function renderAc(){
+      if (!items.length){ acBox.innerHTML = '<div class="map-ac-none">No matching venue with a deal on</div>'; acBox.classList.add('show'); return; }
+      acBox.innerHTML = items.map(function(name, i){
+        var v = VENUES_MAP[name] || {};
+        var sub = v.suburb || '';
+        return '<div class="map-ac-item' + (i === active ? ' active' : '') + '" role="option" data-i="' + i + '">' +
+               '<b>' + name + '</b>' + (sub ? '<div class="map-ac-sub">' + sub + '</div>' : '') + '</div>';
+      }).join('');
+      acBox.classList.add('show');
+    }
+    function gotoVenue(name){
+      var v = VENUES_MAP[name];
+      if (!v || typeof v.lat !== 'number' || !map) return;
+      // The venue may not be pinned under the current day filter — switch to "Every day" so it always shows.
+      if (daySel.value !== 'all'){ daySel.value = 'all'; rebuild(); }
+      var html = popupHtml(name, dealsForVenueOnDay(name, daySel.value));
+      // Open a MAP-owned popup right away (anchored to the venue), THEN zoom in. It's not the
+      // clustered marker's popup, so markercluster re-clustering during the zoom can't tear it
+      // off; and it opens synchronously, so a mid-select rebuild() can't race or swallow it.
+      // autoPan:false so it doesn't fight the flyTo — the popup is pinned to the venue's coords,
+      // so the zoom-in lands it centred and it stays put.
+      var p = L.popup({ closeOnClick: false, autoPan: false, maxWidth: 280 })
+        .setLatLng([v.lat, v.lng]).setContent(html).openOn(map);
+      map.flyTo([v.lat, v.lng], 17, { duration: 0.8 });
+      // Then centre the card vertically. A Leaflet popup opens UPWARD from its pin, so with the
+      // pin centred a tall card runs off the top. After the fly settles, measure the card's real
+      // position and pan by that exact offset — self-correcting, works at any final zoom.
+      var passes = 0;
+      function centre(){
+        var pe = p.getElement();
+        if (pe){
+          var pr = pe.getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
+          var dy = ((pr.top + pr.bottom) / 2) - ((mr.top + mr.bottom) / 2);
+          if (Math.abs(dy) > 10) map.panBy([0, dy], { animate: true, duration: 0.25 });
+        }
+        if (++passes < 2) setTimeout(centre, 320);
+      }
+      setTimeout(centre, 900);
+    }
+    function pick(name){ input.value = name; clearBtn.classList.add('show'); hideAc(); gotoVenue(name); }
+
+    input.addEventListener('input', function(){
+      clearBtn.classList.toggle('show', !!input.value);
+      items = search(input.value); active = -1; renderAc();
+    });
+    input.addEventListener('keydown', function(e){
+      if (!acBox.classList.contains('show')) return;
+      if (e.key === 'ArrowDown'){ e.preventDefault(); active = Math.min(active + 1, items.length - 1); renderAc(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); active = Math.max(active - 1, 0); renderAc(); }
+      else if (e.key === 'Enter'){ e.preventDefault(); if (active >= 0 && items[active]) pick(items[active]); else if (items.length) pick(items[0]); }
+      else if (e.key === 'Escape'){ hideAc(); }
+    });
+    acBox.addEventListener('mousedown', function(e){
+      var it = e.target.closest && e.target.closest('.map-ac-item'); if (!it) return;
+      e.preventDefault();
+      var i = parseInt(it.getAttribute('data-i'), 10);
+      if (items[i]) pick(items[i]);
+    });
+    input.addEventListener('focus', function(){ if (input.value){ items = search(input.value); active = -1; renderAc(); } });
+    input.addEventListener('blur', function(){ setTimeout(hideAc, 150); });
+    clearBtn.addEventListener('click', function(){ input.value = ''; clearBtn.classList.remove('show'); hideAc(); input.focus(); });
+  })();
+})();
+</script>
+
+<script>
+// ---------- WHAT'S NEW / notice board ----------
+// Add a new entry at the TOP of SITE_UPDATES (newest first) each time you change the site.
+// Give every entry a unique `id` (any stable string) — the coral "NEW" badge shows until a
+// visitor opens the panel, and re-lights whenever a newer id appears. tag: "New" | "Added" | "Update".
+(function(){
+  var SITE_UPDATES = [
+    { id:"2026-07-25-community-action", date:"2026-07-25", tag:"New", text:"New Community Action section near the bottom of the page, for petitions and local causes people ask us to pass on. First one up: Devonport Heritage's petition against Peninsula Capital's eight storey high rise in the village centre." },
+    { id:"2026-07-15-ranking", date:"2026-07-15", tag:"Update", text:"Deals are now ordered by Google rating within each suburb and each section, so the best-rated spots come first. Opening a deal's details now links you straight to the venue on Google Maps." },
+    { id:"2026-07-15-plan",    date:"2026-07-15", tag:"New", text:"Plan your night out — tap “Add to plan” on any deal (from the map, a deal card, or its details) and it drops into a notepad you can reorder. It shows the walk or drive time between each stop, then you can copy the plan or share it to Messenger, WhatsApp, wherever." },
+    { id:"2026-07-12-map",     date:"2026-07-12", tag:"New", text:"New deals map — see every venue with a deal on a chosen day laid out on one map. Tap a pin for the deal, or use your location to spot what's near you." },
+    { id:"2026-07-12-ratings", date:"2026-07-12", tag:"New", text:"You can now rate and review each deal — tap any deal card (or its “★ Rate & review”) to add a star rating or comment. No account needed." }
+  ];
+  var SEEN_KEY = "ld_whatsnew_seen";
+  var bar = document.getElementById("whatsNewBar");
+  if(!bar) return;
+  if(!SITE_UPDATES.length){ bar.style.display = "none"; return; }
+
+  var toggle = document.getElementById("whatsNewToggle");
+  var panel  = document.getElementById("whatsNewPanel");
+  var list   = document.getElementById("whatsNewList");
+  var state  = document.getElementById("whatsNewToggleState");
+  var badge  = document.getElementById("whatsNewBadge");
+
+  function tagClass(t){ return t === "Added" ? "wn-tag-added" : t === "Update" ? "wn-tag-update" : "wn-tag-new"; }
+  function fmt(iso){ return (typeof formatEventDate === "function") ? formatEventDate(iso) : iso; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  list.innerHTML = SITE_UPDATES.map(function(u){
+    return '<div class="wn-item">' +
+             '<span class="wn-tag ' + tagClass(u.tag) + '">' + esc(u.tag) + '</span>' +
+             '<div class="wn-body">' +
+               '<div class="wn-text">' + esc(u.text) + '</div>' +
+               '<div class="wn-date">' + esc(fmt(u.date)) + '</div>' +
+             '</div>' +
+           '</div>';
+  }).join("");
+
+  // unseen = number of entries newer than the last one the visitor acknowledged
+  var lastSeen = null;
+  try { lastSeen = localStorage.getItem(SEEN_KEY); } catch(e){}
+  var unseen;
+  if(!lastSeen){ unseen = SITE_UPDATES.length; }
+  else {
+    var idx = -1;
+    for(var i = 0; i < SITE_UPDATES.length; i++){ if(SITE_UPDATES[i].id === lastSeen){ idx = i; break; } }
+    unseen = idx === -1 ? SITE_UPDATES.length : idx;
+  }
+  function paintBadge(){
+    if(unseen > 0){ badge.textContent = unseen > 1 ? (unseen + " new") : "NEW"; badge.style.display = ""; }
+    else { badge.style.display = "none"; }
+  }
+  paintBadge();
+
+  var open = false;
+  toggle.addEventListener("click", function(){
+    open = !open;
+    panel.style.display = open ? "block" : "none";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    state.innerHTML = open ? "Hide &#9652;" : "Show &#9662;";
+    if(open && unseen > 0){
+      unseen = 0; paintBadge();
+      try { localStorage.setItem(SEEN_KEY, SITE_UPDATES[0].id); } catch(e){}
+    }
+  });
+})();
+</script>
+
+<script>
+// ---------- "My plan" trip planner ----------
+// A self-contained itinerary builder. The "+ Add to plan" buttons on map popups, deal cards
+// and the deal-detail view push a deal (looked up by its slug via the global DEAL_SLUGS index)
+// into a localStorage-backed list. This slide-in notepad shows the plan, lets you reorder or
+// remove stops, then copy it as text or hand it to the phone's native share sheet
+// (Messenger, WhatsApp, SMS, ...). Reads the same globals the rest of the page declares.
+(function(){
+  var SITE_NAME = 'Local Deals by Day';
+  var SITE_URL  = 'local-deals-by-day.co.nz';
+  var STORE_KEY = 'wd_plan_v1';
+  var items = load();
+
+  function load(){ try { var a = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(items)); } catch(e){} }
+
+  // Build a self-contained plan item from a deal slug, so the notepad and text export
+  // never need to re-hit the data files.
+  function itemFromSlug(slug){
+    var e = (typeof DEAL_SLUGS !== 'undefined') && DEAL_SLUGS[slug];
+    if (!e || !e.rep) return null;
+    var d = e.rep;
+    var when = (e.days && e.days.size) ? formatDayRange(e.days)
+             : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : 'Every day');
+    var time = (d.start && d.end) ? formatTime(d.start) + '–' + formatTime(d.end)
+             : (d.start ? 'from ' + formatTime(d.start) : '');
+    var v = (typeof VENUES_MAP !== 'undefined') && VENUES_MAP[d.venue];
+    var lat = (v && typeof v.lat === 'number') ? v.lat : null;
+    var lng = (v && typeof v.lng === 'number') ? v.lng : null;
+    return { slug:slug, title:d.title || 'Deal', venue:d.venue || '', suburb:d.suburb || '', when:when, time:time, lat:lat, lng:lng };
+  }
+
+  function has(slug){ return items.some(function(x){ return x.slug === slug; }); }
+
+  function add(slugs){
+    var added = 0;
+    String(slugs).split('|').forEach(function(slug){
+      slug = slug.trim(); if (!slug || has(slug)) return;
+      var it = itemFromSlug(slug); if (!it) return;
+      items.push(it); added++;
+    });
+    if (added){ save(); render(); if (document.querySelector('.map-view.open')) bumpFab(); else openPanel(); }
+    refreshButtons();
+    return added;
+  }
+  function removeAt(i){ items.splice(i, 1); save(); render(); refreshButtons(); }
+  function move(i, dir){ var j = i + dir; if (j < 0 || j >= items.length) return; var t = items[i]; items[i] = items[j]; items[j] = t; save(); render(); }
+  function clearAll(){ items = []; save(); render(); refreshButtons(); }
+
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'wd-plan-fab';
+  fab.innerHTML = '&#128203; My plan <span class="wd-plan-fab-count">0</span>';
+
+  var backdrop = document.createElement('div'); backdrop.className = 'wd-plan-backdrop';
+  var panel = document.createElement('aside'); panel.className = 'wd-plan-panel'; panel.setAttribute('aria-hidden', 'true');
+  panel.innerHTML =
+    '<div class="wd-plan-head"><h3>My plan</h3><button type="button" class="wd-plan-close" aria-label="Close plan">&times;</button></div>' +
+    '<div class="wd-plan-list"></div>' +
+    '<div class="wd-plan-foot">' +
+      '<div class="wd-plan-actions">' +
+        '<button type="button" class="wd-plan-btn ghost" data-plan-copy>&#128203; Copy as text</button>' +
+        '<button type="button" class="wd-plan-btn primary" data-plan-share>&#8599; Share</button>' +
+      '</div>' +
+      '<button type="button" class="wd-plan-clear" data-plan-clearall>Clear plan</button>' +
+    '</div>';
+  document.body.appendChild(fab);
+  document.body.appendChild(backdrop);
+  document.body.appendChild(panel);
+
+  var listEl = panel.querySelector('.wd-plan-list');
+  var countEl = fab.querySelector('.wd-plan-fab-count');
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+
+  // Between-stop travel estimate. Uses the lat/lng already in venues.json (no API call, no
+  // network) — straight-line distance x1.3 to approximate a street route, then simple walk/
+  // drive speeds. Runs only while the notepad is open, so it adds nothing to page load.
+  function coordsFor(it){
+    if (it && typeof it.lat === 'number' && typeof it.lng === 'number') return [it.lat, it.lng];
+    var v = (typeof VENUES_MAP !== 'undefined') && it && VENUES_MAP[it.venue];
+    if (v && typeof v.lat === 'number' && typeof v.lng === 'number') return [v.lat, v.lng];
+    return null;
+  }
+  function metresBetween(a, b){
+    var R = 6371000, toR = Math.PI / 180;
+    var dLat = (b[0] - a[0]) * toR, dLng = (b[1] - a[1]) * toR;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * toR) * Math.cos(b[0] * toR) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  function legInfo(a, b){
+    var ca = coordsFor(a), cb = coordsFor(b);
+    if (!ca || !cb) return null;
+    var straight = metresBetween(ca, cb);
+    if (straight < 25) return null;              // effectively the same spot
+    var route = straight * 1.3;                  // crow-flies -> approx walking/street route
+    var dist = route < 950 ? (Math.round(route / 50) * 50) + ' m' : (route / 1000).toFixed(1) + ' km';
+    return { walkMin: Math.max(1, Math.round(route / 80)), driveMin: Math.max(1, Math.round(route / 450)), dist: dist };
+  }
+  function legHtml(a, b){
+    var g = legInfo(a, b); if (!g) return '';
+    var txt = (g.walkMin <= 15)
+      ? '&#128694; ' + g.walkMin + ' min walk (' + g.dist + ') &middot; &#128663; ' + g.driveMin + ' min'
+      : '&#128663; ' + g.driveMin + ' min drive (' + g.dist + ')';
+    return '<div class="wd-plan-leg">' + txt + '</div>';
+  }
+  function legText(a, b){
+    var g = legInfo(a, b); if (!g) return '';
+    return (g.walkMin <= 15)
+      ? g.walkMin + ' min walk (' + g.dist + ') · ' + g.driveMin + ' min drive'
+      : g.driveMin + ' min drive (' + g.dist + ')';
+  }
+
+  function render(){
+    countEl.textContent = items.length;
+    fab.classList.toggle('show', items.length > 0);
+    var copyBtn = panel.querySelector('[data-plan-copy]'), shareBtn = panel.querySelector('[data-plan-share]'), clearBtn = panel.querySelector('[data-plan-clearall]');
+    var empty = items.length === 0;
+    copyBtn.disabled = empty; shareBtn.disabled = empty; clearBtn.style.display = empty ? 'none' : 'block';
+    if (empty){ listEl.innerHTML = '<p class="wd-plan-empty">Your plan is empty.<br>Open the map and tap <b>+ Add to plan</b> on a deal to start building a night out.</p>'; return; }
+    var html = '';
+    items.forEach(function(it, i){
+      var meta = [it.venue, it.suburb].filter(Boolean).join(' · ');
+      var when = [it.when, it.time].filter(Boolean).join(' · ');
+      html += '<div class="wd-plan-item" draggable="true" data-idx="' + i + '">' +
+        '<div class="wd-plan-move">' +
+          '<button type="button" data-plan-up aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
+          '<button type="button" data-plan-down aria-label="Move down"' + (i === items.length - 1 ? ' disabled' : '') + '>&#9660;</button>' +
+        '</div>' +
+        '<div class="wd-plan-item-body"><div class="wd-plan-item-title">' + esc(it.title) + '</div>' +
+          '<div class="wd-plan-item-meta">' + esc(meta) + (when ? '<br>' + esc(when) : '') + '</div></div>' +
+        '<button type="button" class="wd-plan-remove" data-plan-remove aria-label="Remove from plan">&times;</button>' +
+      '</div>';
+      if (i < items.length - 1) html += legHtml(it, items[i + 1]);
+    });
+    listEl.innerHTML = html;
+  }
+
+  function planText(){
+    var lines = ['My ' + SITE_NAME + ' plan', ''];
+    items.forEach(function(it, i){
+      var where = [it.venue, it.suburb].filter(Boolean).join(', ');
+      var when = [it.when, it.time].filter(Boolean).join(' · ');
+      lines.push((i + 1) + '. ' + it.title + (where ? ' — ' + where : ''));
+      if (when) lines.push('   ' + when);
+      if (i < items.length - 1){ var leg = legText(it, items[i + 1]); if (leg) lines.push('   ↳ ' + leg); }
+    });
+    lines.push('', 'Found on ' + SITE_URL);
+    return lines.join('\n');
+  }
+
+  function refreshButtons(){
+    var nodes = document.querySelectorAll('[data-plan-add]');
+    for (var k = 0; k < nodes.length; k++){
+      var b = nodes[k];
+      var slugs = (b.getAttribute('data-plan-add') || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean);
+      var allIn = slugs.length > 0 && slugs.every(has);
+      b.classList.toggle('added', allIn);
+      var on = b.getAttribute('data-plan-label-on'), off = b.getAttribute('data-plan-label-off');
+      if (on != null && off != null){ var want = allIn ? on : off; if (b.innerHTML !== want) b.innerHTML = want; }
+    }
+  }
+
+  function openPanel(){ panel.classList.add('open'); backdrop.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
+  function closePanel(){ panel.classList.remove('open'); backdrop.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }
+  function bumpFab(){ fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+
+  fab.addEventListener('click', openPanel);
+  backdrop.addEventListener('click', closePanel);
+  panel.querySelector('.wd-plan-close').addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
+
+  // Delegated add-to-plan — works for Leaflet map popups too (they live in the DOM).
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-plan-add]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var slugs = (b.getAttribute('data-plan-add') || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean);
+    if (slugs.length > 0 && slugs.every(has)) openPanel();
+    else add(b.getAttribute('data-plan-add'));
+  });
+
+  listEl.addEventListener('click', function(e){
+    var item = e.target.closest('.wd-plan-item'); if (!item) return;
+    var i = +item.getAttribute('data-idx');
+    if (e.target.closest('[data-plan-remove]')) removeAt(i);
+    else if (e.target.closest('[data-plan-up]')) move(i, -1);
+    else if (e.target.closest('[data-plan-down]')) move(i, 1);
+  });
+
+  // Drag to reorder (desktop). Arrows above cover touch.
+  var dragFrom = null;
+  listEl.addEventListener('dragstart', function(e){ var it = e.target.closest('.wd-plan-item'); if (!it) return; dragFrom = +it.getAttribute('data-idx'); it.classList.add('dragging'); });
+  listEl.addEventListener('dragend', function(e){ var it = e.target.closest('.wd-plan-item'); if (it) it.classList.remove('dragging'); dragFrom = null; });
+  listEl.addEventListener('dragover', function(e){ e.preventDefault(); });
+  listEl.addEventListener('drop', function(e){ e.preventDefault(); var it = e.target.closest('.wd-plan-item'); if (it == null || dragFrom == null) return; var to = +it.getAttribute('data-idx'); if (to === dragFrom) return; var moved = items.splice(dragFrom, 1)[0]; items.splice(to, 0, moved); save(); render(); });
+
+  panel.querySelector('[data-plan-copy]').addEventListener('click', function(){ copyText(planText(), this); });
+  panel.querySelector('[data-plan-share]').addEventListener('click', function(){
+    var text = planText(), btn = this;
+    if (navigator.share){ navigator.share({ title: 'My ' + SITE_NAME + ' plan', text: text }).catch(function(){}); }
+    else copyText(text, btn);
+  });
+  panel.querySelector('[data-plan-clearall]').addEventListener('click', function(){ if (window.confirm('Clear your whole plan?')) clearAll(); });
+
+  function copyText(text, btn){
+    var flash = function(){ if (!btn) return; var o = btn.innerHTML; btn.innerHTML = 'Copied!'; setTimeout(function(){ btn.innerHTML = o; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(flash, function(){ fallbackCopy(text); flash(); }); }
+    else { fallbackCopy(text); flash(); }
+  }
+  function fallbackCopy(text){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); }
+
+  render();
+  // Re-sync add-button state whenever the deal list or a modal re-renders.
+  new MutationObserver(function(){ refreshButtons(); }).observe(document.body, { childList:true, subtree:true });
+
+  window.WDPlan = { add:add, open:openPanel };
+})();
 </script>
 
 <!-- Cloudflare Web Analytics -->

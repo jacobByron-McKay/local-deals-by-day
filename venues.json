@@ -10,7 +10,9 @@
     "notes": "Cafe in old brick merchants warehouse, breakfast/lunch only, dog-friendly",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/place/Lily+Eatery+Devonport/@-36.8312056,174.7965146,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37de5920b7f1:0x6cdf10b644429294!8m2!3d-36.8312056!4d174.7965146!16s%2Fg%2F11fhz0lk38"
+    "google_maps_url": "https://www.google.com/maps/place/Lily+Eatery+Devonport/@-36.8312056,174.7965146,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37de5920b7f1:0x6cdf10b644429294!8m2!3d-36.8312056!4d174.7965146!16s%2Fg%2F11fhz0lk38",
+    "lat": -36.831177,
+    "lng": 174.796219
   },
   {
     "venue": "Corelli's Cafe",
@@ -23,7 +25,9 @@
     "notes": "Open 7 days; also dinner Thu-Sat 5-9pm (Thursday dinner service added from 11 June 2026)",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Corelli's+Cafe/@-36.8291851,174.7980746,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37c337a21451:0xa9c6743d83c5c34d!8m2!3d-36.8291851!4d174.7980746!16s%2Fg%2F1vg_d10t"
+    "google_maps_url": "https://www.google.com/maps/place/Corelli's+Cafe/@-36.8291851,174.7980746,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37c337a21451:0xa9c6743d83c5c34d!8m2!3d-36.8291851!4d174.7980746!16s%2Fg%2F1vg_d10t",
+    "lat": -36.829219,
+    "lng": 174.798071
   },
   {
     "venue": "Manuka Cafe & Restaurant",
@@ -36,7 +40,9 @@
     "notes": "Operating 30+ years, NZ/European cuisine",
     "is_chain": false,
     "google_rating": 4.1,
-    "google_maps_url": "https://www.google.com/maps/search/Manuka+Cafe+Restaurant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Manuka+Cafe+Restaurant+Devonport+Auckland",
+    "lat": -36.830575,
+    "lng": 174.797511
   },
   {
     "venue": "So French Cafe",
@@ -49,7 +55,9 @@
     "notes": "French-style cafe, breakfast/lunch/pastries, 6 days a week",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/So+French+Cafe+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/So+French+Cafe+Devonport+Auckland",
+    "lat": -36.830356,
+    "lng": 174.798123
   },
   {
     "venue": "Stone Oven Bakery & Cafe",
@@ -62,7 +70,9 @@
     "notes": "Bakery cafe in 100yo art deco building [2026-07-10 rescan: FB bio now reads closed every Thursday, no kitchen menu anymore.]",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Stone+Oven+Bakery+Cafe+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Stone+Oven+Bakery+Cafe+Devonport+Auckland",
+    "lat": -36.830692,
+    "lng": 174.797015
   },
   {
     "venue": "Snacko",
@@ -75,7 +85,9 @@
     "notes": "Snack shop with ice cream parlour - small, may not run weekly deals",
     "is_chain": false,
     "google_rating": 3.0,
-    "google_maps_url": "https://www.google.com/maps/search/Snacko+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Snacko+Devonport+Auckland",
+    "lat": -36.831942,
+    "lng": 174.796938
   },
   {
     "venue": "Five Loaves Cafe",
@@ -88,7 +100,9 @@
     "notes": "Listed on TripAdvisor Devonport - verify website in Phase 2 [2026-07-10 rescan: website down (bare directory listing), FB page unavailable; IG still active but low-engagement. Recommend visit/call to confirm still trading — Google Maps still shows it open.]",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Five+Loaves+Cafe+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Five+Loaves+Cafe+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "The Living Room",
@@ -100,7 +114,9 @@
     "instagram": null,
     "notes": "Possibly closed — HappyCow lists as CLOSED. No active web presence found. HappyCow lists as CLOSED, no active web presence.",
     "status": "closed",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Devonport Deli",
@@ -113,7 +129,9 @@
     "notes": "Per TripAdvisor - verify in Phase 2",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Devonport+Deli+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Devonport+Deli+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Chiasso Coffee Roasters",
@@ -126,7 +144,9 @@
     "notes": "Artisan coffee roaster since 1997",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/search/Chiasso+Coffee+Roasters+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Chiasso+Coffee+Roasters+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Dulcie",
@@ -139,7 +159,9 @@
     "notes": "Daytime dining with harbour views",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Dulcie+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Dulcie+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Vic Road Kitchen",
@@ -151,7 +173,9 @@
     "instagram": null,
     "status": "closed",
     "notes": "Mediterranean/European, wood-fired. CLOSED. Permanently closed.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.831942,
+    "lng": 174.796938
   },
   {
     "venue": "Buona Sera",
@@ -164,7 +188,9 @@
     "notes": "Italian, ~20 years in Devonport",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Buona+Sera+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Buona+Sera+Devonport+Auckland",
+    "lat": -36.831942,
+    "lng": 174.796938
   },
   {
     "venue": "Portofino Bar & Restaurant",
@@ -177,7 +203,9 @@
     "notes": "Italian",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Portofino+Bar+Restaurant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Portofino+Bar+Restaurant+Devonport+Auckland",
+    "lat": -36.831942,
+    "lng": 174.796938
   },
   {
     "venue": "Nicolino Restaurant & Cube Bar",
@@ -190,7 +218,9 @@
     "notes": "Mediterranean/Italian + bar; live music nights",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/The+Nicolino+Restaurant+%26+Cube+Bar/@-36.8290156,174.797656,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37c33a12871d:0x603997a8ba9b412a!8m2!3d-36.8290156!4d174.797656!16s%2Fg%2F1tdqhnm4"
+    "google_maps_url": "https://www.google.com/maps/place/The+Nicolino+Restaurant+%26+Cube+Bar/@-36.8290156,174.797656,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37c33a12871d:0x603997a8ba9b412a!8m2!3d-36.8290156!4d174.797656!16s%2Fg%2F1tdqhnm4",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Hemingways Devonport",
@@ -202,7 +232,9 @@
     "instagram": null,
     "status": "closed",
     "notes": "CLOSED during COVID. Closed during COVID, did not reopen.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Asahi Sushi Bar & Restaurant",
@@ -215,7 +247,9 @@
     "notes": "Japanese sushi",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Asahi+Sushi+Bar+Restaurant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Asahi+Sushi+Bar+Restaurant+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Cafe Hung Viet",
@@ -228,7 +262,9 @@
     "notes": "Vietnamese",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Cafe+Hung+Viet+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Cafe+Hung+Viet+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Danryu",
@@ -241,7 +277,9 @@
     "notes": "No website or Facebook. Instagram only — bookings by email. Very active IG with customer photos; no recurring deals found.",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/search/Danryu+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Danryu+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "The Flying Rickshaw",
@@ -254,7 +292,9 @@
     "notes": "Indian, family-friendly",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/The+Flying+Rickshaw+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Flying+Rickshaw+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Devonport Indian Hub",
@@ -267,7 +307,9 @@
     "notes": "Indian & Asian",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/search/Devonport+Indian+Hub+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Devonport+Indian+Hub+Devonport+Auckland",
+    "lat": -36.830073,
+    "lng": 174.797656
   },
   {
     "venue": "Go Goa Eatery (Clarry's)",
@@ -280,7 +322,9 @@
     "notes": "Goan cuisine",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Go+Goa+Eatery+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Go+Goa+Eatery+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Akdeniz Bar Cafe Restaurant",
@@ -293,7 +337,9 @@
     "notes": "Mediterranean/Turkish",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Akdeniz+Bar+Cafe+Restaurant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Akdeniz+Bar+Cafe+Restaurant+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Devon on the Wharf",
@@ -306,7 +352,9 @@
     "notes": "Active online presence but no confirmed recurring deals. Call or visit.",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Devon+on+the+Wharf+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Devon+on+the+Wharf+Devonport+Auckland",
+    "lat": -36.833264,
+    "lng": 174.795524
   },
   {
     "venue": "Riba Fish & Chips Cafe",
@@ -319,7 +367,9 @@
     "notes": "Seafood/fish & chips - may skip if takeaway-only with no deals",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Riba+Fish+Chips+Cafe+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Riba+Fish+Chips+Cafe+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "McHughs of Cheltenham",
@@ -331,7 +381,9 @@
     "instagram": null,
     "status": "closed",
     "notes": "CLOSED 2026. Waterfront function/restaurant. Closed 2026.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.824219,
+    "lng": 174.809764
   },
   {
     "venue": "Harry's Burger Punk",
@@ -344,7 +396,9 @@
     "notes": "Burger restaurant",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/Harry%27s+Burger+Punk+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Harry%27s+Burger+Punk+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Vondel",
@@ -357,7 +411,9 @@
     "notes": "Neighbourhood eatery + craft beer/wine bar; seasonal menu. Weekly specials: Taco Tuesday, Dumpling Thursday (4pm-late), Sunday Roast. Socials + address verified 2026-06-25.",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Vondel+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Vondel+Devonport+Auckland",
+    "lat": -36.830595,
+    "lng": 174.798061
   },
   {
     "venue": "The Patriot",
@@ -370,7 +426,9 @@
     "notes": "English-themed pub; quiz Tuesdays; live music Fridays; 14+ taps",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/The+Patriot+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Patriot+Devonport+Auckland",
+    "lat": -36.830286,
+    "lng": 174.798091
   },
   {
     "venue": "Vic Road Wine Bar & Cellar",
@@ -383,7 +441,9 @@
     "notes": "Wine bar + retail; rotating wines, tap beers, tapas",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Vic+Road+Wine+Bar+Cellar+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Vic+Road+Wine+Bar+Cellar+Devonport+Auckland",
+    "lat": -36.831942,
+    "lng": 174.796938
   },
   {
     "venue": "Tiny Triumphs",
@@ -396,7 +456,9 @@
     "notes": "Cosy bar; good drinks selection",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Tiny+Triumphs+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Tiny+Triumphs+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Signal Hill",
@@ -409,7 +471,9 @@
     "notes": "Modern bar/eatery in historic homestead",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Signal+Hill+Restaurant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Signal+Hill+Restaurant+Devonport+Auckland",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "The Kestrel",
@@ -422,7 +486,9 @@
     "notes": "Bar/restaurant at Devonport Wharf. Daily specials Mon-Sun, all high confidence from website.",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/The+Kestrel+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Kestrel+Devonport+Auckland",
+    "lat": -36.833264,
+    "lng": 174.795524
   },
   {
     "venue": "The Esplanade Hotel (Bar & Grill)",
@@ -435,7 +501,9 @@
     "notes": "Waterfront 1903 boutique hotel; popular happy hour spot per Urban List",
     "is_chain": false,
     "google_rating": 3.7,
-    "google_maps_url": "https://www.google.com/maps/search/The+Esplanade+Hotel+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Esplanade+Hotel+Devonport+Auckland",
+    "lat": -36.828674,
+    "lng": 174.796716
   },
   {
     "venue": "The Officers Mess",
@@ -461,7 +529,9 @@
     "notes": "Oldest purpose-built cinema in Southern Hemisphere; Tuesday discount tickets noted in research",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/The+Vic+Victoria+Theatre+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Vic+Victoria+Theatre+Devonport+Auckland",
+    "lat": -36.829132,
+    "lng": 174.798139
   },
   {
     "venue": "Torpedo Bay Navy Museum",
@@ -474,7 +544,9 @@
     "notes": "Naval museum with on-site cafe",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Torpedo+Bay+Navy+Museum+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Torpedo+Bay+Navy+Museum+Devonport+Auckland",
+    "lat": -36.828854,
+    "lng": 174.809239
   },
   {
     "venue": "Devonport Museum",
@@ -487,7 +559,9 @@
     "notes": "Limited hours: Tue-Thu 10-12, weekends 12-4",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Devonport+Museum+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Devonport+Museum+Devonport+Auckland",
+    "lat": -36.825266,
+    "lng": 174.80338
   },
   {
     "venue": "Devonport Explorer Tours",
@@ -500,7 +574,9 @@
     "notes": "Hourly bus tour of volcanic cones Google Maps listing is under \"Devonport Tour Company\" (devonporttours.co.nz).",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/Devonport+Tour+Company/@-36.8429958,174.7668787,17z/data=!4m6!3m5!1s0x6d0d47f915b58f33:0x14cb0bee5262a0e7!8m2!3d-36.8429958!4d174.7668787!16s%2Fg%2F1wz52xb5"
+    "google_maps_url": "https://www.google.com/maps/place/Devonport+Tour+Company/@-36.8429958,174.7668787,17z/data=!4m6!3m5!1s0x6d0d47f915b58f33:0x14cb0bee5262a0e7!8m2!3d-36.8429958!4d174.7668787!16s%2Fg%2F1wz52xb5",
+    "lat": -36.833264,
+    "lng": 174.795524
   },
   {
     "venue": "Devonport Chocolates",
@@ -513,7 +589,9 @@
     "notes": "Family chocolate factory - may be skip (retail not deals)",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/Devonport+Chocolates/@-36.8308334,174.7961286,17z/data=!4m6!3m5!1s0x6d0d37dd3cc7ad19:0x8a9836eecd1476ec!8m2!3d-36.8308334!4d174.7961286!16s%2Fg%2F1vxz9tdz"
+    "google_maps_url": "https://www.google.com/maps/place/Devonport+Chocolates/@-36.8308334,174.7961286,17z/data=!4m6!3m5!1s0x6d0d37dd3cc7ad19:0x8a9836eecd1476ec!8m2!3d-36.8308334!4d174.7961286!16s%2Fg%2F1vxz9tdz",
+    "lat": -36.830883,
+    "lng": 174.796247
   },
   {
     "venue": "DEPOT Artspace",
@@ -526,7 +604,10 @@
     "notes": "Art gallery & creative space; not a deals venue but worth checking for events",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/DEPOT+Artspace+28+Clarence+Street+Devonport"
+    "google_maps_url": "https://www.google.com/maps/search/DEPOT+Artspace+28+Clarence+Street+Devonport",
+    "lat": -36.829731,
+    "lng": 174.797538,
+    "geo_approx": true
   },
   {
     "venue": "Magic Broomstick Tours",
@@ -539,7 +620,9 @@
     "notes": "Segway tours Google Maps listed as \"Magic Broomstick Segway Tours\".",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/place/Magic+Broomstick+Segway+Tours/@-36.8333836,174.7957631,17z/data=!4m6!3m5!1s0x6d0d37dda2b36ca3:0x8b8d200483d4a627!8m2!3d-36.8333836!4d174.7957631!16s%2Fg%2F1wnf1714"
+    "google_maps_url": "https://www.google.com/maps/place/Magic+Broomstick+Segway+Tours/@-36.8333836,174.7957631,17z/data=!4m6!3m5!1s0x6d0d37dda2b36ca3:0x8b8d200483d4a627!8m2!3d-36.8333836!4d174.7957631!16s%2Fg%2F1wnf1714",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Victorian High Tea",
@@ -552,7 +635,9 @@
     "notes": "Venue is Peace & Plenty Inn, 6 Flagstaff Terrace, Devonport. Victorian High Tea every Sat & Sun 12pm-4pm.",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Peace+%26+Plenty+Inn/@-36.8307762,174.7982483,17z/data=!4m6!3m5!1s0x6d0d37dcb8dcd8ef:0x6203451890630ece!8m2!3d-36.8307762!4d174.7982483!16s%2Fg%2F11w7kv_1xs"
+    "google_maps_url": "https://www.google.com/maps/place/Peace+%26+Plenty+Inn/@-36.8307762,174.7982483,17z/data=!4m6!3m5!1s0x6d0d37dcb8dcd8ef:0x6203451890630ece!8m2!3d-36.8307762!4d174.7982483!16s%2Fg%2F11w7kv_1xs",
+    "lat": -36.829731,
+    "lng": 174.797538
   },
   {
     "venue": "Regatta Bar & Eatery",
@@ -565,7 +650,10 @@
     "is_chain": true,
     "notes": "Beachfront, popular evening spot, fish & chips + BBQ menu",
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Regatta+Bar+Eatery+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Regatta+Bar+Eatery+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Ajisen Ramen Takapuna",
@@ -578,7 +666,9 @@
     "is_chain": true,
     "notes": "Japanese ramen chain",
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Ajisen+Ramen+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Ajisen+Ramen+Takapuna+Auckland",
+    "lat": -36.789313,
+    "lng": 174.771304
   },
   {
     "venue": "Al Forno",
@@ -591,7 +681,10 @@
     "notes": "Italian, well-loved",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Al+Forno+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Al+Forno+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Aubergine Restaurant",
@@ -604,7 +697,9 @@
     "notes": "Fine dining",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Aubergine+Restaurant+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Aubergine+Restaurant+Takapuna+Auckland",
+    "lat": -36.787042,
+    "lng": 174.773071
   },
   {
     "venue": "Basu Lounge",
@@ -617,7 +712,9 @@
     "notes": "Low activity Facebook page (~203 likes). No dedicated Instagram found.",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Basu+Lounge+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Basu+Lounge+Takapuna+Auckland",
+    "lat": -36.78984,
+    "lng": 174.772942
   },
   {
     "venue": "Benny's American Burger",
@@ -630,7 +727,9 @@
     "notes": "Burger restaurant",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Benny%27s+American+Burger+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Benny%27s+American+Burger+Takapuna+Auckland",
+    "lat": -36.786561,
+    "lng": 174.772674
   },
   {
     "venue": "Botticelli",
@@ -643,7 +742,9 @@
     "notes": "Italian",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Botticelli+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Botticelli+Takapuna+Auckland",
+    "lat": -36.786143,
+    "lng": 174.772621
   },
   {
     "venue": "Box'd",
@@ -655,7 +756,9 @@
     "instagram": null,
     "notes": "Casual dining/cafe CLOSED (confirmed permanently closed June 2026).",
     "is_chain": false,
-    "status": "closed"
+    "status": "closed",
+    "lat": -36.788596,
+    "lng": 174.771918
   },
   {
     "venue": "Daikoku Restaurant",
@@ -668,7 +771,9 @@
     "is_chain": true,
     "notes": "Japanese teppanyaki chain (Albany, Botany, Takapuna, Quay St, Hamilton). Takapuna-specific dinner specials: Tue 25% off, Wed Steak Night, Thu Seafood Night. Announced June 2024 — call 09-273-8222 to verify still running.",
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/Daikoku+Restaurant+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Daikoku+Restaurant+Takapuna+Auckland",
+    "lat": -36.787042,
+    "lng": 174.773071
   },
   {
     "venue": "Dak Hanmari Korean BBQ",
@@ -681,7 +786,9 @@
     "notes": "Buffet-style pricing: lunch ~$36.90, dinner ~$49.90 all-you-can-eat. Standard menu prices, not a specific deal.",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/Dak+Hanmari+Korean+BBQ+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Dak+Hanmari+Korean+BBQ+Takapuna+Auckland",
+    "lat": -36.789254,
+    "lng": 174.769373
   },
   {
     "venue": "Freaky Burger and Tacos",
@@ -694,7 +801,9 @@
     "notes": "Burgers + tacos",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Freaky+Burger+and+Tacos+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Freaky+Burger+and+Tacos+Takapuna+Auckland",
+    "lat": -36.783429,
+    "lng": 174.773911
   },
   {
     "venue": "French Rendez-vous",
@@ -707,7 +816,10 @@
     "notes": "French cafe at Pumphouse Theatre [2026-07-10 rescan: business.site page 404s, but Maps listing is active/open.]",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/French+Rendez-vous+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/French+Rendez-vous+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Frenchy's Crepes Takapuna",
@@ -719,7 +831,9 @@
     "instagram": "https://www.instagram.com/frenchyscrepes.nz/",
     "status": "closed",
     "notes": "CLOSED. Crepes cafe.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.787054,
+    "lng": 174.772574
   },
   {
     "venue": "Hanoi Haven",
@@ -732,7 +846,9 @@
     "notes": "Vietnamese",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Hanoi+Haven+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Hanoi+Haven+Takapuna+Auckland",
+    "lat": -36.787624,
+    "lng": 174.77224
   },
   {
     "venue": "Hong's Korean Restaurant",
@@ -745,7 +861,9 @@
     "notes": "Korean - IG only",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Hong%27s+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Hong%27s+Takapuna+Auckland",
+    "lat": -36.787021,
+    "lng": 174.772337
   },
   {
     "venue": "Karam Eatery & Bar",
@@ -759,7 +877,9 @@
     "is_chain": false,
     "status": "closed",
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Karam+Eatery+Bar+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Karam+Eatery+Bar+Takapuna+Auckland",
+    "lat": -36.788248,
+    "lng": 174.767608
   },
   {
     "venue": "Katsubi Takapuna",
@@ -772,7 +892,9 @@
     "is_chain": true,
     "notes": "Japanese katsu",
     "google_rating": 3.1,
-    "google_maps_url": "https://www.google.com/maps/search/Katsubi+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Katsubi+Takapuna+Auckland",
+    "lat": -36.787543,
+    "lng": 174.771229
   },
   {
     "venue": "Korean Myung Dong",
@@ -785,7 +907,9 @@
     "notes": "Korean",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Korean+Myung+Dong+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Korean+Myung+Dong+Takapuna+Auckland",
+    "lat": -36.789573,
+    "lng": 174.772399
   },
   {
     "venue": "Kyoto",
@@ -798,7 +922,10 @@
     "notes": "Japanese - mall location [2026-07-10 rescan: website dead / delisted on Google Maps, but still open per Maps listing.]",
     "is_chain": false,
     "google_rating": 2.1,
-    "google_maps_url": "https://www.google.com/maps/search/Kyoto+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Kyoto+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Kyoya Japanese Restaurant",
@@ -811,7 +938,9 @@
     "notes": "Japanese",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Kyoya+Japanese+Restaurant+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Kyoya+Japanese+Restaurant+Takapuna+Auckland",
+    "lat": -36.790296,
+    "lng": 174.773271
   },
   {
     "venue": "Lucky Life",
@@ -824,7 +953,10 @@
     "notes": "Cantonese [2026-07-10 rescan: chowluckclub.com is now a generic directory site, not the restaurant's own — venue still open per Maps.]",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Lucky+Life+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Lucky+Life+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Main Beach Takapuna",
@@ -837,7 +969,10 @@
     "notes": "Multi-venue beachfront complex [2026-07-10 rescan: website now redirects to the same generic directory as Lucky Life — venue still open per Maps.]",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Main+Beach+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Main+Beach+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Moo Moo Smokehouse",
@@ -850,7 +985,9 @@
     "notes": "American smokehouse/BBQ",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Moo+Moo+Smokehouse+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Moo+Moo+Smokehouse+Takapuna+Auckland",
+    "lat": -36.788584,
+    "lng": 174.774022
   },
   {
     "venue": "Nanam",
@@ -863,7 +1000,9 @@
     "notes": "Asian",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Nanam+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Nanam+Takapuna+Auckland",
+    "lat": -36.783102,
+    "lng": 174.773603
   },
   {
     "venue": "Portofino Takapuna",
@@ -876,7 +1015,9 @@
     "notes": "Italian (different branch from Devonport Portofino)",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Portofino+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Portofino+Takapuna+Auckland",
+    "lat": -36.785411,
+    "lng": 174.773039
   },
   {
     "venue": "Renkon",
@@ -889,7 +1030,9 @@
     "notes": "Japanese",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/search/Renkon+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Renkon+Takapuna+Auckland",
+    "lat": -36.787498,
+    "lng": 174.769756
   },
   {
     "venue": "Rosie's Red Hot Cantina",
@@ -902,7 +1045,10 @@
     "is_chain": true,
     "notes": "Mexican cantina (Joylab/Star Group)",
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/Rosie's+Red-Hot+Cantina+-+Takapuna/@-36.7871483,174.7740358,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37d7ce9fb9cd:0x7cb095ebd1cbf382!8m2!3d-36.7871483!4d174.7740358!16s%2Fg%2F11w9x6d9hr"
+    "google_maps_url": "https://www.google.com/maps/place/Rosie's+Red-Hot+Cantina+-+Takapuna/@-36.7871483,174.7740358,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37d7ce9fb9cd:0x7cb095ebd1cbf382!8m2!3d-36.7871483!4d174.7740358!16s%2Fg%2F11w9x6d9hr",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Sake Bar Nippon",
@@ -915,7 +1061,9 @@
     "notes": "Japanese sake bar",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Sake+Bar+Nippon+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Sake+Bar+Nippon+Takapuna+Auckland",
+    "lat": -36.787445,
+    "lng": 174.769722
   },
   {
     "venue": "Sam's Mediterranean Eatery",
@@ -928,7 +1076,9 @@
     "notes": "Mediterranean + food store",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Sam%27s+Mediterranean+Eatery+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Sam%27s+Mediterranean+Eatery+Takapuna+Auckland",
+    "lat": -36.786726,
+    "lng": 174.772782
   },
   {
     "venue": "Steamboat & Korean BBQ Buffet",
@@ -941,7 +1091,9 @@
     "notes": "Website dead (404). Weekday pricing $36.99 vs weekend $39.99 per third-party FB post — confirm with venue.",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/Steamboat+%26+Korean+BBQ+Takapuna+Buffet/@-36.7880534,174.7708249,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3984bd3aa277:0xe4edbc7d3b361bff!8m2!3d-36.7880534!4d174.7708249!16s%2Fg%2F11mvmwct8j"
+    "google_maps_url": "https://www.google.com/maps/place/Steamboat+%26+Korean+BBQ+Takapuna+Buffet/@-36.7880534,174.7708249,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3984bd3aa277:0xe4edbc7d3b361bff!8m2!3d-36.7880534!4d174.7708249!16s%2Fg%2F11mvmwct8j",
+    "lat": -36.788435,
+    "lng": 174.769916
   },
   {
     "venue": "Strand Wine Bar",
@@ -954,7 +1106,9 @@
     "notes": "Wine bar. Fine Wine Thursdays from 5pm (weekly, March 2026+). Live music Sundays 3–5pm.",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Strand+Wine+Bar+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Strand+Wine+Bar+Takapuna+Auckland",
+    "lat": -36.788621,
+    "lng": 174.773126
   },
   {
     "venue": "Takapuna Surf Club",
@@ -967,7 +1121,9 @@
     "notes": "Casual club bar/restaurant",
     "is_chain": false,
     "google_rating": 4.1,
-    "google_maps_url": "https://www.google.com/maps/search/Takapuna+Surf+Club+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Takapuna+Surf+Club+Takapuna+Auckland",
+    "lat": -36.785947,
+    "lng": 174.773251
   },
   {
     "venue": "Takimi Mazesoba",
@@ -980,7 +1136,9 @@
     "notes": "Noodle bowl restaurant. Bowl prices ~$23-25. No recurring deals found.",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/Takimi+Mazesoba+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Takimi+Mazesoba+Takapuna+Auckland",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Tang Hot Pot",
@@ -993,7 +1151,9 @@
     "notes": "Chinese hot pot - IG only",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/search/Tang+Hot+Pot+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Tang+Hot+Pot+Takapuna+Auckland",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Taylors on Hurstmere",
@@ -1006,7 +1166,9 @@
     "notes": "Licensed eatery - FB only",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Taylors+on+Hurstmere+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Taylors+on+Hurstmere+Takapuna+Auckland",
+    "lat": -36.783487,
+    "lng": 174.7735
   },
   {
     "venue": "The Place",
@@ -1019,7 +1181,9 @@
     "notes": "Casual dining",
     "is_chain": false,
     "google_rating": 4.1,
-    "google_maps_url": "https://www.google.com/maps/place/The+Place/@-36.7870191,174.7724725,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7e9b6702d:0xa44dde401904a971!8m2!3d-36.7870191!4d174.7724725!16s%2Fg%2F11f30h293s"
+    "google_maps_url": "https://www.google.com/maps/place/The+Place/@-36.7870191,174.7724725,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7e9b6702d:0xa44dde401904a971!8m2!3d-36.7870191!4d174.7724725!16s%2Fg%2F11f30h293s",
+    "lat": -36.787021,
+    "lng": 174.772337
   },
   {
     "venue": "Tokyo Bay",
@@ -1032,7 +1196,9 @@
     "notes": "Japanese",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/place/Tokyo+Bay+Japanese/@-36.7869365,174.7739441,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d377d0e81fa09:0x633de3910531c093!8m2!3d-36.7869365!4d174.7739441!16s%2Fg%2F11cphr2821"
+    "google_maps_url": "https://www.google.com/maps/place/Tokyo+Bay+Japanese/@-36.7869365,174.7739441,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d377d0e81fa09:0x633de3910531c093!8m2!3d-36.7869365!4d174.7739441!16s%2Fg%2F11cphr2821",
+    "lat": -36.788584,
+    "lng": 174.774022
   },
   {
     "venue": "Wok'n Noodle Takapuna",
@@ -1045,7 +1211,9 @@
     "notes": "Asian noodles",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Wok'n+Noodle+Takapuna/@-36.7892348,174.772916,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d47fc7bf0c2e3:0xf9624107602f8305!8m2!3d-36.7892348!4d174.772916!16s%2Fg%2F11xphf4bb"
+    "google_maps_url": "https://www.google.com/maps/place/Wok'n+Noodle+Takapuna/@-36.7892348,174.772916,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d47fc7bf0c2e3:0xf9624107602f8305!8m2!3d-36.7892348!4d174.772916!16s%2Fg%2F11xphf4bb",
+    "lat": -36.789024,
+    "lng": 174.773365
   },
   {
     "venue": "St Marée",
@@ -1058,7 +1226,9 @@
     "notes": "Rebranded from Catch 21 Eatery (confirmed June 2026). 279 Google reviews.",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/St+Mar%C3%A9e/@-36.7880848,174.7731888,17z/data=!4m6!3m5!1s0x6d0d39611c7cbd8d:0xed87d9b2ce4f51d9!8m2!3d-36.7880848!4d174.7731888!16s%2Fg%2F11js7b9mjl"
+    "google_maps_url": "https://www.google.com/maps/place/St+Mar%C3%A9e/@-36.7880848,174.7731888,17z/data=!4m6!3m5!1s0x6d0d39611c7cbd8d:0xed87d9b2ce4f51d9!8m2!3d-36.7880848!4d174.7731888!16s%2Fg%2F11js7b9mjl",
+    "lat": -36.788148,
+    "lng": 174.772717
   },
   {
     "venue": "Goodness Gracious",
@@ -1071,7 +1241,10 @@
     "notes": "Bagel sandwiches, omelettes",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/search/Goodness+Gracious+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Goodness+Gracious+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Street Organics",
@@ -1084,7 +1257,10 @@
     "notes": "Organic/whole foods, vegan options",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/Street+Organics/@-36.7902817,174.7722804,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d613d1c23d:0x2eeb5d5e13679d41!8m2!3d-36.7902817!4d174.7722804!16s%2Fg%2F11dx8_fsfn"
+    "google_maps_url": "https://www.google.com/maps/place/Street+Organics/@-36.7902817,174.7722804,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d613d1c23d:0x2eeb5d5e13679d41!8m2!3d-36.7902817!4d174.7722804!16s%2Fg%2F11dx8_fsfn",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Cafe Botannix",
@@ -1097,7 +1273,9 @@
     "notes": "Garden centre cafe",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/place/Cafe+Botannix+Takapuna/@-36.7839348,174.7733086,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ffcf7b7905:0xbfd7dd022cb55dc2!8m2!3d-36.7839348!4d174.7733086!16s%2Fg%2F11jp81cp5b"
+    "google_maps_url": "https://www.google.com/maps/place/Cafe+Botannix+Takapuna/@-36.7839348,174.7733086,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ffcf7b7905:0xbfd7dd022cb55dc2!8m2!3d-36.7839348!4d174.7733086!16s%2Fg%2F11jp81cp5b",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Centro",
@@ -1109,7 +1287,9 @@
     "instagram": null,
     "status": "ghost",
     "notes": "IG only — @centrotakapuna handle does not exist on Instagram (June 2026 check). No web/FB presence found. Possible ghost listing — verify in person. Ghost listing — unverified, no active presence found.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.790328,
+    "lng": 174.772952
   },
   {
     "venue": "Eat Now",
@@ -1122,7 +1302,9 @@
     "notes": "Cafe",
     "is_chain": false,
     "google_rating": 4.4,
-    "google_maps_url": "https://www.google.com/maps/place/Eat+Now/@-36.7890744,174.7710795,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39c25f091c85:0xdbe372621d7bba9f!8m2!3d-36.7890744!4d174.7710795!16s%2Fg%2F11t0pr8f06"
+    "google_maps_url": "https://www.google.com/maps/place/Eat+Now/@-36.7890744,174.7710795,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39c25f091c85:0xdbe372621d7bba9f!8m2!3d-36.7890744!4d174.7710795!16s%2Fg%2F11t0pr8f06",
+    "lat": -36.789074,
+    "lng": 174.771079
   },
   {
     "venue": "Flourish Cafe",
@@ -1135,7 +1317,10 @@
     "notes": "Office tower cafe (Project Employ social enterprise)",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/place/Flourish+Cafe/@-36.7885088,174.7692133,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ff0eca7c41:0x838a62538435b71b!8m2!3d-36.7885088!4d174.7692133!16s%2Fg%2F11t3jfd2kr"
+    "google_maps_url": "https://www.google.com/maps/place/Flourish+Cafe/@-36.7885088,174.7692133,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ff0eca7c41:0x838a62538435b71b!8m2!3d-36.7885088!4d174.7692133!16s%2Fg%2F11t3jfd2kr",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Honey Cafe",
@@ -1148,7 +1333,9 @@
     "notes": "Cafe [2026-07-10 rescan: dropped from honeycafe.co.nz's corporate 'Locations' page (now lists only a CBD branch), but still active/busy on Google Maps (photos 25 days old) — NOT closed.]",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Honey+Cafe+Takapuna/@-36.789381,174.7706559,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d6f66a5069:0x76658887075a8f39!8m2!3d-36.789381!4d174.7706559!16s%2Fg%2F11b5pjshp7"
+    "google_maps_url": "https://www.google.com/maps/place/Honey+Cafe+Takapuna/@-36.789381,174.7706559,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d6f66a5069:0x76658887075a8f39!8m2!3d-36.789381!4d174.7706559!16s%2Fg%2F11b5pjshp7",
+    "lat": -36.789386,
+    "lng": 174.770711
   },
   {
     "venue": "Jam Organic Cafe",
@@ -1161,7 +1348,9 @@
     "notes": "Organic cafe - FB only",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Jam+Organic+Cafe/@-36.788056,174.7730849,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7d19b9c97:0x276d6e413032d51!8m2!3d-36.788056!4d174.7730849!16s%2Fg%2F1tfklbyy"
+    "google_maps_url": "https://www.google.com/maps/place/Jam+Organic+Cafe/@-36.788056,174.7730849,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7d19b9c97:0x276d6e413032d51!8m2!3d-36.788056!4d174.7730849!16s%2Fg%2F1tfklbyy",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Kota Cafe (Cafe Etage)",
@@ -1174,7 +1363,9 @@
     "notes": "Cafe in Shore City building [2026-07-10 rescan: website dead, venue still open per Maps.]",
     "is_chain": false,
     "google_rating": 4.0,
-    "google_maps_url": "https://www.google.com/maps/place/Kota+Cafe/@-36.7876564,174.7703533,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39c16c558cd5:0xbc490c67f795edb4!8m2!3d-36.7876564!4d174.7703533!16s%2Fg%2F11tc_6c2jy"
+    "google_maps_url": "https://www.google.com/maps/place/Kota+Cafe/@-36.7876564,174.7703533,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39c16c558cd5:0xbc490c67f795edb4!8m2!3d-36.7876564!4d174.7703533!16s%2Fg%2F11tc_6c2jy",
+    "lat": -36.787498,
+    "lng": 174.769756
   },
   {
     "venue": "La Tropezienne",
@@ -1187,7 +1378,9 @@
     "notes": "French bakery/patisserie",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/La+Tropezienne+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/La+Tropezienne+Takapuna+Auckland",
+    "lat": -36.789747,
+    "lng": 174.772551
   },
   {
     "venue": "Leaf & Loaf",
@@ -1200,7 +1393,10 @@
     "notes": "Cafe - FB only",
     "is_chain": false,
     "google_rating": 4.0,
-    "google_maps_url": "https://www.google.com/maps/place/Leaf+%26+Loaf+Cafe+%26+Salad+Bar/@-36.7867262,174.7730365,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37627c85c203:0x67dfc003df488226!8m2!3d-36.7867262!4d174.7730365!16s%2Fg%2F1pyd336s8"
+    "google_maps_url": "https://www.google.com/maps/place/Leaf+%26+Loaf+Cafe+%26+Salad+Bar/@-36.7867262,174.7730365,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37627c85c203:0x67dfc003df488226!8m2!3d-36.7867262!4d174.7730365!16s%2Fg%2F1pyd336s8",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Luna All Day",
@@ -1212,7 +1408,9 @@
     "instagram": null,
     "notes": "Luna Bakehouse at 98 Hurstmere Rd permanently closed (confirmed June 2026 via Google Maps). Removing from active listings.",
     "is_chain": false,
-    "status": "closed"
+    "status": "closed",
+    "lat": -36.786568,
+    "lng": 174.772738
   },
   {
     "venue": "Majestic Tea Bar",
@@ -1225,7 +1423,10 @@
     "notes": "Specialty tea bar [2026-07-10 rescan: website dead, venue still open per Maps.]",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/place/Majestic+Cafe+-+Shore+City/@-36.7878039,174.7700992,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3917b89e1b0b:0xe879869654716a7a!8m2!3d-36.7878039!4d174.7700992!16s%2Fg%2F11gxv_mjmb"
+    "google_maps_url": "https://www.google.com/maps/place/Majestic+Cafe+-+Shore+City/@-36.7878039,174.7700992,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3917b89e1b0b:0xe879869654716a7a!8m2!3d-36.7878039!4d174.7700992!16s%2Fg%2F11gxv_mjmb",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Mimosa Cafe",
@@ -1239,7 +1440,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/Mimosa/@-36.789699,174.772833,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d622f5ccd7:0x4fe080a1fc244de9!8m2!3d-36.789699!4d174.772833!16s%2Fg%2F12hpv1mm9",
-    "status": "ghost"
+    "status": "ghost",
+    "lat": -36.789662,
+    "lng": 174.772943
   },
   {
     "venue": "Sage & Brew Cafe",
@@ -1252,7 +1455,9 @@
     "notes": "Cafe - FB only",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/search/Sage+and+Brew+Cafe+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Sage+and+Brew+Cafe+Takapuna+Auckland",
+    "lat": -36.790414,
+    "lng": 174.771779
   },
   {
     "venue": "Seven Hills Turkish Eatery",
@@ -1265,7 +1470,10 @@
     "notes": "Turkish eatery; Y.FY Lounge cocktail bar operates here at night",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/Seven+Hills+Turkish+Eatery+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Seven+Hills+Turkish+Eatery+Takapuna+Auckland",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "St Maree",
@@ -1278,7 +1486,10 @@
     "notes": "Cafe by day, bar by night",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/St+Mar%C3%A9e/@-36.7880848,174.7731888,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39611c7cbd8d:0xed87d9b2ce4f51d9!8m2!3d-36.7880848!4d174.7731888!16s%2Fg%2F11js7b9mjl"
+    "google_maps_url": "https://www.google.com/maps/place/St+Mar%C3%A9e/@-36.7880848,174.7731888,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39611c7cbd8d:0xed87d9b2ce4f51d9!8m2!3d-36.7880848!4d174.7731888!16s%2Fg%2F11js7b9mjl",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Stroll Coffee",
@@ -1291,7 +1502,9 @@
     "notes": "Coffee cafe",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/place/Stroll+Coffee/@-36.787296,174.7722419,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39b02c02b3a9:0xe74f2c510d498cd8!8m2!3d-36.787296!4d174.7722419!16s%2Fg%2F11vm5tw526"
+    "google_maps_url": "https://www.google.com/maps/place/Stroll+Coffee/@-36.787296,174.7722419,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39b02c02b3a9:0xe74f2c510d498cd8!8m2!3d-36.787296!4d174.7722419!16s%2Fg%2F11vm5tw526",
+    "lat": -36.787431,
+    "lng": 174.772593
   },
   {
     "venue": "Takapuna Beach Cafe",
@@ -1304,7 +1517,9 @@
     "notes": "Beachfront, brunch, gelato",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Beach+Cafe/@-36.7841989,174.7753112,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3762e5d940e9:0x241eb7aad8e4294c!8m2!3d-36.7841989!4d174.7753112!16s%2Fg%2F1tkv9yyg"
+    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Beach+Cafe/@-36.7841989,174.7753112,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3762e5d940e9:0x241eb7aad8e4294c!8m2!3d-36.7841989!4d174.7753112!16s%2Fg%2F1tkv9yyg",
+    "lat": -36.784092,
+    "lng": 174.775449
   },
   {
     "venue": "The Plumm Cafe",
@@ -1317,7 +1532,9 @@
     "notes": "Cafe - FB only",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/search/The+Plumm+Cafe+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Plumm+Cafe+Takapuna+Auckland",
+    "lat": -36.783394,
+    "lng": 174.773524
   },
   {
     "venue": "Mac's Brew Bar",
@@ -1329,7 +1546,9 @@
     "instagram": "https://www.instagram.com/hurstmereroadbrewbar",
     "notes": "Full name: Hurstmere Road Brewbar. CLOSED - reported permanently closed by a local in the Takapuna/Milford FB group (June 2026). Previously: happy hour 4-6pm daily, Quiz Night Tuesdays.",
     "is_chain": true,
-    "status": "closed"
+    "status": "closed",
+    "lat": -36.785015,
+    "lng": 174.773122
   },
   {
     "venue": "The Elephant Wrestler",
@@ -1343,7 +1562,9 @@
     "notes": "Party pub, live music weeknights/Fri/Sat, outdoor courtyard (Joylab/Star Group) CLOSED (confirmed permanently closed June 2026).",
     "status": "closed",
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/place/The+Elephant+Wrestler/@-36.784919,174.7732252,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d80f56007d:0x3d8a61308c6defdd!8m2!3d-36.784919!4d174.7732252!16s%2Fg%2F11b77fzl12"
+    "google_maps_url": "https://www.google.com/maps/place/The+Elephant+Wrestler/@-36.784919,174.7732252,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d80f56007d:0x3d8a61308c6defdd!8m2!3d-36.784919!4d174.7732252!16s%2Fg%2F11b77fzl12",
+    "lat": -36.784831,
+    "lng": 174.773172
   },
   {
     "venue": "CarbonSix Distillery",
@@ -1356,7 +1577,10 @@
     "notes": "Chrome scan found this is primarily an online retailer (carbonsix.co.nz sells spirits online), not an open-to-public bar venue. Verify in person — may not qualify for deals listing. [2026-07-10 rescan: website has pivoted entirely to an online spirits webshop/wholesale trade-range business; no mention of a Takapuna tasting room or hospitality offering anymore — confirm whether the physical venue still operates.]",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/CarbonSix+Distillery/@-36.7887495,174.7698985,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d392ae4f08561:0x2f22c2f9bacf3dbe!8m2!3d-36.7887495!4d174.7698985!16s%2Fg%2F11k70nzvqx"
+    "google_maps_url": "https://www.google.com/maps/place/CarbonSix+Distillery/@-36.7887495,174.7698985,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d392ae4f08561:0x2f22c2f9bacf3dbe!8m2!3d-36.7887495!4d174.7698985!16s%2Fg%2F11k70nzvqx",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Cousin Scott's",
@@ -1369,7 +1593,9 @@
     "notes": "Family restaurant & American sports bar. Mon Quiz Night 7pm ($175 prizes), Wed Poker Night, Fri Karaoke/Student Night ($9 Hyoketsu), Sat Live Music + free games.",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/search/Cousin+Scott%27s+Takapuna+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Cousin+Scott%27s+Takapuna+Auckland",
+    "lat": -36.790342,
+    "lng": 174.77321
   },
   {
     "venue": "Florrie McGreals Irish Pub",
@@ -1382,7 +1608,9 @@
     "notes": "Irish pub",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/place/Florrie+McGreals/@-36.7851623,174.7730579,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d806f53db3:0x37e197d57ac2d85d!8m2!3d-36.7851623!4d174.7730579!16s%2Fg%2F11xl7gf5y"
+    "google_maps_url": "https://www.google.com/maps/place/Florrie+McGreals/@-36.7851623,174.7730579,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d806f53db3:0x37e197d57ac2d85d!8m2!3d-36.7851623!4d174.7730579!16s%2Fg%2F11xl7gf5y",
+    "lat": -36.784831,
+    "lng": 174.773172
   },
   {
     "venue": "The Takapuna Bar",
@@ -1395,7 +1623,10 @@
     "notes": "Bar",
     "is_chain": false,
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Bar/@-36.7859812,174.7728798,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7f9e2ff99:0xda8dd8b65801df79!8m2!3d-36.7859812!4d174.7728798!16s%2Fg%2F1vk6zdq5"
+    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Bar/@-36.7859812,174.7728798,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7f9e2ff99:0xda8dd8b65801df79!8m2!3d-36.7859812!4d174.7728798!16s%2Fg%2F1vk6zdq5",
+    "lat": -36.789305,
+    "lng": 174.777073,
+    "geo_approx": true
   },
   {
     "venue": "Downlow Burgers",
@@ -1407,7 +1638,9 @@
     "instagram": null,
     "status": "ghost",
     "notes": "UNVERIFIED — @downlowburgers Instagram is a Vancouver, Canada restaurant (closed Apr 2026). NZ Downlow Burgers may not exist — ghost listing from Urban List. Exclude from product until confirmed open. Ghost listing — this is a Vancouver Canada location, not Auckland.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.790734,
+    "lng": 174.773525
   },
   {
     "venue": "Soho Thai Kitchen",
@@ -1419,7 +1652,9 @@
     "instagram": null,
     "status": "ghost",
     "notes": "@sohothai_nz Instagram does not exist. No FB or website found. Possible ghost listing — verify in person. Ghost listing — unverified, no active presence found.",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.787821,
+    "lng": 174.772991
   },
   {
     "venue": "Ju Zu",
@@ -1433,7 +1668,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/JuZu/@-36.7897375,174.7729087,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d390ee94d3113:0x7d2801b4ada8650!8m2!3d-36.7897375!4d174.7729087!16s%2Fg%2F11mz0pp1zw",
-    "status": "closed"
+    "status": "closed",
+    "lat": -36.787821,
+    "lng": 174.772991
   },
   {
     "venue": "Escape HQ Takapuna",
@@ -1446,7 +1683,9 @@
     "notes": "Escape rooms + licensed bar/lounge",
     "is_chain": false,
     "google_rating": 4.8,
-    "google_maps_url": "https://www.google.com/maps/place/Escape+HQ/@-36.7889453,174.7717978,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39a1a9ef9743:0x8f56cefe5fe3f68d!8m2!3d-36.7889453!4d174.7717978!16s%2Fg%2F11c31y0_ct?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Escape+HQ/@-36.7889453,174.7717978,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39a1a9ef9743:0x8f56cefe5fe3f68d!8m2!3d-36.7889453!4d174.7717978!16s%2Fg%2F11c31y0_ct?entry=ttu",
+    "lat": -36.787821,
+    "lng": 174.772991
   },
   {
     "venue": "Thrillzone Takapuna",
@@ -1459,7 +1698,9 @@
     "notes": "VR + escape adventures",
     "is_chain": false,
     "google_rating": 4.9,
-    "google_maps_url": "https://www.google.com/maps/place/Thrillzone+Auckland+Takapuna/@-36.7880808,174.7722256,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d4d9f6a3d8671:0x68aaa07005d1a2f5!8m2!3d-36.7880808!4d174.7722256!16s%2Fg%2F11h1qyrv78?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Thrillzone+Auckland+Takapuna/@-36.7880808,174.7722256,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d4d9f6a3d8671:0x68aaa07005d1a2f5!8m2!3d-36.7880808!4d174.7722256!16s%2Fg%2F11h1qyrv78?entry=ttu",
+    "lat": -36.787821,
+    "lng": 174.772991
   },
   {
     "venue": "Takapuna Beachside Cinemas (Berkeley)",
@@ -1472,7 +1713,9 @@
     "is_chain": true,
     "notes": "Cinema with couch seats (Berkeley Cinemas group)",
     "google_rating": 4.2,
-    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Beachside+Cinemas/@-36.7865564,174.7718226,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ea70c2b689:0x779ca0c829c50405!8m2!3d-36.7865564!4d174.7718226!16s%2Fg%2F1tdz5016?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Beachside+Cinemas/@-36.7865564,174.7718226,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39ea70c2b689:0x779ca0c829c50405!8m2!3d-36.7865564!4d174.7718226!16s%2Fg%2F1tdz5016?entry=ttu",
+    "lat": -36.786556,
+    "lng": 174.771823
   },
   {
     "venue": "Bruce Mason Centre",
@@ -1485,7 +1728,9 @@
     "notes": "Event-by-event programming. No recurring weekly public events. Check aucklandlive.co.nz for upcoming shows.",
     "is_chain": false,
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Bruce+Mason+Centre/@-36.7840977,174.7729747,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d87a360709:0x176e1a1c0851d8e9!8m2!3d-36.7840977!4d174.7729747!16s%2Fg%2F1tpf79gn?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Bruce+Mason+Centre/@-36.7840977,174.7729747,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d87a360709:0x176e1a1c0851d8e9!8m2!3d-36.7840977!4d174.7729747!16s%2Fg%2F1tpf79gn?entry=ttu",
+    "lat": -36.783872,
+    "lng": 174.77301
   },
   {
     "venue": "The Pumphouse Theatre",
@@ -1498,7 +1743,10 @@
     "notes": "Season-based programming. No recurring weekly public events. Check pumphouse.co.nz/whats-on.",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/The+PumpHouse+Theatre/@-36.785387,174.767683,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d9eb65b35d:0x894657b0857195e4!8m2!3d-36.785387!4d174.767683!16s%2Fg%2F1pycljx1g?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/The+PumpHouse+Theatre/@-36.785387,174.767683,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d9eb65b35d:0x894657b0857195e4!8m2!3d-36.785387!4d174.767683!16s%2Fg%2F1pycljx1g?entry=ttu",
+    "lat": -36.787821,
+    "lng": 174.772991,
+    "geo_approx": true
   },
   {
     "venue": "Fantail & Turtle",
@@ -1511,7 +1759,10 @@
     "notes": "Award-winning independent bar & eatery. On-site microbrewery, 15 taps. Weekly Tuesday Quiz Night (Feb–Nov). Monthly Wine Club (last Wed of month Aug–Nov).",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/Fantail+%26+Turtle/@-36.7851656,174.7541492,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39af51eb3e89:0xd7f84a94263d1889!8m2!3d-36.7851656!4d174.7541492!16s%2Fg%2F11gr3z_h8c?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Fantail+%26+Turtle/@-36.7851656,174.7541492,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39af51eb3e89:0xd7f84a94263d1889!8m2!3d-36.7851656!4d174.7541492!16s%2Fg%2F11gr3z_h8c?entry=ttu",
+    "lat": -36.852095,
+    "lng": 174.76318,
+    "geo_approx": true
   },
   {
     "venue": "The Devonport Public House",
@@ -1524,7 +1775,9 @@
     "notes": "Pub 100m from Devonport ferry terminal. Low FB activity — no confirmed weekly specials. Needs IG/on-site check.",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/The+Devonport+Public+House+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/The+Devonport+Public+House+Devonport+Auckland",
+    "lat": -36.828725,
+    "lng": 174.798083
   },
   {
     "venue": "El Humero",
@@ -1537,7 +1790,9 @@
     "notes": "First traditional Colombian-style BBQ restaurant in NZ. Possible specials — check IG @elhumeroakl.",
     "is_chain": false,
     "google_rating": 4.6,
-    "google_maps_url": "https://www.google.com/maps/place/El+Humero/@-36.7876595,174.772477,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7c66e12a5:0xa419a43e5000154b!8m2!3d-36.7876595!4d174.772477!16s%2Fg%2F11b7xpv0qw?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/El+Humero/@-36.7876595,174.772477,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7c66e12a5:0xa419a43e5000154b!8m2!3d-36.7876595!4d174.772477!16s%2Fg%2F11b7xpv0qw?entry=ttu",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Chateaubriant",
@@ -1550,7 +1805,9 @@
     "notes": "87 Vauxhall Rd. French Fridays every week — takeaway 5-6:30pm or dine-in Devonport Yacht Club 6-8pm. Also Tuesday takeaway.",
     "is_chain": false,
     "google_rating": 4.3,
-    "google_maps_url": "https://www.google.com/maps/search/Chateaubriant+Devonport+Auckland"
+    "google_maps_url": "https://www.google.com/maps/search/Chateaubriant+Devonport+Auckland",
+    "lat": -36.821052,
+    "lng": 174.804773
   },
   {
     "venue": "Sago Restaurant Cafe Bar",
@@ -1562,7 +1819,9 @@
     "instagram": null,
     "notes": "Appears closed or no longer operating. No current web presence found. Last reliable references 5-10 years old. No current web presence, last references 5-10 years old.",
     "status": "closed",
-    "is_chain": false
+    "is_chain": false,
+    "lat": -36.790118,
+    "lng": 174.773149
   },
   {
     "venue": "Himalayan Fusion Restaurant and Bar",
@@ -1575,7 +1834,9 @@
     "notes": "Happy hour 4-6pm daily $9 drinks (per third-party food blog). Also available on First Table.",
     "is_chain": false,
     "google_rating": 4.7,
-    "google_maps_url": "https://www.google.com/maps/place/Himalayan+Fusion+Restaurant+and+Bar+Takapuna/@-36.7893508,174.7697631,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d390b2d65676d:0x36ecae2250bcf30d!8m2!3d-36.7893508!4d174.7697631!16s%2Fg%2F11v5dhftvw?entry=ttu"
+    "google_maps_url": "https://www.google.com/maps/place/Himalayan+Fusion+Restaurant+and+Bar+Takapuna/@-36.7893508,174.7697631,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d390b2d65676d:0x36ecae2250bcf30d!8m2!3d-36.7893508!4d174.7697631!16s%2Fg%2F11v5dhftvw?entry=ttu",
+    "lat": -36.789325,
+    "lng": 174.769771
   },
   {
     "venue": "The Commons",
@@ -1589,7 +1850,9 @@
     "is_chain": false,
     "google_rating": null,
     "google_maps_url": null,
-    "status": "closed"
+    "status": "closed",
+    "lat": -36.788258,
+    "lng": 174.772705
   },
   {
     "venue": "Peace & Plenty Inn",
@@ -1602,7 +1865,9 @@
     "is_chain": false,
     "notes": "Victorian High Tea every Saturday & Sunday 12pm-4pm. $45 adults / $20 children.",
     "google_rating": 4.5,
-    "google_maps_url": "https://www.google.com/maps/place/Peace+%26+Plenty+Inn/@-36.8307762,174.7982483,17z/data=!4m6!3m5!1s0x6d0d37dcb8dcd8ef:0x6203451890630ece!8m2!3d-36.8307762!4d174.7982483!16s%2Fg%2F11w7kv_1xs"
+    "google_maps_url": "https://www.google.com/maps/place/Peace+%26+Plenty+Inn/@-36.8307762,174.7982483,17z/data=!4m6!3m5!1s0x6d0d37dcb8dcd8ef:0x6203451890630ece!8m2!3d-36.8307762!4d174.7982483!16s%2Fg%2F11w7kv_1xs",
+    "lat": -36.830745,
+    "lng": 174.798248
   },
   {
     "venue": "Catch 22",
@@ -1615,7 +1880,9 @@
     "is_chain": false,
     "google_rating": 3.8,
     "google_maps_url": "https://www.google.com/maps/place/Catch+22/@-36.8314092,174.7969879,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37dce1613357:0xa899f4f76bf8029b!8m2!3d-36.8314092!4d174.7969879!16s%2Fg%2F1tdn48dg?entry=ttu",
-    "notes": "Local fish & chip shop on Devonport's main strip near the ferry."
+    "notes": "Local fish & chip shop on Devonport's main strip near the ferry.",
+    "lat": -36.831339,
+    "lng": 174.796866
   },
   {
     "venue": "Calimero Pizza Devonport",
@@ -1628,7 +1895,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/Calimero+Pizza+Devonport/@-36.8260625,174.796377,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37fc2547496f:0xc841785cdd185a28!8m2!3d-36.8260625!4d174.796377!16s%2Fg%2F11rxxz9df5?entry=ttu",
-    "notes": "Brazilian-inspired generously topped pizzas; pickup ~15 min or delivery ~30 min."
+    "notes": "Brazilian-inspired generously topped pizzas; pickup ~15 min or delivery ~30 min.",
+    "lat": -36.826634,
+    "lng": 174.796624
   },
   {
     "venue": "Izmir Kebab and Grill Takapuna",
@@ -1641,7 +1910,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/Izmir+kebab+and+Grill+Takapuna/@-36.7899818,174.7731287,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39076e18d18f:0x7a6b1c8a3d9bfa4e!8m2!3d-36.7899818!4d174.7731287!16s%2Fg%2F11fyxfmmbf?entry=ttu",
-    "notes": "Authentic Turkish kebabs, doner wraps and kebab on rice; open late Fri/Sat."
+    "notes": "Authentic Turkish kebabs, doner wraps and kebab on rice; open late Fri/Sat.",
+    "lat": -36.790734,
+    "lng": 174.773525
   },
   {
     "venue": "High Tide Seafood",
@@ -1654,7 +1925,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/High+Tide+Seafood/@-36.7872923,174.7720725,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7c308ce81:0x84f2e2c47efa3f13!8m2!3d-36.7872923!4d174.7720725!16s%2Fg%2F11b6yd704v?entry=ttu",
-    "notes": "Seafood takeaway on Hurstmere Road."
+    "notes": "Seafood takeaway on Hurstmere Road.",
+    "lat": -36.787319,
+    "lng": 174.772538
   },
   {
     "venue": "Takapuna Fish Shop",
@@ -1667,7 +1940,9 @@
     "is_chain": false,
     "google_rating": 4.2,
     "google_maps_url": "https://www.google.com/maps/place/Takapuna+Fish+Shop/@-36.7899735,174.7730244,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3907b8e1b1b1:0x1234567890abcdef!8m2!3d-36.7899735!4d174.7730244!16s%2Fg%2F11fyxfmmbh?entry=ttu",
-    "notes": "Classic fish and chip takeaway on Lake Road; online ordering available."
+    "notes": "Classic fish and chip takeaway on Lake Road; online ordering available.",
+    "lat": -36.794244,
+    "lng": 174.776289
   },
   {
     "venue": "Dante's NZ Takapuna",
@@ -1680,7 +1955,9 @@
     "is_chain": true,
     "google_rating": 4.1,
     "google_maps_url": "https://www.google.com/maps/place/Dante%E2%80%99s+Pizzeria+Takapuna/@-36.7876595,174.772477,17z",
-    "notes": "Award-winning artisan pizzeria (NZ #1, Made in Italy Award). Rebranded from Dante's Pizzeria to Dante's NZ (confirmed June 2026). Multi-location chain."
+    "notes": "Award-winning artisan pizzeria (NZ #1, Made in Italy Award). Rebranded from Dante's Pizzeria to Dante's NZ (confirmed June 2026). Multi-location chain.",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Pizza Club Takapuna",
@@ -1693,7 +1970,9 @@
     "is_chain": true,
     "google_rating": 4.3,
     "google_maps_url": "https://www.google.com/maps/place/Pizza+Club+Takapuna/@-36.7899301,174.7726204,17z",
-    "notes": "NZ-wide chain with 50+ pizza varieties and bundle deals; one of 31 NZ locations."
+    "notes": "NZ-wide chain with 50+ pizza varieties and bundle deals; one of 31 NZ locations.",
+    "lat": -36.789926,
+    "lng": 174.772693
   },
   {
     "venue": "Sal's Authentic NY Pizza Takapuna",
@@ -1706,7 +1985,9 @@
     "is_chain": true,
     "google_rating": 4.2,
     "google_maps_url": "https://www.google.com/maps/place/Sal's+Authentic+NY+Pizza+-+Takapuna/@-36.7892659,174.7728275,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d628c35cfb:0xfb8ca3c1e283cec0!8m2!3d-36.7892659!4d174.7728275!16s%2Fg%2F1thffmpc?entry=ttu",
-    "notes": "Authentic New York-style pizza with imported US dough, sauce and mozzarella. No dedicated store Facebook page — national page: facebook.com/SalsNYpizza."
+    "notes": "Authentic New York-style pizza with imported US dough, sauce and mozzarella. No dedicated store Facebook page — national page: facebook.com/SalsNYpizza.",
+    "lat": -36.789024,
+    "lng": 174.773365
   },
   {
     "venue": "Hell Pizza Takapuna",
@@ -1719,7 +2000,9 @@
     "is_chain": true,
     "google_rating": 4.1,
     "google_maps_url": "https://www.google.com/maps/place/Hell+Pizza+Takapuna/@-36.7903924,174.7727847,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37998caa60ad:0xcaef5bd8c2b20745!8m2!3d-36.7903924!4d174.7727847!16s%2Fg%2F1vnnjl4l?entry=ttu",
-    "notes": "NZ-wide gourmet pizza chain; dine-in, takeaway and delivery. No dedicated store Facebook page — national page: facebook.com/hellpizza."
+    "notes": "NZ-wide gourmet pizza chain; dine-in, takeaway and delivery. No dedicated store Facebook page — national page: facebook.com/hellpizza.",
+    "lat": -36.790328,
+    "lng": 174.772952
   },
   {
     "venue": "Flying Horse Takapuna",
@@ -1732,7 +2015,9 @@
     "is_chain": false,
     "google_rating": 4.4,
     "google_maps_url": "https://www.google.com/maps/place/Flying+Horse+Takapuna/@-36.7896031,174.7724404,17z",
-    "notes": "Second-generation family Chinese takeaway; part of Takapuna since 1977."
+    "notes": "Second-generation family Chinese takeaway; part of Takapuna since 1977.",
+    "lat": -36.78962,
+    "lng": 174.772377
   },
   {
     "venue": "Qian Mentang Restaurant",
@@ -1745,7 +2030,9 @@
     "is_chain": false,
     "google_rating": 3.9,
     "google_maps_url": "https://www.google.com/maps/place/%E9%8C%A2%E9%96%80%E5%A1%98+Qian+Mentang+Restaurant/@-36.7899888,174.7731301,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39077fd205b5:0x542727bfe0d12807!8m2!3d-36.7899888!4d174.7731301!16s%2Fg%2F11fyxfmmbg?entry=ttu",
-    "notes": "Chinese restaurant specialising in handmade dumplings."
+    "notes": "Chinese restaurant specialising in handmade dumplings.",
+    "lat": -36.789982,
+    "lng": 174.773129
   },
   {
     "venue": "Shahrzad Kebab",
@@ -1758,7 +2045,9 @@
     "is_chain": false,
     "google_rating": 4.4,
     "google_maps_url": "https://www.google.com/maps/place/Shahrzad+Kebab/@-36.786171,174.7729049,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39d7fbc10f99:0xa056b0d77b150a55!8m2!3d-36.786171!4d174.7729049!16s%2Fg%2F1txy2jf9?entry=ttu",
-    "notes": "Turkish kebab, falafel pita and lamb/chicken wraps; inside Hurstmere Superette."
+    "notes": "Turkish kebab, falafel pita and lamb/chicken wraps; inside Hurstmere Superette.",
+    "lat": -36.786155,
+    "lng": 174.772925
   },
   {
     "venue": "Delight Sushi Takapuna",
@@ -1771,7 +2060,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/Delight+Sushi+Takapuna/@-36.787319,174.7725359,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d39be2a395597:0xf7a1510161020200!8m2!3d-36.787319!4d174.7725359!16s%2Fg%2F11r6w172br?entry=ttu",
-    "notes": "Handmade sushi and donburi; open 7 days 9:30am–4:30pm."
+    "notes": "Handmade sushi and donburi; open 7 days 9:30am–4:30pm.",
+    "lat": -36.787319,
+    "lng": 174.772538
   },
   {
     "venue": "Glass Sushi Boutique",
@@ -1784,7 +2075,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/Glass+Sushi+Boutique/@-36.7875838,174.7721497,17z",
-    "notes": "Fresh boutique sushi, sharing platters and donburi at Fortieth & Hurstmere; open 7 days 10am–4pm."
+    "notes": "Fresh boutique sushi, sharing platters and donburi at Fortieth & Hurstmere; open 7 days 10am–4pm.",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Dokidoki Japanese Eatery",
@@ -1797,7 +2090,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/Dokidoki+Japanese+Eatery/@-36.7880204,174.7723889,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d393f83951b11:0x729396eee1f692ac!8m2!3d-36.7880204!4d174.7723889!16s%2Fg%2F11x5ytv4rx?entry=ttu",
-    "notes": "Japanese eatery on Hurstmere Road; available on Uber Eats."
+    "notes": "Japanese eatery on Hurstmere Road; available on Uber Eats.",
+    "lat": -36.788018,
+    "lng": 174.772398
   },
   {
     "venue": "KATSU-TEI Japanese Katsu Restaurant",
@@ -1810,7 +2105,9 @@
     "is_chain": false,
     "google_rating": 4.3,
     "google_maps_url": "https://www.google.com/maps/place/KATSU-TEI+Japanese+Katsu+Restaurant/@-36.7869129,174.7725047,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3969943856cd:0x8c8fb2dac20e9e88!8m2!3d-36.7869129!4d174.7725047!16s%2Fg%2F11yp_fjpn4?entry=ttu",
-    "notes": "Japanese katsu restaurant specialising in crispy breaded cutlets."
+    "notes": "Japanese katsu restaurant specialising in crispy breaded cutlets.",
+    "lat": -36.787054,
+    "lng": 174.772574
   },
   {
     "venue": "Harmony Hall",
@@ -1823,7 +2120,9 @@
     "is_chain": false,
     "google_rating": null,
     "google_maps_url": null,
-    "notes": "Facebook page low-activity (24 followers, last post Jan 2025). Independent attendee posts (Aug + Nov 2025) confirm Friday open mic runs weekly at 7pm and requires booking a slot. Lazy Sunday has no social media — promoted via Devonport Flagstaff only. Contact: 022 601 0798 / devonportharmonyhall@gmail.com"
+    "notes": "Facebook page low-activity (24 followers, last post Jan 2025). Independent attendee posts (Aug + Nov 2025) confirm Friday open mic runs weekly at 7pm and requires booking a slot. Lazy Sunday has no social media — promoted via Devonport Flagstaff only. Contact: 022 601 0798 / devonportharmonyhall@gmail.com",
+    "lat": -36.831398,
+    "lng": 174.796221
   },
   {
     "venue": "The Bunker",
@@ -1836,7 +2135,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/The+Bunker/@-36.8268568,174.7999129,17z/data=!4m6!3m5!1s0x6d0d480c2e82313d:0x59c9737c12de9f4e!8m2!3d-36.8268568!4d174.7999129!16s%2Fg%2F1pycpdxrg",
-    "notes": "Devonport Folk Music Club (DFMC) active Facebook page (530 followers, last post May 2026) is the live social channel — use this for future scans. Legacy \"The Bunker\" page (facebook.com/bunkerhillfolkreview) inactive since 2013, ignore. No Instagram. Call 021 213 1518 for vehicle gate code on Mt Victoria. Cash only."
+    "notes": "Devonport Folk Music Club (DFMC) active Facebook page (530 followers, last post May 2026) is the live social channel — use this for future scans. Legacy \"The Bunker\" page (facebook.com/bunkerhillfolkreview) inactive since 2013, ignore. No Instagram. Call 021 213 1518 for vehicle gate code on Mt Victoria. Cash only.",
+    "lat": -36.828637,
+    "lng": 174.800025
   },
   {
     "venue": "Hauraki Social Club",
@@ -1849,7 +2150,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Hauraki+Social+Club+335+Lake+Road+Hauraki+Auckland",
-    "notes": "Family-friendly restaurant and bar, est. 2024. Open Tue-Sun from 3pm (closed Mon). Phone 09 282 4797. Hauraki suburb (North Shore, near Takapuna) - outside the original Devonport/Takapuna scope, added 2026-06-11 at direct request of venue owner Adrian Wills via Facebook Messenger."
+    "notes": "Family-friendly restaurant and bar, est. 2024. Open Tue-Sun from 3pm (closed Mon). Phone 09 282 4797. Hauraki suburb (North Shore, near Takapuna) - outside the original Devonport/Takapuna scope, added 2026-06-11 at direct request of venue owner Adrian Wills via Facebook Messenger.",
+    "lat": -36.793962,
+    "lng": 174.776053
   },
   {
     "venue": "The Rudder on Hauraki",
@@ -1862,7 +2165,9 @@
     "is_chain": false,
     "google_rating": 4.1,
     "google_maps_url": "https://www.google.com/maps/search/The+Rudder+on+Hauraki+341+Lake+Road+Hauraki+Auckland",
-    "notes": "Friendly local pub - SKY Sports, pool table, gaming machines, fireplace. Phone 09 218 9971. FB page has only 236 followers and last active post is 8 years old (food/beer deal post too old to count under 12-month rule) - no current confirmed deals. Visit or call to verify any current specials. [2026-07-10 rescan: website rudderbar.com is dead (confirmed dead after 3 reload attempts + www variant); venue itself still open per Google Maps/reviews. FB stale since 2018, IG stale since 2021.]"
+    "notes": "Friendly local pub - SKY Sports, pool table, gaming machines, fireplace. Phone 09 218 9971. FB page has only 236 followers and last active post is 8 years old (food/beer deal post too old to count under 12-month rule) - no current confirmed deals. Visit or call to verify any current specials. [2026-07-10 rescan: website rudderbar.com is dead (confirmed dead after 3 reload attempts + www variant); venue itself still open per Google Maps/reviews. FB stale since 2018, IG stale since 2021.]",
+    "lat": -36.79729,
+    "lng": 174.778586
   },
   {
     "venue": "Good Time Hauraki",
@@ -1875,7 +2180,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Good+Time+Hauraki+345+Lake+Road+Hauraki+Auckland",
-    "notes": "Bakery/cafe - fresh pastries, bread, egg tarts, coffee. Also known as 'Good Time Jo' under recent new ownership. No weekly deals found."
+    "notes": "Bakery/cafe - fresh pastries, bread, egg tarts, coffee. Also known as 'Good Time Jo' under recent new ownership. No weekly deals found.",
+    "lat": -36.79729,
+    "lng": 174.778586
   },
   {
     "venue": "Yours Sincerely Cafe",
@@ -1888,7 +2195,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/search/Yours+Sincerely+Cafe+60A+Jutland+Road+Hauraki+Auckland",
-    "notes": "Small coffee shop, minimal online presence (FB page has only 14 followers). No weekly deals found. [2026-07-10 rescan: recent ownership change — new owners Ryan & Lily, reflected in brand-new IG account, 1 post. Same name/address, not a closure.]"
+    "notes": "Small coffee shop, minimal online presence (FB page has only 14 followers). No weekly deals found. [2026-07-10 rescan: recent ownership change — new owners Ryan & Lily, reflected in brand-new IG account, 1 post. Same name/address, not a closure.]",
+    "lat": -36.798523,
+    "lng": 174.778072
   },
   {
     "venue": "XO Thai Eatery & Bar",
@@ -1901,7 +2210,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/search/XO+Thai+Eatery+335+Lake+Road+Hauraki+Auckland",
-    "notes": "Thai restaurant & bar, full liquor license, BYO wine with corkage. Phone 09 486 0003."
+    "notes": "Thai restaurant & bar, full liquor license, BYO wine with corkage. Phone 09 486 0003.",
+    "lat": -36.79748,
+    "lng": 174.778627
   },
   {
     "venue": "Kabana Indian Cuisine",
@@ -1914,7 +2225,9 @@
     "is_chain": false,
     "google_rating": 4.3,
     "google_maps_url": "https://www.google.com/maps/search/Kabana+Indian+Cuisine+335+Lake+Road+Hauraki+Auckland",
-    "notes": "Indian takeaway/restaurant ('Kabana Indian Cuisine - Takapuna' on FB). No weekly deals found."
+    "notes": "Indian takeaway/restaurant ('Kabana Indian Cuisine - Takapuna' on FB). No weekly deals found.",
+    "lat": -36.79758,
+    "lng": 174.77865
   },
   {
     "venue": "Chandra's Indian Cuisine",
@@ -1927,7 +2240,9 @@
     "is_chain": false,
     "google_rating": 3.6,
     "google_maps_url": "https://www.google.com/maps/search/Chandra%27s+Indian+Cuisine+335+Lake+Road+Hauraki+Auckland",
-    "notes": "Indian takeaway. Very new listing (5 reviews), no social media presence found."
+    "notes": "Indian takeaway. Very new listing (5 reviews), no social media presence found.",
+    "lat": -36.79748,
+    "lng": 174.778627
   },
   {
     "venue": "Fatandhungry",
@@ -1940,7 +2255,9 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Fatandhungry+60+Francis+Street+Hauraki+Auckland",
-    "notes": "Pakistani takeaway. Very new listing (7 reviews), no social media presence found."
+    "notes": "Pakistani takeaway. Very new listing (7 reviews), no social media presence found.",
+    "lat": -36.801821,
+    "lng": 174.777313
   },
   {
     "venue": "PYM's of Milford",
@@ -1953,7 +2270,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/PYM%27s+of+Milford+154+Kitchener+Rd+Milford+Auckland",
-    "notes": "Bar/eatery on Kitchener Rd. Website only lists opening hours (Wed-Sun 4pm-close); no recurring deals found on website. FB scan: post from Feb 15, 2025 advertised 'Happy Hour now on every day from 4-6pm' (selected beers/wines/spirits). Source post is outside the 12-month confidence window (Feb 2025), but recorded at user's request as a medium-confidence deal on the days the venue is open (Wed-Sun) - worth re-verifying via a fresh FB scan."
+    "notes": "Bar/eatery on Kitchener Rd. Website only lists opening hours (Wed-Sun 4pm-close); no recurring deals found on website. FB scan: post from Feb 15, 2025 advertised 'Happy Hour now on every day from 4-6pm' (selected beers/wines/spirits). Source post is outside the 12-month confidence window (Feb 2025), but recorded at user's request as a medium-confidence deal on the days the venue is open (Wed-Sun) - worth re-verifying via a fresh FB scan.",
+    "lat": -36.772986,
+    "lng": 174.765905
   },
   {
     "venue": "Peeps",
@@ -1966,7 +2285,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Peeps+145+Kitchener+Rd+Milford+Auckland",
-    "notes": "Bar on Kitchener Rd, Shop 6 Centre Court (145 Kitchener Rd is also home to The Hub Milford bar/grill in same complex - separate venue, see below). No website/FB/IG found for Peeps specifically."
+    "notes": "Bar on Kitchener Rd, Shop 6 Centre Court (145 Kitchener Rd is also home to The Hub Milford bar/grill in same complex - separate venue, see below). No website/FB/IG found for Peeps specifically.",
+    "lat": -36.772312,
+    "lng": 174.764376
   },
   {
     "venue": "The Hub Milford",
@@ -1979,7 +2300,9 @@
     "is_chain": false,
     "google_rating": null,
     "google_maps_url": "https://www.google.com/maps/search/The+Hub+Milford+145+Kitchener+Rd+Milford+Auckland",
-    "notes": "Bar/grill, live music, weekly 'Sunday Sessions' (live Kiwi acts). Found via website search while researching Peeps - same address (145 Kitchener Rd), likely same complex. No specific happy hour times/prices found on homepage. FB scan confirms recurring 'Sunday Jam' live music from 4pm (posts May/June 2026) - recorded as weekly deal."
+    "notes": "Bar/grill, live music, weekly 'Sunday Sessions' (live Kiwi acts). Found via website search while researching Peeps - same address (145 Kitchener Rd), likely same complex. No specific happy hour times/prices found on homepage. FB scan confirms recurring 'Sunday Jam' live music from 4pm (posts May/June 2026) - recorded as weekly deal.",
+    "lat": -36.772312,
+    "lng": 174.764376
   },
   {
     "venue": "Olle",
@@ -1992,7 +2315,9 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Olle+52+East+Coast+Rd+Milford+Auckland",
-    "notes": "Korean fusion restaurant/wine bar, very high rating (404 reviews). Website has special event nights (themed dinners) but no recurring weekly deals."
+    "notes": "Korean fusion restaurant/wine bar, very high rating (404 reviews). Website has special event nights (themed dinners) but no recurring weekly deals.",
+    "lat": -36.768772,
+    "lng": 174.758785
   },
   {
     "venue": "The Milford Cafe",
@@ -2005,7 +2330,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/search/The+Milford+Cafe+7+Milford+Rd+Milford+Auckland",
-    "notes": "Brunch/dinner cafe-restaurant. No recurring weekly deals found on website. IG handle is @themilford.nz (the @themilford handle in our records is dead/unavailable). IG scan: 'Live music' highlight is 278w old (stale); recent posts are one-off events - Mother's Day 2026 promo (passed) and a wine tasting w/ @fineowine.milford (Sept 2025, passed). No recurring weekly deal found."
+    "notes": "Brunch/dinner cafe-restaurant. No recurring weekly deals found on website. IG handle is @themilford.nz (the @themilford handle in our records is dead/unavailable). IG scan: 'Live music' highlight is 278w old (stale); recent posts are one-off events - Mother's Day 2026 promo (passed) and a wine tasting w/ @fineowine.milford (Sept 2025, passed). No recurring weekly deal found.",
+    "lat": -36.7723,
+    "lng": 174.766936
   },
   {
     "venue": "Dear Friends Cafe",
@@ -2018,7 +2345,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/search/Dear+Friends+Cafe+132+Kitchener+Rd+Milford+Auckland",
-    "notes": "Cafe, 605 reviews."
+    "notes": "Cafe, 605 reviews.",
+    "lat": -36.773204,
+    "lng": 174.766642
   },
   {
     "venue": "Milford Motel",
@@ -2031,7 +2360,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/search/Milford+Motel+gastropub+1a+Shakespeare+Rd+Milford+Auckland",
-    "notes": "Gastropub attached to Milford Motor Inn (top 50 NZ gastropubs). Lunch Club, Quiz Night, Pizza Thursday, Spritz Season specials confirmed on website."
+    "notes": "Gastropub attached to Milford Motor Inn (top 50 NZ gastropubs). Lunch Club, Quiz Night, Pizza Thursday, Spritz Season specials confirmed on website.",
+    "lat": -36.772418,
+    "lng": 174.763068
   },
   {
     "venue": "Miso Miso",
@@ -2044,7 +2375,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Miso+Miso+85+Kitchener+Rd+Milford+Auckland",
-    "notes": "Asian fusion (sushi, rice bowls, bao, dumplings). No recurring weekly deals found on website. IG scan: 'Winter All Day Special' (free miso soup with any rice bowl, dine-in only, posted May 21 2026) - seasonal promo with no specific day/time, doesn't meet deal criteria. No happy hour or day-specific deals found."
+    "notes": "Asian fusion (sushi, rice bowls, bao, dumplings). No recurring weekly deals found on website. IG scan: 'Winter All Day Special' (free miso soup with any rice bowl, dine-in only, posted May 21 2026) - seasonal promo with no specific day/time, doesn't meet deal criteria. No happy hour or day-specific deals found.",
+    "lat": -36.773039,
+    "lng": 174.767158
   },
   {
     "venue": "Khu Khu Milford",
@@ -2057,7 +2390,9 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Khu+Khu+Milford+91+Kitchener+Rd+Milford+Auckland",
-    "notes": "Vegan Thai-inspired restaurant (sister to Ponsonby location). No recurring weekly deals found on website."
+    "notes": "Vegan Thai-inspired restaurant (sister to Ponsonby location). No recurring weekly deals found on website.",
+    "lat": -36.773049,
+    "lng": 174.766977
   },
   {
     "venue": "Tomo no Ura / KAMON Catering",
@@ -2070,7 +2405,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Tomo+no+Ura+KAMON+Catering+190+Kitchener+Rd+Milford+Auckland",
-    "notes": "Japanese takeaway/sushi (Mon-Fri 11am-3pm) plus catering business. No deals page found on website. IG scan: most recent post is Jan 22 2026 (operational notice re: packed sushi during labor shortage) - account appears largely dormant since. Older posts are menu/food photography; only 'Saturday lunch' promo found is from Jan 2022 (228 weeks old, no price/discount). No recurring weekly deal found."
+    "notes": "Japanese takeaway/sushi (Mon-Fri 11am-3pm) plus catering business. No deals page found on website. IG scan: most recent post is Jan 22 2026 (operational notice re: packed sushi during labor shortage) - account appears largely dormant since. Older posts are menu/food photography; only 'Saturday lunch' promo found is from Jan 2022 (228 weeks old, no price/discount). No recurring weekly deal found.",
+    "lat": -36.772697,
+    "lng": 174.76473
   },
   {
     "venue": "Arigato Japanese Restaurant",
@@ -2083,7 +2420,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/search/Arigato+Japanese+Restaurant+144+Kitchener+Rd+Milford+Auckland",
-    "notes": "Japanese restaurant (sushi, sashimi, tempura, donburi, bento)."
+    "notes": "Japanese restaurant (sushi, sashimi, tempura, donburi, bento).",
+    "lat": -36.773043,
+    "lng": 174.766139
   },
   {
     "venue": "Talay Thai Restaurant",
@@ -2096,7 +2435,9 @@
     "is_chain": false,
     "google_rating": 4.4,
     "google_maps_url": "https://www.google.com/maps/search/Talay+Thai+Restaurant+83+Kitchener+Rd+Milford+Auckland",
-    "notes": "Thai restaurant since 2011, dinner Mon-Sun 5pm-late. No recurring weekly deals found on website (only $6 BYOW)."
+    "notes": "Thai restaurant since 2011, dinner Mon-Sun 5pm-late. No recurring weekly deals found on website (only $6 BYOW).",
+    "lat": -36.773073,
+    "lng": 174.767189
   },
   {
     "venue": "Jazzys Pizzeria",
@@ -2109,7 +2450,9 @@
     "is_chain": false,
     "google_rating": 4.7,
     "google_maps_url": "https://www.google.com/maps/search/Jazzys+Pizzeria+199+Shakespeare+Rd+Milford+Auckland",
-    "notes": "Pizza/cafe takeaway, also Sri Lankan food. Open Mon-Sat 11am-10pm, Sun 4pm-9pm. No recurring weekly deals found on website. IG scan: April 17 2026 post advertises an ongoing $9.99 pizza slice + fries deal (add 330ml drink $1.50) - all-day value combo, no day restriction stated, recorded for every day venue is open (medium confidence, single recent IG post)."
+    "notes": "Pizza/cafe takeaway, also Sri Lankan food. Open Mon-Sat 11am-10pm, Sun 4pm-9pm. No recurring weekly deals found on website. IG scan: April 17 2026 post advertises an ongoing $9.99 pizza slice + fries deal (add 330ml drink $1.50) - all-day value combo, no day restriction stated, recorded for every day venue is open (medium confidence, single recent IG post).",
+    "lat": -36.780969,
+    "lng": 174.75418
   },
   {
     "venue": "La Mexicana Milford",
@@ -2122,7 +2465,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/search/La+Mexicana+Milford+13+Shakespeare+Rd+Milford+Auckland",
-    "notes": "Mexican taqueria. Strong weekly deal lineup confirmed on website: Mon free bean spread, Tue 3 tacos $15, Wed buy3get4th $5, Thu 3 tacos $20, Fri/Sat $12 margaritas, Sat/Sun brunch 11am-2pm."
+    "notes": "Mexican taqueria. Strong weekly deal lineup confirmed on website: Mon free bean spread, Tue 3 tacos $15, Wed buy3get4th $5, Thu 3 tacos $20, Fri/Sat $12 margaritas, Sat/Sun brunch 11am-2pm.",
+    "lat": -36.772748,
+    "lng": 174.762941
   },
   {
     "venue": "La Tropezienne",
@@ -2135,7 +2480,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/search/La+Tropezienne+160+Kitchener+Rd+Milford+Auckland",
-    "notes": "French cafe/bakery/patisserie (North Shore chain - 3 locations). No recurring weekly deals found on website. Closed Mondays."
+    "notes": "French cafe/bakery/patisserie (North Shore chain - 3 locations). No recurring weekly deals found on website. Closed Mondays.",
+    "lat": -36.772427,
+    "lng": 174.76423
   },
   {
     "venue": "Scandibunz",
@@ -2148,7 +2495,9 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Scandibunz+199+Shakespeare+Rd+Milford+Auckland",
-    "notes": "Swedish-style bakery/lunch bar. Has a 'Lunchtime offerings' page but no specific recurring deal details surfaced on website."
+    "notes": "Swedish-style bakery/lunch bar. Has a 'Lunchtime offerings' page but no specific recurring deal details surfaced on website.",
+    "lat": -36.780969,
+    "lng": 174.75418
   },
   {
     "venue": "Cave a Vin",
@@ -2161,7 +2510,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/Cave+a+Vin+146+Kitchener+Rd+Milford+Auckland",
-    "notes": "French wine bar (natural/organic/biodynamic wines), charcuterie. Closed Sun/Mon. No recurring weekly deals found on website. IG scan: 'Sparkling Deals'/'Takeaway deals' highlights are 5+ years old (286-309 weeks). Recent posts are food/wine photography and one-off events (Canada Day takeover, June 2025) - no recurring weekly deal found."
+    "notes": "French wine bar (natural/organic/biodynamic wines), charcuterie. Closed Sun/Mon. No recurring weekly deals found on website. IG scan: 'Sparkling Deals'/'Takeaway deals' highlights are 5+ years old (286-309 weeks). Recent posts are food/wine photography and one-off events (Canada Day takeover, June 2025) - no recurring weekly deal found.",
+    "lat": -36.773119,
+    "lng": 174.766872
   },
   {
     "venue": "issys",
@@ -2174,7 +2525,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/search/issys+110+Kitchener+Rd+Milford+Auckland",
-    "notes": "Coffee shop, known for matcha. Open Mon-Fri 7am-1pm only (closed weekends). No website found. FB scan: 'special' searches found only one-off product specials (Valentine's matcha, limited-edition iced matcha) - no recurring weekly deal pattern. 'happy hour'/'every' returned no results. IG scan: feed is mostly drink/food content; only promo found was a one-off third-party giveaway (free iced matcha + protein balls with @moodiblends, Sat 2 May 2026, already passed) - no recurring weekly deal found."
+    "notes": "Coffee shop, known for matcha. Open Mon-Fri 7am-1pm only (closed weekends). No website found. FB scan: 'special' searches found only one-off product specials (Valentine's matcha, limited-edition iced matcha) - no recurring weekly deal pattern. 'happy hour'/'every' returned no results. IG scan: feed is mostly drink/food content; only promo found was a one-off third-party giveaway (free iced matcha + protein balls with @moodiblends, Sat 2 May 2026, already passed) - no recurring weekly deal found.",
+    "lat": -36.773637,
+    "lng": 174.767659
   },
   {
     "venue": "Paulo Cafe",
@@ -2187,7 +2540,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/search/Paulo+Cafe+10+Milford+Rd+Milford+Auckland",
-    "notes": "Cafe known for house-made baking (muffins, brioche). Open 7 days. No website found."
+    "notes": "Cafe known for house-made baking (muffins, brioche). Open 7 days. No website found.",
+    "lat": -36.772686,
+    "lng": 174.766452
   },
   {
     "venue": "Supernova Cafe & Eatery",
@@ -2200,7 +2555,9 @@
     "is_chain": false,
     "google_rating": 4.4,
     "google_maps_url": "https://www.google.com/maps/search/Supernova+Cafe+%26+Eatery+116+Kitchener+Rd+Milford+Auckland",
-    "notes": "Owner-operated cafe (ex-Cereal Killa/Greedy Guts team), open 7am-3:30pm daily. No website/recurring deals found. FB scan: searched 'special', 'happy hour', 'deal', 'every' - no recurring deal posts found (only general brunch promotion)."
+    "notes": "Owner-operated cafe (ex-Cereal Killa/Greedy Guts team), open 7am-3:30pm daily. No website/recurring deals found. FB scan: searched 'special', 'happy hour', 'deal', 'every' - no recurring deal posts found (only general brunch promotion).",
+    "lat": -36.773333,
+    "lng": 174.767276
   },
   {
     "venue": "Kabo Cafe",
@@ -2213,7 +2570,10 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Kabo+Cafe+24+Milford+Rd+Milford+Auckland",
-    "notes": "Cafe at Milford Centre (address corrected from Google Maps' '143 Kitchener Rd' to Milford Centre's listed address, 24 Milford Rd). Open 9am-5:30pm (10am-5pm Sun). No recurring weekly deals found."
+    "notes": "Cafe at Milford Centre (address corrected from Google Maps' '143 Kitchener Rd' to Milford Centre's listed address, 24 Milford Rd). Open 9am-5:30pm (10am-5pm Sun). No recurring weekly deals found.",
+    "lat": -36.852095,
+    "lng": 174.76318,
+    "geo_approx": true
   },
   {
     "venue": "Baked @ Milford",
@@ -2226,7 +2586,9 @@
     "is_chain": false,
     "google_rating": 4.3,
     "google_maps_url": "https://www.google.com/maps/search/Baked+%40+Milford+5+Milford+Rd+Milford+Auckland",
-    "notes": "Sourdough bakery/cafe (opened Feb 2023), Open 6 days: Mon-Fri 6am-3:30pm, Sat 6am-3pm. Website www.getbaked.nz has no deals/hours info. FB page (bakedatmilford1) no longer available/accessible. IG scan (@bakedatmilford): feed is mostly seasonal product photography (Christmas cakes, Halloween cookies, Jam Hearts) and closure notices (Anzac Day 2026) - no recurring weekly deal or happy hour found. [2026-07-10 rescan: on-file FB link now dead/unavailable; venue still open, confirmed via active Instagram.]"
+    "notes": "Sourdough bakery/cafe (opened Feb 2023), Open 6 days: Mon-Fri 6am-3:30pm, Sat 6am-3pm. Website www.getbaked.nz has no deals/hours info. FB page (bakedatmilford1) no longer available/accessible. IG scan (@bakedatmilford): feed is mostly seasonal product photography (Christmas cakes, Halloween cookies, Jam Hearts) and closure notices (Anzac Day 2026) - no recurring weekly deal or happy hour found. [2026-07-10 rescan: on-file FB link now dead/unavailable; venue still open, confirmed via active Instagram.]",
+    "lat": -36.772467,
+    "lng": 174.766859
   },
   {
     "venue": "Nirvana Bar",
@@ -2239,7 +2601,9 @@
     "is_chain": false,
     "google_rating": null,
     "google_maps_url": "https://www.google.com/maps/search/Nirvana+Bar+99+Kitchener+Rd+Milford+Auckland",
-    "notes": "Bar on Kitchener Rd, Milford. Discovered via the Takapuna/Milford FB group events scan (June 2026): hosts a free fortnightly Tuesday quiz night (7pm-8.30pm, MC Alan Reeves / Going Bananas). Website/FB/IG/Google rating not yet captured - needs a follow-up venue scan. [2026-07-10 rescan: rebranded to 'Nirvana Milford' — same address/concept, new FB page + website. IG handle @NIRVANABARMILFORD shown on their own graphics but returned 'page isn't available' live — recheck next pass.]"
+    "notes": "Bar on Kitchener Rd, Milford. Discovered via the Takapuna/Milford FB group events scan (June 2026): hosts a free fortnightly Tuesday quiz night (7pm-8.30pm, MC Alan Reeves / Going Bananas). Website/FB/IG/Google rating not yet captured - needs a follow-up venue scan. [2026-07-10 rescan: rebranded to 'Nirvana Milford' — same address/concept, new FB page + website. IG handle @NIRVANABARMILFORD shown on their own graphics but returned 'page isn't available' live — recheck next pass.]",
+    "lat": -36.772973,
+    "lng": 174.766797
   },
   {
     "venue": "Takapuna Boating Club",
@@ -2252,7 +2616,9 @@
     "is_chain": false,
     "google_rating": null,
     "google_maps_url": "https://www.google.com/maps/search/Takapuna+Boating+Club+Takapuna+Auckland",
-    "notes": "Members' boating club with bar, posts recurring 'Live Music this Friday at the club - all welcome' in the Takapuna/Milford FB group (June 2026). Exact street address, website/FB and public-access details not yet confirmed - needs a follow-up scan."
+    "notes": "Members' boating club with bar, posts recurring 'Live Music this Friday at the club - all welcome' in the Takapuna/Milford FB group (June 2026). Exact street address, website/FB and public-access details not yet confirmed - needs a follow-up scan.",
+    "lat": -36.789305,
+    "lng": 174.777073
   },
   {
     "venue": "The Rose Centre",
@@ -2265,7 +2631,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/Rose+Centre:+Arts+-+Community+-+Ece/@-36.8069535,174.7907101,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3799e8814069:0x291506e0a10125f9!8m2!3d-36.8069535!4d174.7907101!16s%2Fg%2F1trplcy3",
-    "notes": "Performing arts theatre & community centre in Belmont. Intimate theatre with tiered seating, hosts plays, concerts, comedy, dance. Also has community lounges for hire. Phone: 09 445 9900. Belmont suburb, filed under Devonport."
+    "notes": "Performing arts theatre & community centre in Belmont. Intimate theatre with tiered seating, hosts plays, concerts, comedy, dance. Also has community lounges for hire. Phone: 09 445 9900. Belmont suburb, filed under Devonport.",
+    "lat": -36.806876,
+    "lng": 174.790619
   },
   {
     "venue": "Belmont Bar",
@@ -2278,7 +2646,9 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/Belmont+Bar/@-36.8078634,174.7902394,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3799e06315bd:0x97e407b239803183!8m2!3d-36.8078634!4d174.7902394!16s%2Fg%2F1tcz_q8v",
-    "notes": "Local bar on Lake Road Belmont strip. Phone: 0210 850 6659. Open 7 days, burgers + craft beer taps. FB: 320 followers, no deals posted within 12 months (last deal: 2018 Father's Day). IG: 6 posts, dormant since 2019 (last post: karaoke night Sep 2019). No deals/events found 2026-06-23. Belmont suburb, filed under Devonport."
+    "notes": "Local bar on Lake Road Belmont strip. Phone: 0210 850 6659. Open 7 days, burgers + craft beer taps. FB: 320 followers, no deals posted within 12 months (last deal: 2018 Father's Day). IG: 6 posts, dormant since 2019 (last post: karaoke night Sep 2019). No deals/events found 2026-06-23. Belmont suburb, filed under Devonport.",
+    "lat": -36.807829,
+    "lng": 174.790288
   },
   {
     "venue": "Vanilla Cafe",
@@ -2291,7 +2661,9 @@
     "is_chain": false,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/Vanilla+Cafe/@-36.8083318,174.7905567,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37976148c497:0x1b9db53bfa4d1337!8m2!3d-36.8083318!4d174.7905567!16s%2Fg%2F1th0bmk7",
-    "notes": "Brunch cafe, dog friendly. Closed Mon, Tue-Fri 6:30-2, Sat-Sun 8-2. IG: 919 followers (active, food photography). FB: 61 likes (low activity, old $10 special post — date unknown). FB/IG scanned 2026-06-23: no recurring deals/events found within 12 months. Phone: 09 446 0105. Belmont suburb, filed under Devonport."
+    "notes": "Brunch cafe, dog friendly. Closed Mon, Tue-Fri 6:30-2, Sat-Sun 8-2. IG: 919 followers (active, food photography). FB: 61 likes (low activity, old $10 special post — date unknown). FB/IG scanned 2026-06-23: no recurring deals/events found within 12 months. Phone: 09 446 0105. Belmont suburb, filed under Devonport.",
+    "lat": -36.808276,
+    "lng": 174.790541
   },
   {
     "venue": "Smokeland BBQ Belmont",
@@ -2304,7 +2676,9 @@
     "is_chain": true,
     "google_rating": 4.4,
     "google_maps_url": "https://www.google.com/maps/place/Smokeland+BBQ+Belmont/@-36.8081481,174.7898389,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3767396bc599:0xd2c6305083198e9c!8m2!3d-36.8081481!4d174.7898389!16s%2Fg%2F11njv8qvfg",
-    "notes": "BBQ chain (also Albert St CBD + Henderson). Belmont store opened mid-June 2026 (replaced Sheppards Corner). Open 7 days 10am-10pm. Burgers from $18.70. FB is national page (1.2K followers, searched for deals/specials/Belmont — no results). IG @smokelandbbq_belmont is store-specific (11 followers, 3 posts — food photos only, no deals). All 3 channels scanned 2026-06-23: no deals/events found. Phone: 020 4054 8202. Belmont suburb, filed under Devonport."
+    "notes": "BBQ chain (also Albert St CBD + Henderson). Belmont store opened mid-June 2026 (replaced Sheppards Corner). Open 7 days 10am-10pm. Burgers from $18.70. FB is national page (1.2K followers, searched for deals/specials/Belmont — no results). IG @smokelandbbq_belmont is store-specific (11 followers, 3 posts — food photos only, no deals). All 3 channels scanned 2026-06-23: no deals/events found. Phone: 020 4054 8202. Belmont suburb, filed under Devonport.",
+    "lat": -36.800645,
+    "lng": 174.786563
   },
   {
     "venue": "THAI AT-TA-ROTE Eatery Belmont",
@@ -2317,7 +2691,9 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/place/THAI+AT-TA-ROTE+Eatery+Belmont/@-36.8079329,174.7897953,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37fc6ab91c9b:0x8193a228d413bdc2!8m2!3d-36.8079329!4d174.7897953!16s%2Fg%2F11ldvym6zs",
-    "notes": "Thai restaurant on Lake Road Belmont, pickup/delivery focus. Chef Ohm with 20+ years experience. Thai desserts Thu-Sun (eclairs $8.90). Open 7 days. FB: 496 followers, no deals posted. No IG found. Website/FB scanned 2026-06-23: no recurring deals/events found. Phone: 09 650 1071. Belmont suburb, filed under Devonport."
+    "notes": "Thai restaurant on Lake Road Belmont, pickup/delivery focus. Chef Ohm with 20+ years experience. Thai desserts Thu-Sun (eclairs $8.90). Open 7 days. FB: 496 followers, no deals posted. No IG found. Website/FB scanned 2026-06-23: no recurring deals/events found. Phone: 09 650 1071. Belmont suburb, filed under Devonport.",
+    "lat": -36.807967,
+    "lng": 174.789723
   },
   {
     "venue": "Wild Wheat Belmont",
@@ -2330,7 +2706,9 @@
     "is_chain": true,
     "google_rating": 4.6,
     "google_maps_url": "https://www.google.com/maps/place/Wild+Wheat+Belmont/@-36.8127803,174.792149,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d379664cbdcc7:0xca28be7b68aa4fb3!8m2!3d-36.8127803!4d174.792149!16s%2Fg%2F11b6yhyxd6",
-    "notes": "Award-winning artisan bakery chain (also Mt Eden, Howick). Open daily 7am-4pm. Known for kumara sourdough, gourmet pies, pastries. FB/IG are national pages (active, bread/pastry content). All channels scanned 2026-06-23: no recurring deals/events found — posts are product showcases (Loaf of the Month etc), not deals. Phone: 09 446 1091. Belmont suburb, filed under Devonport."
+    "notes": "Award-winning artisan bakery chain (also Mt Eden, Howick). Open daily 7am-4pm. Known for kumara sourdough, gourmet pies, pastries. FB/IG are national pages (active, bread/pastry content). All channels scanned 2026-06-23: no recurring deals/events found — posts are product showcases (Loaf of the Month etc), not deals. Phone: 09 446 1091. Belmont suburb, filed under Devonport.",
+    "lat": -36.81288,
+    "lng": 174.791614
   },
   {
     "venue": "Archers Sushi Belmont",
@@ -2343,7 +2721,9 @@
     "is_chain": false,
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/Archers+Sushi+Belmont/@-36.8077341,174.7896551,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3799e34a5d79:0xad5fa8f313033443!8m2!3d-36.8077341!4d174.7896551!16s%2Fg%2F11g6bjb7p4",
-    "notes": "Small sushi takeaway on Lake Road Belmont. No website, no FB, no IG found. Only Google Maps listing and an old closed Uber Eats listing. All channels scanned 2026-06-23: no deals/events found. Phone: 09 445 0620. Belmont suburb, filed under Devonport."
+    "notes": "Small sushi takeaway on Lake Road Belmont. No website, no FB, no IG found. Only Google Maps listing and an old closed Uber Eats listing. All channels scanned 2026-06-23: no deals/events found. Phone: 09 445 0620. Belmont suburb, filed under Devonport.",
+    "lat": -36.800645,
+    "lng": 174.786563
   },
   {
     "venue": "Belmont Chinese Takeaway",
@@ -2356,7 +2736,9 @@
     "is_chain": false,
     "google_rating": 4.1,
     "google_maps_url": "https://www.google.com/maps/place/Belmont+Chinese+Takeaway/@-36.8078375,174.7897401,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d3799e2e19fe7:0x92de5057422f4cd4!8m2!3d-36.8078375!4d174.7897401!16s%2Fg%2F1tkbydg5",
-    "notes": "Chinese takeaway on Lake Road Belmont. No dedicated FB/IG — posts appear in North Shore Auckland community FB group. Advertises 'no surcharge on Public Holidays'. Available on Uber Eats (4.6/410 reviews). All channels scanned 2026-06-23: no recurring deals found. Phone: 09 445 9801. Belmont suburb, filed under Devonport."
+    "notes": "Chinese takeaway on Lake Road Belmont. No dedicated FB/IG — posts appear in North Shore Auckland community FB group. Advertises 'no surcharge on Public Holidays'. Available on Uber Eats (4.6/410 reviews). All channels scanned 2026-06-23: no recurring deals found. Phone: 09 445 9801. Belmont suburb, filed under Devonport.",
+    "lat": -36.807825,
+    "lng": 174.789733
   },
   {
     "venue": "Daily Bread — Belmont",
@@ -2369,7 +2751,9 @@
     "is_chain": true,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/Daily+Bread+%E2%80%94+Belmont/@-36.8038112,174.7834696,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37be321aa473:0xf0b7d44f62cc4cc4!8m2!3d-36.8038112!4d174.7834696!16s%2Fg%2F11qn4v1ghc",
-    "notes": "Bakery chain with multiple Auckland locations. Available on Uber Eats (4.7/150 reviews). FB/IG are chain-wide pages. All channels scanned 2026-06-23: no recurring deals found — posts are product showcases. Belmont suburb, filed under Devonport."
+    "notes": "Bakery chain with multiple Auckland locations. Available on Uber Eats (4.7/150 reviews). FB/IG are chain-wide pages. All channels scanned 2026-06-23: no recurring deals found — posts are product showcases. Belmont suburb, filed under Devonport.",
+    "lat": -36.803852,
+    "lng": 174.783455
   },
   {
     "venue": "Sheppards Corner - Tacos & Bar",
@@ -2381,7 +2765,9 @@
     "instagram": null,
     "is_chain": false,
     "status": "closed",
-    "notes": "CLOSED. Permanently closed — replaced by Smokeland BBQ Belmont at the same address. Belmont suburb."
+    "notes": "CLOSED. Permanently closed — replaced by Smokeland BBQ Belmont at the same address. Belmont suburb.",
+    "lat": -36.800645,
+    "lng": 174.786563
   },
   {
     "venue": "Curry Cloud Indian Eatery & Bar",
@@ -2394,7 +2780,9 @@
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/CURRY+CLOUD+INDIAN+EATERY+%26BAR/@-36.8261064,174.7963848,17z",
     "is_chain": false,
-    "notes": "Indian restaurant & bar, 4.8 (246 reviews), $20-30pp. Open Tue-Sun 3pm-9:30pm, closed Mondays. No FB/IG found. No deals found on website (2026-07-10)."
+    "notes": "Indian restaurant & bar, 4.8 (246 reviews), $20-30pp. Open Tue-Sun 3pm-9:30pm, closed Mondays. No FB/IG found. No deals found on website (2026-07-10).",
+    "lat": -36.826154,
+    "lng": 174.796377
   },
   {
     "venue": "Ma Va Pizza",
@@ -2407,7 +2795,9 @@
     "google_rating": 4.8,
     "google_maps_url": "https://www.google.com/maps/place/Ma+Va+Pizza/@-36.8306288,174.7979794,17z",
     "is_chain": false,
-    "notes": "Wood-fired pizza takeaway, 4.8 (26 reviews), $20-30pp, dogs allowed, opens 5pm. No website/FB/IG found. Phone 0210 304 295. No deals found (2026-07-10)."
+    "notes": "Wood-fired pizza takeaway, 4.8 (26 reviews), $20-30pp, dogs allowed, opens 5pm. No website/FB/IG found. Phone 0210 304 295. No deals found (2026-07-10).",
+    "lat": -36.830595,
+    "lng": 174.798061
   },
   {
     "venue": "Beam Cafe",
@@ -2419,7 +2809,9 @@
     "instagram": null,
     "google_rating": 4.6,
     "is_chain": false,
-    "notes": "Popular brunch spot, HK egg bubble waffle signature item; no deal-qualifying specials found (2026-07-10)."
+    "notes": "Popular brunch spot, HK egg bubble waffle signature item; no deal-qualifying specials found (2026-07-10).",
+    "lat": -36.772674,
+    "lng": 174.76473
   },
   {
     "venue": "Crop (Coffee & Eatery)",
@@ -2431,7 +2823,9 @@
     "instagram": null,
     "google_rating": 4.2,
     "is_chain": false,
-    "notes": "No dedicated FB/IG confidently identified (2026-07-10)."
+    "notes": "No dedicated FB/IG confidently identified (2026-07-10).",
+    "lat": -36.772939,
+    "lng": 174.766685
   },
   {
     "venue": "Kara Cafe",
@@ -2443,7 +2837,9 @@
     "instagram": null,
     "google_rating": 4.6,
     "is_chain": false,
-    "notes": "No dedicated FB/IG confidently identified (2026-07-10)."
+    "notes": "No dedicated FB/IG confidently identified (2026-07-10).",
+    "lat": -36.772841,
+    "lng": 174.766328
   },
   {
     "venue": "MCOFFEE",
@@ -2455,7 +2851,9 @@
     "instagram": "https://www.instagram.com/mcoffee.nz",
     "google_rating": 4.8,
     "is_chain": false,
-    "notes": "Loyalty program (10th drink free) — not a day/time deal, not logged as a deal (2026-07-10)."
+    "notes": "Loyalty program (10th drink free) — not a day/time deal, not logged as a deal (2026-07-10).",
+    "lat": -36.772625,
+    "lng": 174.766796
   },
   {
     "venue": "Galata Kebabs & Grill Milford",
@@ -2467,7 +2865,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "Dine-in bar tucked behind takeaway counter, Thu-Sat cocktails (2026-07-10)."
+    "notes": "Dine-in bar tucked behind takeaway counter, Thu-Sat cocktails (2026-07-10).",
+    "lat": -36.772876,
+    "lng": 174.765448
   },
   {
     "venue": "Langkawi Malaysian Restaurant",
@@ -2479,7 +2879,9 @@
     "instagram": null,
     "google_rating": 4.2,
     "is_chain": false,
-    "notes": "Runs rotating monthly meal-set promos (e.g. $16.99 char kway teow) — not a fixed recurring deal, not logged (2026-07-10)."
+    "notes": "Runs rotating monthly meal-set promos (e.g. $16.99 char kway teow) — not a fixed recurring deal, not logged (2026-07-10).",
+    "lat": -36.7733,
+    "lng": 174.767035
   },
   {
     "venue": "Milford Beach Pizza",
@@ -2491,7 +2893,9 @@
     "instagram": null,
     "google_rating": 4.4,
     "is_chain": false,
-    "notes": "See deals: Wicked Wednesday + Roll the Dice (2026-07-10)."
+    "notes": "See deals: Wicked Wednesday + Roll the Dice (2026-07-10).",
+    "lat": -36.775197,
+    "lng": 174.754362
   },
   {
     "venue": "Musashi Japanese Cuisine - Milford",
@@ -2503,7 +2907,9 @@
     "instagram": "https://www.instagram.com/musashi.milford",
     "google_rating": 4.4,
     "is_chain": true,
-    "notes": "Part of Musashi group, multiple Auckland locations (2026-07-10)."
+    "notes": "Part of Musashi group, multiple Auckland locations (2026-07-10).",
+    "lat": -36.772593,
+    "lng": 174.764365
   },
   {
     "venue": "Crownhill Fish & Chips",
@@ -2515,7 +2921,9 @@
     "instagram": null,
     "google_rating": 4.3,
     "is_chain": false,
-    "notes": "Google lists suburb as Milford but sits at the far north edge near Forrest Hill boundary (2026-07-10)."
+    "notes": "Google lists suburb as Milford but sits at the far north edge near Forrest Hill boundary (2026-07-10).",
+    "lat": -36.758956,
+    "lng": 174.755906
   },
   {
     "venue": "The Don Milford",
@@ -2527,7 +2935,9 @@
     "instagram": null,
     "google_rating": 4.4,
     "is_chain": false,
-    "notes": "Modern Japanese/sake bar; promoted mainly via @milfordshopsnz, no confirmed dedicated FB/IG (2026-07-10)."
+    "notes": "Modern Japanese/sake bar; promoted mainly via @milfordshopsnz, no confirmed dedicated FB/IG (2026-07-10).",
+    "lat": -36.770122,
+    "lng": 174.768095
   },
   {
     "venue": "Goldie's Bar & Yard",
@@ -2540,7 +2950,9 @@
     "google_rating": 4.3,
     "google_maps_url": "https://www.google.com/maps/place/Goldie's+Bar+%26+Yard/@-36.785107,174.7729857,17z",
     "is_chain": true,
-    "notes": "New honky-tonk/country bar, opened ~2026, Star Group chain (same group as Regatta, Rosie's, Elephant Wrestler). Reviews only ~1 month old at time of scan (2026-07-10)."
+    "notes": "New honky-tonk/country bar, opened ~2026, Star Group chain (same group as Regatta, Rosie's, Elephant Wrestler). Reviews only ~1 month old at time of scan (2026-07-10).",
+    "lat": -36.784831,
+    "lng": 174.773172
   },
   {
     "venue": "Blind Basket Cafe",
@@ -2552,7 +2964,9 @@
     "instagram": null,
     "google_rating": 4.6,
     "is_chain": false,
-    "notes": "Cafe with sushi/fusion menu, 264 reviews (2026-07-10)."
+    "notes": "Cafe with sushi/fusion menu, 264 reviews (2026-07-10).",
+    "lat": -36.793517,
+    "lng": 174.765363
   },
   {
     "venue": "Buns N Rolls - Takapuna",
@@ -2564,7 +2978,9 @@
     "instagram": null,
     "google_rating": 4.6,
     "is_chain": true,
-    "notes": "Vietnamese bao/banh mi/pho chain, Albany branch also exists (2026-07-10)."
+    "notes": "Vietnamese bao/banh mi/pho chain, Albany branch also exists (2026-07-10).",
+    "lat": -36.787559,
+    "lng": 174.77005
   },
   {
     "venue": "cafe PRESSO",
@@ -2576,7 +2992,9 @@
     "instagram": null,
     "google_rating": 4.8,
     "is_chain": false,
-    "notes": "Japanese-bakery-style coffee shop near the beach path, 96 reviews (2026-07-10)."
+    "notes": "Japanese-bakery-style coffee shop near the beach path, 96 reviews (2026-07-10).",
+    "lat": -36.788834,
+    "lng": 174.773002
   },
   {
     "venue": "Downlow Burgers - Takapuna",
@@ -2588,7 +3006,9 @@
     "instagram": null,
     "google_rating": 3.3,
     "is_chain": false,
-    "notes": "A prior 'Downlow Burgers' listing was flagged in CLAUDE.md as a ghost/mis-geocoded (Vancouver) entry. This is a real, currently-operating Takapuna Maps listing at 484 Lake Rd (reviews mention a '$9 deal') — treat as a fresh/reopened entry, separate from the old ghost flag (2026-07-10)."
+    "notes": "A prior 'Downlow Burgers' listing was flagged in CLAUDE.md as a ghost/mis-geocoded (Vancouver) entry. This is a real, currently-operating Takapuna Maps listing at 484 Lake Rd (reviews mention a '$9 deal') — treat as a fresh/reopened entry, separate from the old ghost flag (2026-07-10).",
+    "lat": -36.788596,
+    "lng": 174.771918
   },
   {
     "venue": "FATIMAS Takapuna",
@@ -2600,7 +3020,9 @@
     "instagram": null,
     "google_rating": 3.7,
     "is_chain": true,
-    "notes": "Middle Eastern street food chain (Ponsonby/Commercial Bay also). No day-specific deals found, only generic 10%-off-newsletter-signup (2026-07-10)."
+    "notes": "Middle Eastern street food chain (Ponsonby/Commercial Bay also). No day-specific deals found, only generic 10%-off-newsletter-signup (2026-07-10).",
+    "lat": -36.787498,
+    "lng": 174.769756
   },
   {
     "venue": "Fantail Cafe",
@@ -2612,7 +3034,9 @@
     "instagram": null,
     "google_rating": 4.9,
     "is_chain": false,
-    "notes": "Newly opened cafe, only 29 reviews (2026-07-10)."
+    "notes": "Newly opened cafe, only 29 reviews (2026-07-10).",
+    "lat": -36.789313,
+    "lng": 174.771304
   },
   {
     "venue": "Grind on Takapuna",
@@ -2624,7 +3048,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "Coffee shop, motorcycle-garage themed ('The Garage'), 105 reviews (2026-07-10)."
+    "notes": "Coffee shop, motorcycle-garage themed ('The Garage'), 105 reviews (2026-07-10).",
+    "lat": -36.79387,
+    "lng": 174.765375
   },
   {
     "venue": "Kinship Takapuna",
@@ -2636,7 +3062,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "Coffee shop, toasties/bagels, 162 reviews (2026-07-10)."
+    "notes": "Coffee shop, toasties/bagels, 162 reviews (2026-07-10).",
+    "lat": -36.7924,
+    "lng": 174.775064
   },
   {
     "venue": "Lil Ragu",
@@ -2648,7 +3076,9 @@
     "instagram": null,
     "google_rating": 4.8,
     "is_chain": false,
-    "notes": "Italian restaurant, 218 reviews (2026-07-10)."
+    "notes": "Italian restaurant, 218 reviews (2026-07-10).",
+    "lat": -36.783912,
+    "lng": 174.773332
   },
   {
     "venue": "My Fried Chicken Takapuna",
@@ -2660,7 +3090,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "Fried chicken takeaway, 970 reviews — well established despite not previously being tracked (2026-07-10)."
+    "notes": "Fried chicken takeaway, 970 reviews — well established despite not previously being tracked (2026-07-10).",
+    "lat": -36.786253,
+    "lng": 174.772408
   },
   {
     "venue": "Mussel and Chip",
@@ -2672,7 +3104,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "Fish & chips / mussels restaurant, 22 reviews (2026-07-10)."
+    "notes": "Fish & chips / mussels restaurant, 22 reviews (2026-07-10).",
+    "lat": -36.788248,
+    "lng": 174.767608
   },
   {
     "venue": "DoDo Sushi & Donburi",
@@ -2684,7 +3118,9 @@
     "instagram": null,
     "google_rating": 4.8,
     "is_chain": false,
-    "notes": "218 reviews (2026-07-10)."
+    "notes": "218 reviews (2026-07-10).",
+    "lat": -36.789872,
+    "lng": 174.77304
   },
   {
     "venue": "Sushi House & Donburi",
@@ -2696,7 +3132,9 @@
     "instagram": null,
     "google_rating": 4.8,
     "is_chain": false,
-    "notes": "230 reviews (2026-07-10)."
+    "notes": "230 reviews (2026-07-10).",
+    "lat": -36.789491,
+    "lng": 174.761576
   },
   {
     "venue": "Archer Sushi Takapuna",
@@ -2708,7 +3146,9 @@
     "instagram": null,
     "google_rating": 4.7,
     "is_chain": false,
-    "notes": "152 reviews (2026-07-10)."
+    "notes": "152 reviews (2026-07-10).",
+    "lat": -36.782929,
+    "lng": 174.75739
   },
   {
     "venue": "Thai Article",
@@ -2720,7 +3160,9 @@
     "instagram": null,
     "google_rating": 5.0,
     "is_chain": false,
-    "notes": "80 reviews, top-rated new find (2026-07-10)."
+    "notes": "80 reviews, top-rated new find (2026-07-10).",
+    "lat": -36.789706,
+    "lng": 174.772697
   },
   {
     "venue": "Tok Tok",
@@ -2732,7 +3174,9 @@
     "instagram": null,
     "google_rating": 4.4,
     "is_chain": true,
-    "notes": "Large established Asian-fusion restaurant, 1,592 reviews — surprising this wasn't already tracked. Chain (Hobsonville, Greenlane branches). Discovery only — needs a deal scan next pass (2026-07-10)."
+    "notes": "Large established Asian-fusion restaurant, 1,592 reviews — surprising this wasn't already tracked. Chain (Hobsonville, Greenlane branches). Discovery only — needs a deal scan next pass (2026-07-10).",
+    "lat": -36.785543,
+    "lng": 174.773557
   },
   {
     "venue": "Poke Poke",
@@ -2744,7 +3188,9 @@
     "instagram": null,
     "google_rating": 4.5,
     "is_chain": false,
-    "notes": "281 reviews. Discovery only — needs a deal scan next pass (2026-07-10)."
+    "notes": "281 reviews. Discovery only — needs a deal scan next pass (2026-07-10).",
+    "lat": -36.784098,
+    "lng": 174.773534
   },
   {
     "venue": "Seoul Roastery 1946",
@@ -2756,7 +3202,9 @@
     "instagram": null,
     "google_rating": 4.3,
     "is_chain": false,
-    "notes": "Korean-fusion cafe/restaurant, 349 reviews. Discovery only — needs a deal scan next pass (2026-07-10)."
+    "notes": "Korean-fusion cafe/restaurant, 349 reviews. Discovery only — needs a deal scan next pass (2026-07-10).",
+    "lat": -36.791905,
+    "lng": 174.764844
   },
   {
     "venue": "Wicked Chicken Shore City",
@@ -2768,6 +3216,35 @@
     "instagram": null,
     "google_rating": 4.5,
     "is_chain": true,
-    "notes": "Fried chicken chain. Discovery only — needs a deal scan next pass (2026-07-10)."
+    "notes": "Fried chicken chain. Discovery only — needs a deal scan next pass (2026-07-10).",
+    "lat": -36.852095,
+    "lng": 174.76318,
+    "geo_approx": true
+  },
+  {
+    "venue": "Takapuna Sunday Market",
+    "suburb": "Takapuna",
+    "address": "Waiwharariki Anzac Square, 535 Lake Rd, Takapuna, Auckland",
+    "category_hint": "market",
+    "website": "https://takapunamarket.co.nz/",
+    "facebook": null,
+    "instagram": null,
+    "is_chain": false,
+    "notes": "Weekly Sunday market in Waiwharariki Anzac Square. Venue record added 2026-08-06 so the deal renders with a map pin and Maps link.",
+    "lat": -36.7877436,
+    "lng": 174.7723256
+  },
+  {
+    "venue": "Lake House Arts Centre",
+    "suburb": "Takapuna",
+    "address": "37 Fred Thomas Drive, Takapuna",
+    "category_hint": "arts-centre",
+    "website": "https://lakehouse-arts.org.nz",
+    "facebook": null,
+    "instagram": null,
+    "is_chain": false,
+    "notes": "Community arts centre; hosts markets and seasonal events. Venue record added 2026-08-06.",
+    "lat": -36.7937116,
+    "lng": 174.7626225
   }
 ]

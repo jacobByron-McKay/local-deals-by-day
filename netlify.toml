@@ -1,4 +1,15 @@
+# This folder is the published surface of local-deals-by-day.co.nz when the
+# Netlify site builds from its linked GitHub repo. The project ROOT remains the
+# source of truth for data and HTML -- this is a mirror, kept in step by
+# scratchpad/sync_mirror.py. Do not edit files here by hand.
+[build]
+  publish = "."
+
 [[redirects]]
   from = "/"
   to = "/auckland-weekly-deals.html"
   status = 200
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
