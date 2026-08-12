@@ -110,6 +110,61 @@
     0%, 100% { opacity: 1; }
     50%      { opacity: 0.55; }
   }
+  /* ---------- EVENT OF THE MONTH ----------
+     One hero panel pinned above the filter bar, driven entirely by data: whichever
+     special_events.json record carries "event_of_month": true. It takes itself down the
+     day AFTER the event finishes (eventOfMonthLive() in the script below), so nobody has
+     to remember to remove it. Deliberately amber, not the teal accent and not the pink
+     .featured treatment, which is reserved for marquee sport fixtures. */
+  #eomPanel { display: none; }
+  .eom-card {
+    position: relative;
+    border: 2px solid #b45309;
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #fff8ea 0%, #fffdf7 60%);
+    box-shadow: 0 2px 10px rgba(180,83,9,0.14);
+  }
+  .eom-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #b45309;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .eom-flag-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ffd68a;
+    animation: eomPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes eomPulse { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
+  .eom-title { font-size: 20px; font-weight: 700; line-height: 1.25; margin-top: 10px; color: var(--ink); }
+  .eom-when  { font-size: 14px; font-weight: 600; margin-top: 4px; color: #92400e; }
+  .eom-meta  { font-size: 13px; margin-top: 2px; color: var(--ink-muted); }
+  .eom-desc  { font-size: 14px; margin-top: 8px; line-height: 1.55; color: var(--ink-muted); }
+  .eom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .eom-count {
+    font-size: 12px; font-weight: 700; color: #b45309;
+    background: #fef0d9; border: 1px solid #f0c98a;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .eom-btn {
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    padding: 6px 12px; border-radius: 8px;
+    background: #b45309; color: #fff; border: 1px solid #b45309;
+  }
+  .eom-btn.ghost { background: transparent; color: #b45309; }
+  .eom-btn:hover { filter: brightness(1.08); }
+  @media (max-width: 480px) {
+    .eom-title { font-size: 18px; }
+    .eom-actions .eom-btn { flex: 1 1 auto; text-align: center; }
+  }
   .cat-badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
   .cat-food         { background: #fef3e2; color: #8a5a1a; }
   .cat-drinks       { background: #eef0fb; color: #3a4a8a; }
@@ -389,7 +444,7 @@
 
 <!-- Info banner -->
 <div class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
-  211 deals across 46 venues &middot; Devonport, Takapuna &amp; Milford &middot; Updated August 2026
+  221 deals across 48 venues &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford &middot; Updated August 2026
 </div>
 
 <!-- Community action notice. Points at the Community Action section further down the page.
@@ -414,12 +469,17 @@
   <div class="max-w-4xl mx-auto px-4 py-5 flex items-start justify-between gap-4">
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Local Deals, by Day</h1>
-      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Devonport, Takapuna &amp; Milford's recurring specials and events, all in one place.</p>
+      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki &amp; Milford, all in one place.</p>
       <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> deals &middot; updated weekly</p>
     </div>
-    <div class="text-right shrink-0 pt-1">
-      <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border" style="color:#fff;border-color:var(--accent);background:var(--accent);cursor:pointer;margin-right:8px;">&#128506; Map</button>
-      <button id="contactBtn" class="text-xs underline" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
+    <!-- These buttons used to sit in a shrink-0 block that could not wrap, so on a phone the
+         header could force the whole page wider than the screen. The page was then horizontally
+         scrollable, which made the centred content look shoved left with a dead gap on the right.
+         Wrapping instead of overflowing is the fix.
+         Same fix as welly-deals-by-day, christchurch-deals-by-day and tauranga-deals-by-day. -->
+    <div class="pt-1 flex flex-wrap justify-end items-start gap-2">
+      <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border" style="color:#fff;border-color:var(--accent);background:var(--accent);cursor:pointer;">&#128506; Map</button>
+      <button id="contactBtn" class="text-xs underline self-center" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
       <div id="contactEmail" style="display:none;" class="text-xs mt-1" style="color:var(--ink-muted);">
         <a href="mailto:local.deals.by.day@gmail.com" style="color:var(--accent);">local.deals.by.day@gmail.com</a>
         &middot;
@@ -454,6 +514,27 @@
   </div>
 </div>
 
+<!-- Event of the month — pinned hero.
+     Sits ABOVE the sticky filter bar so it is the first thing on the page, and is not
+     affected by the suburb/day/category filters: it is a site-wide highlight, not a listing.
+     Nothing here is hardcoded. It renders whichever special_events.json record carries
+     "event_of_month": true, and hides itself the day after that event finishes. The same
+     record still appears normally in the week view and in Upcoming Events. -->
+<section id="eomPanel" class="max-w-4xl mx-auto px-4 pt-4">
+  <article class="eom-card">
+    <span class="eom-flag"><span class="eom-flag-dot" aria-hidden="true"></span>Event of the month</span>
+    <h2 class="eom-title" id="eomTitle"></h2>
+    <p class="eom-when" id="eomWhen"></p>
+    <p class="eom-meta" id="eomMeta"></p>
+    <p class="eom-desc" id="eomDesc"></p>
+    <div class="eom-actions">
+      <span class="eom-count" id="eomCount"></span>
+      <a class="eom-btn" id="eomMap" target="_blank" rel="noopener" style="display:none;">&#128205; Open in Google Maps</a>
+      <a class="eom-btn ghost" id="eomSrc" target="_blank" rel="noopener" style="display:none;">More info</a>
+    </div>
+  </article>
+</section>
+
 <!-- Sticky filter bar -->
 <div class="sticky top-0 z-20 border-b backdrop-blur" id="filterBar" style="border-color:var(--border);background:rgba(250,250,247,0.95);">
   <div class="max-w-4xl mx-auto px-4 py-3 space-y-2">
@@ -461,7 +542,7 @@
     <!-- Search bar -->
     <div class="relative">
       <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-sm" style="color:var(--ink-muted);">&#128269;</span>
-      <input id="searchInput" type="text" placeholder="Search deals, venues, happy hours, rugby…"
+      <input id="searchInput" type="text" placeholder="Search deals, venues, happy hours, markets…"
         class="w-full pl-8 pr-8 py-1.5 rounded-full text-sm border"
         style="border-color:var(--border);background:var(--card);color:var(--ink);outline:none;">
       <button id="searchClear" style="display:none;position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--ink-muted);font-size:1rem;line-height:1;">&#x2715;</button>
@@ -478,10 +559,12 @@
         </button>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
+        <!-- Order matches SUBURB_ORDER in the script: south to north up the Lake Road corridor. -->
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Devonport" style="border-color:var(--border);">Devonport</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Belmont/Bayswater" style="border-color:var(--border);">Belmont/Bayswater</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Takapuna"  style="border-color:var(--border);">Takapuna</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Hauraki"   style="border-color:var(--border);">Hauraki</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Milford"   style="border-color:var(--border);">Milford</button>
-        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Hauraki/Bayswater"   style="border-color:var(--border);">Hauraki/Bayswater</button>
         <button id="allSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Select every suburb we cover">All areas</button>
         <button id="clearSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Turn every suburb off so one tap picks just the one you want">Clear all</button>
       </div>
@@ -585,7 +668,7 @@
 <!-- Footer -->
 <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs" style="color:var(--ink-muted);">
   <p>Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.</p>
-  <p class="mt-1">Local Deals, by Day &middot; Devonport, Takapuna &amp; Milford</p>
+  <p class="mt-1">Local Deals, by Day &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford</p>
 </footer>
 
 <script>
@@ -654,8 +737,13 @@ const CAT_LABELS = {
 };
 
 // ---------- FILTER STATE ----------
-const SUBURB_ORDER       = ["Devonport","Takapuna","Milford","Hauraki/Bayswater"];
-const selectedSuburbs    = new Set(["Devonport","Takapuna","Milford","Hauraki/Bayswater"]);
+// Split on 2026-08-12. "Hauraki/Bayswater" used to be one chip, but Bayswater has exactly
+// one hospitality venue (Lekk Bakery) and sits on the Belmont peninsula, while Hauraki is
+// up by Takapuna. Belmont and Bayswater are contiguous — the boundary runs mid-block on
+// Bayswater Ave — so they pair naturally and Hauraki stands on its own.
+// Ordered south to north, following the Lake Road corridor out from the ferry.
+const SUBURB_ORDER       = ["Devonport","Belmont/Bayswater","Takapuna","Hauraki","Milford"];
+const selectedSuburbs    = new Set(SUBURB_ORDER);
 const selectedCategories = new Set(Object.keys(CAT_LABELS));
 let selectedDay       = "all";   // "all" or a DAYS string
 let chainFilter       = "all";   // "all" | "standalone" | "chain"
@@ -915,6 +1003,106 @@ function updateCommunityNotice(action) {
   } catch (e) {}
 }
 
+// ---------- EVENT OF THE MONTH ----------
+// One special_events.json record can carry "event_of_month": true and it gets the hero
+// panel at the top of the page. It is site-wide, so the suburb/day/category filters do
+// not touch it.
+//
+// AUTO-EXPIRY is the whole point of this block: the panel disappears on its own the day
+// after the event finishes, with no edit to the data or the HTML. "Finishes" means, in
+// order of preference:
+//   eom_until  — an explicit last-day-to-show override
+//   end_date   — for an event that runs across several days
+//   date       — a single-day event
+// A record with none of those (an undated recurring market, say) can never expire, so it
+// is deliberately NOT eligible to be event of the month — otherwise it would sit there
+// forever. Flag a dated instance of it instead.
+function eventOfMonthUntil(ev) {
+  return ev.eom_until || ev.end_date || ev.date || null;
+}
+
+function eventOfMonthLive(ev) {
+  if (!ev || !ev.event_of_month) return false;
+  if (!isActiveNow(ev)) return false;          // respects a future active_from
+  const until = eventOfMonthUntil(ev);
+  if (!until) return false;                    // undated ⇒ cannot auto-expire ⇒ not eligible
+  return TODAY_ISO <= until;                   // live through the whole final day, gone the next
+}
+
+// Whole days from today to an ISO date. Parsed as UTC midnight on both sides so daylight
+// saving cannot make a date land a day out.
+function daysUntil(iso) {
+  const toUTC = s => {
+    const [y, m, d] = s.split("-").map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.round((toUTC(iso) - toUTC(TODAY_ISO)) / 86400000);
+}
+
+function eventOfMonthCountdown(ev) {
+  const start = ev.date || null;
+  const until = eventOfMonthUntil(ev);
+  if (start && start > TODAY_ISO) {
+    const n = daysUntil(start);
+    if (n === 1) return "Tomorrow";
+    if (n <= 7)  return `In ${n} days`;
+    return `In ${n} days`;
+  }
+  if (start && start === TODAY_ISO) return "Happening today";
+  // Started already and still inside its run
+  if (until && until > TODAY_ISO) {
+    const n = daysUntil(until);
+    return n === 1 ? "Last day tomorrow" : `On now, ${n} days left`;
+  }
+  return "Last day today";
+}
+
+function renderEventOfMonth() {
+  const panel = document.getElementById("eomPanel");
+  if (!panel) return;
+
+  // Soonest still-live flagged event wins, so a future one can be queued behind the
+  // current one and takes over by itself.
+  const live = SPECIAL_EVENTS
+    .filter(eventOfMonthLive)
+    .sort((a, b) => (a.date || "z") < (b.date || "z") ? -1 : 1);
+
+  if (!live.length) { panel.style.display = "none"; return; }
+
+  const ev = live[0];
+  const venue = VENUES_MAP[ev.venue] || {};
+
+  // When it runs: a single date, or a range if the event spans days.
+  let whenStr = ev.date ? formatEventDate(ev.date) : "";
+  if (ev.end_date && ev.end_date !== ev.date) whenStr += ` – ${formatEventDate(ev.end_date)}`;
+  if (ev.start) whenStr += ` &middot; from ${formatTime(ev.start)}`;
+  if (ev.start && ev.end) whenStr += ` to ${formatTime(ev.end)}`;
+
+  const metaBits = [ev.venue, ev.address || venue.address, ev.suburb].filter(Boolean);
+
+  document.getElementById("eomTitle").textContent = ev.title;
+  document.getElementById("eomWhen").innerHTML    = whenStr;
+  document.getElementById("eomMeta").textContent  = metaBits.join(" · ");
+  document.getElementById("eomDesc").textContent  = ev.desc || "";
+  document.getElementById("eomCount").textContent = eventOfMonthCountdown(ev);
+
+  const mapUrl = ev.google_maps_url || venue.google_maps_url ||
+    (metaBits.length ? "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent([ev.venue, ev.address || venue.address, ev.suburb, "Auckland"].filter(Boolean).join(", ")) : "");
+  const mapLink = document.getElementById("eomMap");
+  if (mapUrl) { mapLink.href = mapUrl; mapLink.style.display = ""; }
+  else        { mapLink.style.display = "none"; }
+
+  const srcLink = document.getElementById("eomSrc");
+  if (ev.source_url) { srcLink.href = ev.source_url; srcLink.style.display = ""; }
+  else               { srcLink.style.display = "none"; }
+
+  // Must be an explicit value, not "". #eomPanel is display:none in the stylesheet so the
+  // panel is hidden before the data loads, and clearing the inline style would just fall
+  // back to that rule and leave it invisible.
+  panel.style.display = "block";
+}
+
 function renderCommunityActions() {
   try {
     const section = document.getElementById("communitySection");
@@ -963,6 +1151,8 @@ try {
 } catch (e) {}
 
 function render() {
+  // Site-wide hero, deliberately outside the filter logic below.
+  renderEventOfMonth();
   renderCommunityActions();
   const today = todayName();
   const view  = document.getElementById("weekView");
@@ -1897,6 +2087,9 @@ loadData().then(() => {
 // visitor opens the panel, and re-lights whenever a newer id appears. tag: "New" | "Added" | "Update".
 (function(){
   var SITE_UPDATES = [
+    { id:"2026-08-12-event-of-month", date:"2026-08-12", tag:"New", text:"Event of the month — one standout local event now sits pinned at the top of the page. First up: the Devonport Thrift Market at Stone Oven, Saturday 29 August, 3pm to 6.30pm. Vintage, secondhand and Y2K across 12 vendors, plus burgers, music and matcha." },
+    { id:"2026-08-12-belmont", date:"2026-08-12", tag:"New", text:"Belmont and Bayswater now have their own area filter. The Lake Road strip was being filed under Devonport, so it never showed up properly. Fourteen venues there now, including the Rose Centre with four events coming up." },
+    { id:"2026-08-12-refresh", date:"2026-08-12", tag:"Update", text:"Full refresh across Devonport, Takapuna, Milford and Hauraki. Every venue re-checked on its own website, Facebook and Instagram: 25 new deals added, 58 more events listed, deals that have finished taken down, and a batch of new venues added." },
     { id:"2026-07-25-community-action", date:"2026-07-25", tag:"New", text:"New Community Action section near the bottom of the page, for petitions and local causes people ask us to pass on. First one up: Devonport Heritage's petition against Peninsula Capital's eight storey high rise in the village centre." },
     { id:"2026-07-15-ranking", date:"2026-07-15", tag:"Update", text:"Deals are now ordered by Google rating within each suburb and each section, so the best-rated spots come first. Opening a deal's details now links you straight to the venue on Google Maps." },
     { id:"2026-07-15-plan",    date:"2026-07-15", tag:"New", text:"Plan your night out — tap “Add to plan” on any deal (from the map, a deal card, or its details) and it drops into a notepad you can reorder. It shows the walk or drive time between each stop, then you can copy the plan or share it to Messenger, WhatsApp, wherever." },

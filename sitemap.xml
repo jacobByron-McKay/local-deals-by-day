@@ -2,235 +2,295 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://local-deals-by-day.co.nz/</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/aubergine-restaurant.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/botticelli.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/calimero-pizza-devonport.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/cat-castle-cat-cafe-and-hotel.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/chateaubriant.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/cousin-scott-s.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://local-deals-by-day.co.nz/venue/daikoku-restaurant.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/danryu.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/devon-on-the-wharf.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/fantail-and-turtle.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/florrie-mcgreals-irish-pub.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/goldie-s-bar-and-yard.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/harmony-hall.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/hauraki-social-club.html</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://local-deals-by-day.co.nz/venue/izmir-kebab-and-grill-takapuna.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/jazzys-pizzeria.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/kabana-indian-cuisine.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/kabo-cafe.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/la-mexicana-milford.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/manuka-cafe-and-restaurant.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/milford-beach-pizza.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/milford-motel.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/mimosa-cafe.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/musashi-japanese-cuisine-milford.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/nicolino-restaurant-and-cube-bar.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/nirvana-bar.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/paulo-cafe.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/peace-and-plenty-inn.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/pym-s-of-milford.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/regatta-bar-and-eatery.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/rosie-s-red-hot-cantina.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/sake-bar-nippon.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/st-maree.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/strand-wine-bar.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/takapuna-beachside-cinemas-berkeley.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/takapuna-boating-club.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/takapuna-sunday-market.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/takapuna-surf-club.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/taylors-on-hurstmere.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/the-bunker.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/the-hub-milford.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/the-kestrel.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/the-patriot.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/the-takapuna-bar.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/the-vic-victoria-theatre.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/tiny-triumphs.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/tok-tok.html</loc>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/torpedo-bay-navy-museum.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/vondel.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/xo-thai-eatery-and-bar.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-08-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

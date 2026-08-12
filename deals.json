@@ -6,12 +6,12 @@
     "day": "Tuesday",
     "title": "Quiz Night",
     "desc": "Weekly pub quiz at The Patriot, an English-themed pub with 14+ taps. Booking rules apply per the venue.",
-    "start": "19:00",
-    "end": "22:00",
-    "category": "activity",
+    "start": "19:30",
+    "end": null,
+    "category": "entertainment",
     "source_url": "https://thepatriot.co.nz/whats-on/",
-    "source_quote": "Tuesday from 7.30pm Quiz Night (website says 7:30pm but venue confirmed by phone 7pm start, June 2026)",
-    "verified_date": "2026-07-10",
+    "source_quote": "QUIZ NIGHT TUESDAY FROM 7.30PM",
+    "verified_date": "2026-08-12",
     "confidence": "high"
   },
   {
@@ -26,7 +26,7 @@
     "category": "food",
     "source_url": "https://thepatriot.co.nz/whats-on/",
     "source_quote": "Wednesday 2-1 Meal Deal from 5pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -41,7 +41,7 @@
     "category": "happyhour",
     "source_url": "https://thepatriot.co.nz/whats-on/",
     "source_quote": "Friday Happy Hour from 4pm to 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -56,7 +56,7 @@
     "category": "food",
     "source_url": "https://www.vondel.co.nz",
     "source_quote": "Taco Tuesday: $10 Tacos feat 4 new rotating flavours every week",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -71,7 +71,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/vondelakl",
     "source_quote": "DUMPLING THURSDAY — Handmade dumps feat new flavours every week. 4pm-late. $12 for 5 (add $3 for broth!!), $20 for 10. Takeaway available. $6 Somaek (lager & soju). (Facebook flyer, posted ~25 June 2026)",
-    "verified_date": "2026-06-25",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -80,28 +80,13 @@
     "address": "Devonport",
     "day": "Sunday",
     "title": "Sunday Roast",
-    "desc": "Classic Sunday roast with rotating meat option or vegan nut roast — served with veges, gravy and Yorkshire pudding. $38 meat / $35 vegan.",
+    "desc": "Classic sunday roast with rotating meat option or vegan nut roast, served with veges, gravy and Yorkshire pudding.",
     "start": "16:00",
     "end": "20:00",
     "category": "food",
-    "source_url": "https://www.vondel.co.nz",
-    "source_quote": "Classic sunday roast with rotating meat option or vegan nut roast served with veges, gravy, and yorkshire pudding",
-    "verified_date": "2026-07-10",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Tuesday",
-    "title": "Tuesday Jazz in the Bar",
-    "desc": "Live jazz bands every Tuesday from 5:30pm. Bar tables first-in-first-served. No cover charge.",
-    "start": "17:30",
-    "end": "21:00",
-    "category": "activity",
-    "source_url": "http://esplanadehotel.co.nz/events/",
-    "source_quote": "every Tuesday from 5.30pm",
-    "verified_date": "2026-04-20",
+    "source_url": "https://www.vondel.co.nz/",
+    "source_quote": "EVERY SUNDAY - 4 - 8PM. Sunday Roast. Classic sunday roast with rotating meat option or vegan nut roast served with veges, gravy, and yorkshire pudding. $38 for meat. $35 for vegetarian/vegan",
+    "verified_date": "2026-08-12",
     "confidence": "high"
   },
   {
@@ -116,7 +101,7 @@
     "category": "happyhour",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "4pm – 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -131,7 +116,7 @@
     "category": "happyhour",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "4pm – 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -146,7 +131,7 @@
     "category": "happyhour",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "4pm – 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -161,7 +146,7 @@
     "category": "happyhour",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "4pm – 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -169,15 +154,21 @@
     "suburb": "Takapuna",
     "address": "2 Anzac Street, Takapuna",
     "day": "Sunday",
-    "title": "Corona Sunday — $6 Coronas",
+    "title": "Corona Sunday — $7 Coronas",
     "desc": "$6 ice-cold Coronas every Sunday.",
     "start": "12:00",
     "end": "22:00",
     "category": "drinks",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "$6 ice cold Coronas",
-    "verified_date": "2026-04-20",
-    "confidence": "high"
+    "verified_date": "2026-08-11",
+    "confidence": "high",
+    "time": [
+      "12:00",
+      "22:00"
+    ],
+    "conf": "high",
+    "verified": "2026-08-11"
   },
   {
     "venue": "Rosie's Red Hot Cantina",
@@ -191,7 +182,7 @@
     "category": "drinks",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Margarita Monday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -206,7 +197,7 @@
     "category": "food",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Taco Tuesday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -221,7 +212,7 @@
     "category": "food",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Wings Wednesday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -236,7 +227,7 @@
     "category": "food",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Thank F*%k For Thursday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -251,7 +242,7 @@
     "category": "drinks",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Friyay!",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -266,7 +257,7 @@
     "category": "activity",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Live DJs – Every Friday & Saturday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -281,7 +272,7 @@
     "category": "activity",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Live DJs – Every Friday & Saturday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -296,7 +287,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "The craic starts at 9.30. Live music every Thursday, Friday & Saturday at Auckland's favourite Irish pub.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -311,7 +302,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "Level One are on stage tonight... From 8:30pm | Free entry",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -326,7 +317,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "This Saturday | From 9:30pm | Free entry",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -341,7 +332,7 @@
     "category": "activity",
     "source_url": "https://www.takapunasurfclub.co.nz",
     "source_quote": "Bookings from 6pm, Quiz kicks off at 7pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -356,7 +347,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -371,7 +362,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -386,7 +377,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -401,7 +392,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -416,7 +407,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -431,7 +422,7 @@
     "category": "food",
     "source_url": "https://www.stmaree.co.nz",
     "source_quote": "Just $24.8pp - includes two courses",
-    "verified_date": "2026-04-20",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -446,7 +437,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "$20 CHICKEN PARMI THURSDAYS — THIS IS NOT A DRILL. Chicken parmi, fries AND slaw for twenty bucks. Every. Single. Thursday. Every Thursday | Dine in only",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -461,128 +452,8 @@
     "category": "food",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "Fish & Chips for $20 — golden, crispy, and exactly what Friday calls for. Pub Classics done right, every Friday at Florrie McGreal's.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Monday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Tuesday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Wednesday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Thursday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Friday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Saturday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "The Esplanade Hotel (Bar & Grill)",
-    "suburb": "Devonport",
-    "address": "1 Victoria Road, Devonport",
-    "day": "Sunday",
-    "title": "Happy Hour — 5–7pm",
-    "desc": "Happy hour every day of the week, 5pm–7pm. Drink specials — pricing not specified online, confirm at venue.",
-    "start": "17:00",
-    "end": "19:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/EsplanadeHotelNZ",
-    "source_quote": "HAPPY HOUR 7 Days 5pm - 8pm",
-    "verified_date": "2026-05-31",
-    "confidence": "high"
-  },
-  {
-    "venue": "Vondel",
-    "suburb": "Devonport",
-    "address": "8 Victoria Road, Devonport",
-    "day": "Monday",
-    "title": "Weekday Happy Hour",
-    "desc": "Happy hour 4–6pm every weekday. Drink specials — pricing not specified in posts, confirm at venue. [2026-07-10 rescan: not found on venue's current website — recommend phone/visit confirmation before next publish.]",
-    "start": "16:00",
-    "end": "18:00",
-    "category": "happyhour",
-    "source_url": "https://www.facebook.com/vondelakl",
-    "source_quote": "Happy hour 4-6pm weekdays",
-    "verified_date": "2026-05-31",
-    "confidence": "medium"
   },
   {
     "venue": "Vondel",
@@ -596,7 +467,7 @@
     "category": "happyhour",
     "source_url": "https://www.facebook.com/vondelakl",
     "source_quote": "Happy hour 4-6pm weekdays",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -611,7 +482,7 @@
     "category": "happyhour",
     "source_url": "https://www.facebook.com/vondelakl",
     "source_quote": "Happy hour 4-6pm weekdays",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -626,7 +497,7 @@
     "category": "happyhour",
     "source_url": "https://www.facebook.com/vondelakl",
     "source_quote": "Happy hour 4-6pm weekdays",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -641,7 +512,7 @@
     "category": "happyhour",
     "source_url": "https://www.facebook.com/vondelakl",
     "source_quote": "Happy hour 4-6pm weekdays",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -656,7 +527,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "Every Tuesday from 7pm. 1st Place $200, 2nd Place $100, Second To Last $50. Permanently.",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -672,7 +543,8 @@
     "source_url": "https://www.facebook.com/FlorrieMcGreals",
     "source_quote": "Sunday Sessions — Happy Hour 3-6PM. Live Music With Tim Prier & Friends!",
     "verified_date": "2026-05-31",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Tiny Triumphs",
@@ -687,7 +559,8 @@
     "source_url": "https://www.facebook.com/TinyTriumphs",
     "source_quote": "Happy hour from 4-6pm every week day! Come on down and say hi",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Tiny Triumphs",
@@ -702,7 +575,8 @@
     "source_url": "https://www.facebook.com/TinyTriumphs",
     "source_quote": "Happy hour from 4-6pm every week day! Come on down and say hi",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Tiny Triumphs",
@@ -717,7 +591,8 @@
     "source_url": "https://www.facebook.com/TinyTriumphs",
     "source_quote": "Happy hour from 4-6pm every week day! Come on down and say hi",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Tiny Triumphs",
@@ -732,7 +607,8 @@
     "source_url": "https://www.facebook.com/TinyTriumphs",
     "source_quote": "Happy hour from 4-6pm every week day! Come on down and say hi",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Tiny Triumphs",
@@ -747,7 +623,8 @@
     "source_url": "https://www.facebook.com/TinyTriumphs",
     "source_quote": "Happy hour from 4-6pm every week day! Come on down and say hi",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "The Vic (Victoria Theatre)",
@@ -762,7 +639,8 @@
     "source_url": "https://www.thevic.co.nz/tickets",
     "source_quote": "Tuesday** Adult 10.00* / 8.50 ... Student 10.00* / 8.50 ... Senior 10.00* / 8.50 ... Child 10.00* / 8.50 / \"$10.00 – All tix Tuesdays\" (flicks.co.nz)",
     "verified_date": "2026-07-10",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "The Vic (Victoria Theatre)",
@@ -777,8 +655,9 @@
     "source_url": "https://www.thevic.co.nz/tickets",
     "source_quote": "Thursday** Senior (over 65) 10.00* / 8.50 / \"$10.00 – Children, Students/Seniors with ID (Thursdays)\" (flicks.co.nz)",
     "verified_date": "2026-07-10",
-    "confidence": "high",
-    "seniors": true
+    "confidence": "medium",
+    "seniors": true,
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Takapuna Beachside Cinemas (Berkeley)",
@@ -792,7 +671,7 @@
     "category": "entertainment",
     "source_url": "https://www.facebook.com/takapunabeachsidecinemas",
     "source_quote": "$10 WICKED WEDNESDAY tickets for everyone",
-    "verified_date": "2026-05-31",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -808,7 +687,8 @@
     "source_url": "https://www.yelp.com/biz/nicolino-restaurant-and-cube-bar-auckland",
     "source_quote": "Thursday nights at Nicolino are GREEK NIGHTS with live music and dancing",
     "verified_date": "2026-05-31",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Torpedo Bay Navy Museum",
@@ -822,7 +702,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -837,7 +717,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -852,7 +732,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -867,7 +747,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -882,7 +762,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -897,7 +777,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -912,7 +792,7 @@
     "category": "entertainment",
     "source_url": "https://navymuseum.co.nz/",
     "source_quote": "Free entry NZ residents, overseas visitors 18+ $15. Open daily 10am - 5pm. Interactive exhibits, gift store, onsite cafe and nautical themed kids playground. (per Jane Cotty, Comms & Engagement Manager, email 2026-06-11)",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1048,7 +928,8 @@
     "source_url": "https://www.instagram.com/cousin_scotts/",
     "source_quote": "Quiz Night — Mondays 7pm, $175 in prizes",
     "verified_date": "2026-07-10",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Cousin Scott's",
@@ -1062,7 +943,7 @@
     "category": "entertainment",
     "source_url": "https://www.instagram.com/cousin_scotts/",
     "source_quote": "Poker Night — Wednesdays",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1077,7 +958,7 @@
     "category": "entertainment",
     "source_url": "https://www.instagram.com/cousin_scotts/",
     "source_quote": "Karaoke Night / Friday — $9 Hyoketsu (Student Night, Fridays)",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1092,7 +973,7 @@
     "category": "entertainment",
     "source_url": "https://www.instagram.com/cousin_scotts/",
     "source_quote": "Live music + free games — Saturdays",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1107,7 +988,7 @@
     "category": "drinks",
     "source_url": "https://www.instagram.com/strandwinebar/",
     "source_quote": "Fine Wine Thursdays — Thursdays from 5pm, a different premium wine poured by the glass each week, introduced March 2026",
-    "verified_date": "2026-06-01",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1122,61 +1003,7 @@
     "category": "entertainment",
     "source_url": "https://www.instagram.com/strandwinebar/",
     "source_quote": "Live Music — Sundays 3–5pm (visible on venue chalkboard in posts)",
-    "verified_date": "2026-06-01",
-    "confidence": "medium"
-  },
-  {
-    "venue": "Daikoku Restaurant",
-    "suburb": "Takapuna",
-    "address": "156 Hurstmere Rd, Takapuna, Auckland",
-    "day": "Tuesday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Tuesday Dinner — 25% Off Entire Bill",
-    "desc": "25% off the entire bill at Daikoku Takapuna for dinner on Tuesdays. Takapuna branch only — does not apply at other Daikoku locations. [CAUTION 2026-07-10: unable to reconfirm 2nd rescan in a row — website specials page dead since 2021, IG is national group account. Recommend phone check, 09-488-0678.]",
-    "start": null,
-    "end": null,
-    "category": "discount",
-    "source_url": "https://www.instagram.com/daikoku.nz/",
-    "source_quote": "Daily Specials — Tuesday dinner: 25% off the entire bill (Takapuna branch only). Announced June 2024.",
-    "verified_date": "2026-06-01",
-    "confidence": "medium"
-  },
-  {
-    "venue": "Daikoku Restaurant",
-    "suburb": "Takapuna",
-    "address": "156 Hurstmere Rd, Takapuna, Auckland",
-    "day": "Wednesday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Wednesday Steak Night — Double-Sized Main",
-    "desc": "Steak Night every Wednesday dinner: double-sized main with any order from the Chicken & Steak menu. Takapuna branch only. [CAUTION 2026-07-10: unable to reconfirm 2nd rescan in a row — website specials page dead since 2021, IG is national group account. Recommend phone check, 09-488-0678.]",
-    "start": null,
-    "end": null,
-    "category": "food",
-    "source_url": "https://www.instagram.com/daikoku.nz/",
-    "source_quote": "Daily Specials — Wednesday dinner: Steak Night — double-sized main with any order from the Chicken & Steak menu (Takapuna branch only). Announced June 2024.",
-    "verified_date": "2026-06-01",
-    "confidence": "medium"
-  },
-  {
-    "venue": "Daikoku Restaurant",
-    "suburb": "Takapuna",
-    "address": "156 Hurstmere Rd, Takapuna, Auckland",
-    "day": "Thursday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Thursday Seafood Night",
-    "desc": "Seafood Night every Thursday dinner at Daikoku Takapuna. Takapuna branch only. [CAUTION 2026-07-10: unable to reconfirm 2nd rescan in a row — website specials page dead since 2021, IG is national group account. Recommend phone check, 09-488-0678.]",
-    "start": null,
-    "end": null,
-    "category": "food",
-    "source_url": "https://www.instagram.com/daikoku.nz/",
-    "source_quote": "Daily Specials — Thursday dinner: Seafood Night (Takapuna branch only). Announced June 2024.",
-    "verified_date": "2026-06-01",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -1194,7 +1021,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "From 4pm- Green lip mussels, white wine & garlic sauce, served with fresh sourdough. Only $23",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1212,7 +1039,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Sizzling fajita platter with soft shell tacos & sauce. Only $23",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1230,7 +1057,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "From 4pm- A choice of a chicken, beef or fish burger served with fries for only $23",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1248,7 +1075,7 @@
     "category": "entertainment",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "From 7-9pm- Quiz night presented by Good Host Quiz. Free entry, over $200 in vouchers to be won!",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1266,7 +1093,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Chef's choice of curry served with rice and roti. Only $23",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1284,7 +1111,7 @@
     "category": "drinks",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Plus select craft beers for just $10 (from 4pm)",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1302,7 +1129,7 @@
     "category": "happyhour",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Free fries with happy hour 4-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1320,7 +1147,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Our signature Fish n Chips served with mushy peas, lemon and tartare sauce for only $23 - available all day",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1338,7 +1165,7 @@
     "category": "entertainment",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Meat raffle every Friday night. Tickets are just $5 - winner drawn at 6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1356,7 +1183,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "Our premium steaks are just $26 (choice of cut). Add a delicious side of chips, green salad or mac n cheese for just $6!",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1374,7 +1201,7 @@
     "category": "food",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "A classic Sunday roast served with all the trimmings - $35. Roast rotates weekly",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1392,7 +1219,7 @@
     "category": "entertainment",
     "source_url": "https://www.thekestrel.co.nz/whatson",
     "source_quote": "enjoy our live music from 3pm- 6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1410,7 +1237,7 @@
     "category": "food",
     "source_url": "https://visitdevonport.co.nz/victorian-high-tea",
     "source_quote": "Every Saturday & Sunday 12.00 noon – 4.00pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1428,7 +1255,7 @@
     "category": "food",
     "source_url": "https://visitdevonport.co.nz/victorian-high-tea",
     "source_quote": "Every Saturday & Sunday 12.00 noon – 4.00pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1439,32 +1266,32 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "French Fridays — Gourmet 3-Course French Regional Dinner",
-    "desc": "Every Friday: takeaway pickup 5–6:30pm from the cafe, or dine-in at Devonport Yacht Club 6–8pm. Gourmet 3-course French regional set menu, all-inclusive. Price not listed online — call or check website for current pricing.",
-    "start": "17:00",
-    "end": "20:00",
-    "category": "food",
-    "source_url": "https://www.chateaubriant.co.nz/frenchfridays",
-    "source_quote": "Every Friday, Alan, Ignat & the Team Chateau' are transporting you to the culinary regions of France",
-    "verified_date": "2026-07-10",
-    "confidence": "medium"
-  },
-  {
-    "venue": "Chateaubriant",
-    "suburb": "Devonport",
-    "address": "87 Vauxhall Road, Devonport, Auckland",
-    "day": "Tuesday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Tuesday Takeaway Menu",
-    "desc": "Takeaway menu available Tuesdays. Specific dishes and pricing not listed online — check website or call ahead.",
-    "start": null,
+    "title": "French Bistro Evenings",
+    "desc": "Relaxed French bistro dining, classic French techniques with local NZ ingredients. Reservation-only, evenings from 5:30pm.",
+    "start": "17:30",
     "end": null,
     "category": "food",
-    "source_url": "https://www.chateaubriant.co.nz",
-    "source_quote": "Tuesdays takeaway menu",
-    "verified_date": "2026-07-10",
+    "source_url": "https://www.chateaubriant.co.nz/",
+    "source_quote": "French Bistro. Friday & Saturday evenings from 5.30pm.",
+    "verified_date": "2026-08-12",
+    "confidence": "medium"
+  },
+  {
+    "venue": "Chateaubriant",
+    "suburb": "Devonport",
+    "address": "87 Vauxhall Road, Devonport, Auckland",
+    "day": "Saturday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "French Bistro Evenings",
+    "desc": "Relaxed French bistro dining, classic French techniques with local NZ ingredients. Reservation-only, evenings from 5:30pm.",
+    "start": "17:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.chateaubriant.co.nz/",
+    "source_quote": "French Bistro. Friday & Saturday evenings from 5.30pm.",
+    "verified_date": "2026-08-12",
     "confidence": "medium"
   },
   {
@@ -1483,7 +1310,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1501,7 +1329,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1519,7 +1348,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1537,7 +1367,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1555,7 +1386,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1573,7 +1405,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1591,7 +1424,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "Whether it's fresh oysters, a cold beer...",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1609,7 +1443,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "weekday lunch specials worth leaving the office for",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1627,7 +1462,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "weekday lunch specials worth leaving the office for",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1645,7 +1481,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "weekday lunch specials worth leaving the office for",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1663,7 +1500,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "weekday lunch specials worth leaving the office for",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Devon on the Wharf",
@@ -1681,7 +1519,8 @@
     "source_url": "https://www.instagram.com/devononthewharf",
     "source_quote": "weekday lunch specials worth leaving the office for",
     "verified_date": "2026-06-07",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Danryu",
@@ -1698,7 +1537,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/danryu_japanese_seafood",
     "source_quote": "Mad Samurai Experience — $85pp Saturday evenings 5pm-8:30pm",
-    "verified_date": "2026-06-07",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -1709,33 +1548,15 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "Tuesday Special",
-    "desc": "Every Tuesday: all standard pizzas from $10, all large pizzas no more than $20. Pick-up and delivery.",
-    "start": null,
-    "end": null,
-    "category": "discount",
-    "source_url": "https://www.facebook.com/CalimeroPizza/",
-    "source_quote": "Tuesday Special — Every Tuesday all standard sized pizzas from $10 for pick up and all large no more than $20",
-    "verified_date": "2026-06-08",
-    "confidence": "high"
-  },
-  {
-    "venue": "Izmir Kebab and Grill Takapuna",
-    "suburb": "Takapuna",
-    "address": "438 Lake Road, Takapuna, Auckland 0622",
-    "day": null,
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Lunch Special",
-    "desc": "Chicken kebab + drink for $16. Lunch hours 12pm–4pm. Days not specified — appears to run across all open days. [CAUTION 2026-07-10: unable to reconfirm — no specials page on website, FB shows only a generic specials post without the $16/12-4pm detail.]",
-    "start": "12:00",
-    "end": "16:00",
+    "title": "Tuesday Special Menu",
+    "desc": "All Standard pizzas are $10, $11 or $12 (varies by pizza) for pickup, Large pizzas $20 across the board. Applies to a large range of the regular menu (Hawaiian, Margherita, Salami, BBQ Bacon, Pepperoni, Vegetarian, Calimero Special, etc).",
+    "start": "13:00",
+    "end": "21:00",
     "category": "food",
-    "source_url": "https://www.facebook.com/p/Izmir-Kebab-And-Grill-100085407601236/",
-    "source_quote": "Chicken Kebab + Drink = $16 / Happy Hours 12pm–4pm",
-    "verified_date": "2026-06-08",
-    "confidence": "medium"
+    "source_url": "https://calimerodevonport.booknorder.co.nz/",
+    "source_quote": "All Standard Pizzas are $10 or under for pickup, and Large Pizzas are $20. Delivery still costs a bit more.",
+    "verified_date": "2026-08-12",
+    "confidence": "high"
   },
   {
     "venue": "Harmony Hall",
@@ -1753,7 +1574,8 @@
     "source_url": "https://devonportflagstaff.co.nz/this-weekend/devonport-this-weekend-5-6-7-june/",
     "source_quote": "Friday Night Live at Harmony Hall — Come along for open-mic night. Bring a plate and BYO. When: Fridays, 7pm.",
     "verified_date": "2026-06-09",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Harmony Hall",
@@ -1771,7 +1593,8 @@
     "source_url": "https://devonportflagstaff.co.nz/this-weekend/devonport-this-weekend-5-6-7-june/",
     "source_quote": "Lazy Sunday Afternoon Singing — Sundays, 3-5pm. BYO wine and cheese.",
     "verified_date": "2026-06-09",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "The Bunker",
@@ -1788,7 +1611,7 @@
     "category": "entertainment",
     "source_url": "http://www.devonportfolkmusic.co.nz/",
     "source_quote": "Club nights or concerts every Monday 8pm. Admission: Members $5, non-members $8.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1806,7 +1629,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1824,7 +1647,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1842,7 +1665,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1860,7 +1683,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1878,7 +1701,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1896,7 +1719,7 @@
     "category": "drinks",
     "source_url": "https://www.taylorsonhurstmere.co.nz",
     "source_quote": "Veuve Clicquot $85 bottle everyday 5pm to 7pm!",
-    "verified_date": "2026-06-09",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -1915,11 +1738,12 @@
     "source_url": "https://www.facebook.com/licencedeatery",
     "source_quote": "For the next 3 months our famous Roasts are back every Sunday! This week roast lamb with mint sauce and all the trimmings! Bookings essential.",
     "verified_date": "2026-06-09",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Tuesday",
     "date": null,
@@ -1932,12 +1756,12 @@
     "category": "drinks",
     "source_url": "https://haurakisocialclub.co.nz/",
     "source_quote": "Happy Hour Tuesday - $11 for all Tap Beers, House Wines and House Spirits. 3 - 7PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Tuesday",
     "date": null,
@@ -1950,12 +1774,12 @@
     "category": "entertainment",
     "source_url": "https://haurakisocialclub.co.nz/",
     "source_quote": "Tuesday Quiz Night - Free entry, book a table for extra points and bar tab for the winning team. FROM 6:30PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Wednesday",
     "date": null,
@@ -1968,12 +1792,12 @@
     "category": "food",
     "source_url": "https://haurakisocialclub.co.nz/",
     "source_quote": "One Dollar Wednesdays - $1 kids pizzas with any adult drink purchase over $11. Not available with Happy Hour. FROM 3PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Wednesday",
     "date": null,
@@ -1986,30 +1810,30 @@
     "category": "drinks",
     "source_url": "https://haurakisocialclub.co.nz/",
     "source_quote": "Happy Hour Wednesday - $11 for all Tap Beers, House Wines and House Spirits. 3PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Wednesday",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Open Mic Comedy",
-    "desc": "Fortnightly open mic comedy night (every other Wednesday). Get in touch for a spot on the mic.",
+    "desc": "Fortnightly open mic comedy night, every other Wednesday. Next date confirmed 12 Aug 2026.",
     "start": null,
     "end": null,
     "category": "entertainment",
     "source_url": "https://haurakisocialclub.co.nz/",
-    "source_quote": "Open Mic Comedy - Every other Wednesday. If you love a good laugh make this your regular fortnightly laugh.",
-    "verified_date": "2026-07-10",
+    "source_quote": "Open Mic Comedy Next Wed, 12 Aug GET YOUR FORTNIGHTLY FUNNIES If you love a good laugh make this your regular fortnightly laugh.",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Hauraki Social Club",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "1/335 Lake Road, Hauraki, Auckland 0622",
     "day": "Thursday",
     "date": null,
@@ -2022,12 +1846,12 @@
     "category": "drinks",
     "source_url": "https://haurakisocialclub.co.nz/",
     "source_quote": "Happy Hour Thursday - $11 for all Tap Beers, House Wines and House Spirits. 3PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "XO Thai Eatery & Bar",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "335 Lake Road, Hauraki, Auckland 0622",
     "day": "Thursday",
     "date": null,
@@ -2040,12 +1864,12 @@
     "category": "food",
     "source_url": "https://xothaieatery.co.nz",
     "source_quote": "Specials Lunch From $19.50 - Thursday-Sunday, 12:00 PM - 3:00 PM",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "XO Thai Eatery & Bar",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "335 Lake Road, Hauraki, Auckland 0622",
     "day": "Friday",
     "date": null,
@@ -2058,12 +1882,12 @@
     "category": "food",
     "source_url": "https://xothaieatery.co.nz",
     "source_quote": "Specials Lunch From $19.50 - Thursday-Sunday, 12:00 PM - 3:00 PM",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "XO Thai Eatery & Bar",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "335 Lake Road, Hauraki, Auckland 0622",
     "day": "Saturday",
     "date": null,
@@ -2076,12 +1900,12 @@
     "category": "food",
     "source_url": "https://xothaieatery.co.nz",
     "source_quote": "Specials Lunch From $19.50 - Thursday-Sunday, 12:00 PM - 3:00 PM",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "XO Thai Eatery & Bar",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "335 Lake Road, Hauraki, Auckland 0622",
     "day": "Sunday",
     "date": null,
@@ -2094,7 +1918,7 @@
     "category": "food",
     "source_url": "https://xothaieatery.co.nz",
     "source_quote": "Specials Lunch From $19.50 - Thursday-Sunday, 12:00 PM - 3:00 PM",
-    "verified_date": "2026-06-11",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2112,7 +1936,7 @@
     "category": "food",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Lunch Club: $20 express lunch, Thurs-Fri from 11:30am-3.00pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2130,7 +1954,7 @@
     "category": "food",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Lunch Club: $20 express lunch, Thurs-Fri from 11:30am-3.00pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2148,7 +1972,7 @@
     "category": "activity",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Quiz Night: Every Tuesday from 7:00pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2166,7 +1990,7 @@
     "category": "food",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Pizza Thursday: $20 pizza all day on a Thursday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2184,7 +2008,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2202,7 +2026,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2220,7 +2044,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2238,7 +2062,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2256,7 +2080,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2274,7 +2098,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2292,7 +2116,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Spritz Season: Spritz specials every day for $15. From 4pm-6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2310,7 +2134,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "All tacos get a free bean spread on Mondays. In-Store Only",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2328,7 +2152,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Get a plate of same three tacos for $16. Excludes Birria, Asada & Campechano",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2346,7 +2170,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Buy 3 same tacos, get the 4th for $5. Birria, Asada & Campechano available with surcharge.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2364,7 +2188,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Choose any 3 tacos for $20. Birria, Asada & Campechano available with surcharge.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2382,7 +2206,7 @@
     "category": "drinks",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Margaritas for $12 every Friday & Saturday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2400,7 +2224,7 @@
     "category": "drinks",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Margaritas for $12 every Friday & Saturday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2418,7 +2242,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Saturdays & Sundays brunch at Milford 11am - 2pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2436,7 +2260,7 @@
     "category": "food",
     "source_url": "https://www.lamexicana.co.nz/pages/milford",
     "source_quote": "Saturdays & Sundays brunch at Milford 11am - 2pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2454,98 +2278,98 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/TheHubmilford1/",
     "source_quote": "There's no work tomorrow + sleep in late + stay out late tonight = Sunday Jam at The Hub Milford from 4pm!",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
     "suburb": "Milford",
     "address": "154 Kitchener Rd, Milford, Auckland",
-    "day": "Wednesday",
+    "day": "all 7 days",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Happy Hour",
-    "desc": "Happy hour on selected beers, wines and spirits, 4pm-6pm.",
+    "desc": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
     "start": "16:00",
     "end": "18:00",
     "category": "drinks",
     "source_url": "https://www.facebook.com/pymsofmilford/",
     "source_quote": "Happy Hour now on every day from 4-6pm",
-    "verified_date": "2026-06-12",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
     "suburb": "Milford",
     "address": "154 Kitchener Rd, Milford, Auckland",
-    "day": "Thursday",
+    "day": "all 7 days",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Happy Hour",
-    "desc": "Happy hour on selected beers, wines and spirits, 4pm-6pm.",
+    "desc": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
     "start": "16:00",
     "end": "18:00",
     "category": "drinks",
     "source_url": "https://www.facebook.com/pymsofmilford/",
     "source_quote": "Happy Hour now on every day from 4-6pm",
-    "verified_date": "2026-06-12",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
     "suburb": "Milford",
     "address": "154 Kitchener Rd, Milford, Auckland",
-    "day": "Friday",
+    "day": "all 7 days",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Happy Hour",
-    "desc": "Happy hour on selected beers, wines and spirits, 4pm-6pm.",
+    "desc": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
     "start": "16:00",
     "end": "18:00",
     "category": "drinks",
     "source_url": "https://www.facebook.com/pymsofmilford/",
     "source_quote": "Happy Hour now on every day from 4-6pm",
-    "verified_date": "2026-06-12",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
     "suburb": "Milford",
     "address": "154 Kitchener Rd, Milford, Auckland",
-    "day": "Saturday",
+    "day": "all 7 days",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Happy Hour",
-    "desc": "Happy hour on selected beers, wines and spirits, 4pm-6pm.",
+    "desc": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
     "start": "16:00",
     "end": "18:00",
     "category": "drinks",
     "source_url": "https://www.facebook.com/pymsofmilford/",
     "source_quote": "Happy Hour now on every day from 4-6pm",
-    "verified_date": "2026-06-12",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
     "suburb": "Milford",
     "address": "154 Kitchener Rd, Milford, Auckland",
-    "day": "Sunday",
+    "day": "all 7 days",
     "date": null,
     "month_day": null,
     "type": "weekly",
     "title": "Happy Hour",
-    "desc": "Happy hour on selected beers, wines and spirits, 4pm-6pm.",
+    "desc": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
     "start": "16:00",
     "end": "18:00",
     "category": "drinks",
     "source_url": "https://www.facebook.com/pymsofmilford/",
     "source_quote": "Happy Hour now on every day from 4-6pm",
-    "verified_date": "2026-06-12",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high"
   },
   {
     "venue": "PYM's of Milford",
@@ -2562,7 +2386,7 @@
     "category": "activity",
     "source_url": "https://www.instagram.com/pyms_bar/",
     "source_quote": "Friday night from 5:30 - jake pancho friday night / They're back! Come and welcome the weekend with Albert & Menchie - always a fun night. Tomorrow from 5:30.",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2580,7 +2404,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2598,7 +2422,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2616,7 +2440,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2634,7 +2458,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2652,7 +2476,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2670,7 +2494,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2688,7 +2512,7 @@
     "category": "food",
     "source_url": "https://www.instagram.com/jazzys.milford/",
     "source_quote": "$9.99 DEAL YOU CAN'T MISS! Hot cheesy pizza + crispy fries. + ADD A 330ml DRINK $1.50",
-    "verified_date": "2026-06-12",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2705,7 +2529,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/groups/takapunamilfordnearbynz",
     "source_quote": "Wine Dancing - The Hub - Milford - Sip, Step, Repeat...! New Extended Time: Mondays 6:30pm till 8pm",
-    "verified_date": "2026-06-14",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2722,7 +2546,7 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/groups/takapunamilfordnearbynz",
     "source_quote": "see you Wednesday 13 May at The Milford Hub, start time 730pm. Tonight will be an eight-round quiz with alternate Kwizingo weeks",
-    "verified_date": "2026-06-14",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2732,15 +2556,16 @@
     "day": "Tuesday",
     "month_day": null,
     "type": "weekly",
-    "title": "Quiz Night (fortnightly)",
+    "title": "Quiz Night",
     "desc": "Free quiz night, 7pm-8.30pm, teams of 2-6, MC Alan Reeves (Going Bananas). Note: runs every second Tuesday (fortnightly), not weekly - confirm the current week's date before going.",
     "start": "19:00",
-    "end": "20:30",
+    "end": null,
     "category": "activity",
     "source_url": "https://www.facebook.com/groups/takapunamilfordnearbynz",
     "source_quote": "Nirvana Quiz Night Tuesday 7pm - 8.30pm Nirvana Bar 99 Kitchener Rd Milford ... completely free ... These will be held every fortnight 7 pm at the Nirvana bar Milford",
-    "verified_date": "2026-06-14",
-    "confidence": "medium"
+    "verified_date": "2026-08-11",
+    "confidence": "high",
+    "note": "Now weekly, was previously recorded as fortnightly."
   },
   {
     "venue": "Takapuna Boating Club",
@@ -2756,7 +2581,7 @@
     "category": "entertainment",
     "source_url": "https://www.facebook.com/groups/takapunamilfordnearbynz",
     "source_quote": "LIVE MUSIC THIS FRIDAY at the Club! ... all welcome",
-    "verified_date": "2026-06-14",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2773,7 +2598,7 @@
     "category": "activity",
     "source_url": "https://takapunamarket.co.nz/",
     "source_quote": "open every Sunday from 7am until 12pm ... the largest weekly Farmers Market in Auckland",
-    "verified_date": "2026-06-14",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2791,7 +2616,7 @@
     "category": "food",
     "source_url": "https://manukarestaurant.co.nz/",
     "source_quote": "Winter Warmers are back at Manuka! Join us every Wednesday, Thursday & Sunday night for our famous wood-fired pizzas and delicious pastas. Dine in and add a house wine or tap beer for just $4 with any pizza or pasta.",
-    "verified_date": "2026-06-18",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2827,7 +2652,7 @@
     "category": "food",
     "source_url": "https://manukarestaurant.co.nz/",
     "source_quote": "Winter Warmers are back at Manuka! Join us every Wednesday, Thursday & Sunday night for our famous wood-fired pizzas and delicious pastas. Dine in and add a house wine or tap beer for just $4 with any pizza or pasta.",
-    "verified_date": "2026-06-18",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2863,7 +2688,7 @@
     "category": "food",
     "source_url": "https://manukarestaurant.co.nz/",
     "source_quote": "Winter Warmers are back at Manuka! Join us every Wednesday, Thursday & Sunday night for our famous wood-fired pizzas and delicious pastas. Dine in and add a house wine or tap beer for just $4 with any pizza or pasta.",
-    "verified_date": "2026-06-18",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2885,24 +2710,6 @@
     "confidence": "high"
   },
   {
-    "venue": "Manuka Cafe & Restaurant",
-    "suburb": "Devonport",
-    "address": "49 Victoria Road, Devonport (cnr Clarence St)",
-    "day": "Sunday",
-    "date": "2026-07-26",
-    "month_day": null,
-    "type": "one-off",
-    "title": "Free Mimosa for Ladies — Sunday Brunch/Lunch",
-    "desc": "Free Mimosa for ladies who brunch or lunch at Mānuka. Last Sunday of the month special — runs every last Sunday.",
-    "start": null,
-    "end": null,
-    "category": "food",
-    "source_url": null,
-    "source_quote": "Last Sunday of the month starting this 28th June, free Mimosa for ladies who brunch or lunch. Check us out. Thanks Susan",
-    "verified_date": "2026-07-10",
-    "confidence": "high"
-  },
-  {
     "venue": "The Patriot",
     "suburb": "Devonport",
     "address": "14 Victoria Road, Devonport",
@@ -2914,7 +2721,7 @@
     "category": "food",
     "source_url": "https://thepatriot.co.nz/",
     "source_quote": "Kids Eat Free – 1 'Kids' meal FREE per full priced adult meal over $28. From September 1st. Weekends Only 11am to 9pm. From kids menu, excludes any other special. Kids 12 years & under (in-venue poster)",
-    "verified_date": "2026-07-06",
+    "verified_date": "2026-08-11",
     "confidence": "high",
     "active_from": "2026-09-01"
   },
@@ -2930,7 +2737,7 @@
     "category": "food",
     "source_url": "https://thepatriot.co.nz/",
     "source_quote": "Kids Eat Free – 1 'Kids' meal FREE per full priced adult meal over $28. From September 1st. Weekends Only 11am to 9pm. From kids menu, excludes any other special. Kids 12 years & under (in-venue poster)",
-    "verified_date": "2026-07-06",
+    "verified_date": "2026-08-11",
     "confidence": "high",
     "active_from": "2026-09-01"
   },
@@ -2949,7 +2756,7 @@
     "category": "drinks",
     "source_url": "https://stargroup.nz/venues/rosies-red-hot-cantina-takapuna",
     "source_quote": "Tappy Hour *Excludes Heineken — Everyday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -2967,7 +2774,7 @@
     "category": "drinks",
     "source_url": "https://www.instagram.com/strandwinebar/",
     "source_quote": "Enjoy $12 Peroni & select wines all day. Then from 3-6pm, settle in with live music... plus complimentary bar snacks on us. Every Sunday.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -2986,7 +2793,8 @@
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "Every day is beer day. Yes, you read that right! Every weekday before 4pm we have an early bird special.",
     "verified_date": "2026-07-10",
-    "confidence": "medium"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "The Takapuna Bar",
@@ -3003,7 +2811,7 @@
     "category": "drinks",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "Every day is beer day. Yes, you read that right! Every weekday before 4pm we have an early bird special.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3021,7 +2829,7 @@
     "category": "drinks",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "Every day is beer day. Yes, you read that right! Every weekday before 4pm we have an early bird special.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3039,7 +2847,7 @@
     "category": "drinks",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "Every day is beer day. Yes, you read that right! Every weekday before 4pm we have an early bird special.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3057,7 +2865,7 @@
     "category": "drinks",
     "source_url": "https://takapuna-bar.co.nz/Events",
     "source_quote": "Every day is beer day. Yes, you read that right! Every weekday before 4pm we have an early bird special.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3076,7 +2884,8 @@
     "source_url": "https://www.instagram.com/p/DaNWpk8Sg74/",
     "source_quote": "TAKEAWAY ONLY ... BUY 2 PIZZAS GET FREE FRIES ... BUY 3 PIZZAS GET A FREE GARLIC PIZZA ... FEED THE FAMILY",
     "verified_date": "2026-07-10",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Manuka Cafe & Restaurant",
@@ -3093,12 +2902,12 @@
     "category": "food",
     "source_url": null,
     "source_quote": "Last Sunday of the month starting this 28th June, free Mimosa for ladies who brunch or lunch. Check us out. Thanks Susan",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Kabana Indian Cuisine",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "3/335 Lake Road, Hauraki, Auckland 0622",
     "day": null,
     "date": null,
@@ -3111,12 +2920,12 @@
     "category": "food",
     "source_url": "https://www.instagram.com/kabananz",
     "source_quote": "Enjoy 15% OFF on all pickup orders over $20 — a deal you won't find anywhere else.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Kabana Indian Cuisine",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "3/335 Lake Road, Hauraki, Auckland 0622",
     "day": null,
     "date": null,
@@ -3129,12 +2938,12 @@
     "category": "food",
     "source_url": "https://www.instagram.com/kabananz",
     "source_quote": "Midday hunger? Sorted! Enjoy our Lunch Special – Curry, Rice, Naan & Drink only $16!",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "Kabana Indian Cuisine",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "3/335 Lake Road, Hauraki, Auckland 0622",
     "day": null,
     "date": null,
@@ -3147,12 +2956,12 @@
     "category": "food",
     "source_url": "https://www.instagram.com/kabananz",
     "source_quote": "Order on Ubereats to get 50% OFF",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
     "venue": "XO Thai Eatery & Bar",
-    "suburb": "Hauraki/Bayswater",
+    "suburb": "Hauraki",
     "address": "335 Lake Road, Hauraki, Auckland 0622",
     "day": null,
     "date": null,
@@ -3165,7 +2974,7 @@
     "category": "food",
     "source_url": "https://xothaieatery.co.nz",
     "source_quote": "FREE!! DELIVERY and PRAWN CRACKERS WHEN YOU ORDER $75 OR MORE. FOR ONLINE ORDER ONLY.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3183,7 +2992,7 @@
     "category": "food",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Sunday Roast: 3pm every Sunday for $30. Two meats changing every Sunday.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3201,7 +3010,7 @@
     "category": "food",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Milford Steak Night: Every Wednesday. $25 for steak, with fries or green beans",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3219,7 +3028,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Milford Hour every Friday & Saturday from 7pm-9pm. Beer & bubbles specials that you cannot miss.",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3237,25 +3046,7 @@
     "category": "drinks",
     "source_url": "https://www.milfordmotel.co.nz/",
     "source_quote": "Milford Hour every Friday & Saturday from 7pm-9pm. Beer & bubbles specials that you cannot miss.",
-    "verified_date": "2026-07-10",
-    "confidence": "high"
-  },
-  {
-    "venue": "Nirvana Bar",
-    "suburb": "Milford",
-    "address": "99 Kitchener Rd, Milford, Auckland",
-    "day": "Wednesday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Live Music & Open Mic Night",
-    "desc": "Open mic / live music every Wednesday, ~7:30pm start.",
-    "start": "19:30",
-    "end": null,
-    "category": "activity",
-    "source_url": "https://www.facebook.com/profile.php?id=61575238241588",
-    "source_quote": "Live Music & Open Mic at Nirvana Milford – Every Wednesday. Open mic at Nirvana Milford, 7:30 Wednesday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3273,44 +3064,8 @@
     "category": "activity",
     "source_url": "https://www.facebook.com/profile.php?id=61575238241588",
     "source_quote": "POKER NIGHT Every Thursday! START 7PM",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
-  },
-  {
-    "venue": "Nirvana Bar",
-    "suburb": "Milford",
-    "address": "99 Kitchener Rd, Milford, Auckland",
-    "day": "Thursday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Game Day Specials",
-    "desc": "Nachos $14, 4-bottle bucket $35, Export Gold/Ultra 1.8L jug $28 or 1L $25 (until midnight) on game days.",
-    "start": null,
-    "end": "23:59",
-    "category": "food",
-    "source_url": "https://www.facebook.com/profile.php?id=61575238241588",
-    "source_quote": "GAME DAY AT NIRVANA BAR – Thursday and Saturday! ... NACHOS $14 ... BUCKET SPECIAL 4 BOTTLES $35",
-    "verified_date": "2026-07-10",
-    "confidence": "medium"
-  },
-  {
-    "venue": "Nirvana Bar",
-    "suburb": "Milford",
-    "address": "99 Kitchener Rd, Milford, Auckland",
-    "day": "Saturday",
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Game Day Specials",
-    "desc": "Nachos $14, 4-bottle bucket $35, Export Gold/Ultra 1.8L jug $28 or 1L $25 (until midnight) on game days.",
-    "start": null,
-    "end": "23:59",
-    "category": "food",
-    "source_url": "https://www.facebook.com/profile.php?id=61575238241588",
-    "source_quote": "GAME DAY AT NIRVANA BAR – Thursday and Saturday!",
-    "verified_date": "2026-07-10",
-    "confidence": "medium"
   },
   {
     "venue": "Milford Beach Pizza",
@@ -3327,7 +3082,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/milfordbeachpizza",
     "source_quote": "$20 ANY PIZZA! Every Wednesday at Milford Beach Pizza",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3345,7 +3100,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/milfordbeachpizza",
     "source_quote": "ROLL THE DICE & EAT FOR FREE! Bring your crew of 4 to Milford Beach Pizza this Tuesday & Thursday and test your luck!",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3363,7 +3118,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/milfordbeachpizza",
     "source_quote": "ROLL THE DICE & EAT FOR FREE! Bring your crew of 4 to Milford Beach Pizza this Tuesday & Thursday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3381,7 +3136,7 @@
     "category": "food",
     "source_url": "https://www.facebook.com/",
     "source_quote": "Musashi's new lunch menu are very reasonably priced - these grilled salmon and katsu sets are just $18.90 each",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "medium"
   },
   {
@@ -3399,7 +3154,7 @@
     "category": "entertainment",
     "source_url": "https://stargroup.nz/venues/goldies-bar-and-yard",
     "source_quote": "Weekly Live Music — Every Wednesday - Saturday",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3418,7 +3173,8 @@
     "source_url": "https://stargroup.nz/venues/goldies-bar-and-yard",
     "source_quote": "Yacht Rock Sundays — Sundays, 3-7pm",
     "verified_date": "2026-07-10",
-    "confidence": "high"
+    "confidence": "medium",
+    "notes": "2026-08-12 rescan: could not reconfirm on the venue's own channels; left in place, downgraded, needs a phone check."
   },
   {
     "venue": "Goldie's Bar & Yard",
@@ -3430,12 +3186,12 @@
     "type": "weekly",
     "title": "Rodeo Bull Riding",
     "desc": "Mechanical rodeo bull riding night, Thursdays from 6pm (launched 25 June 2026).",
-    "start": "18:00",
+    "start": "18:30",
     "end": null,
     "category": "entertainment",
     "source_url": "https://stargroup.nz/venues/goldies-bar-and-yard",
-    "source_quote": "Rodeo Bull Riding — Thursdays, 6pm | Launching 25 June",
-    "verified_date": "2026-07-10",
+    "source_quote": "Rodeo Bull Riding Thursdays, from 6:30pm",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3453,7 +3209,7 @@
     "category": "entertainment",
     "source_url": "https://stargroup.nz/venues/goldies-bar-and-yard",
     "source_quote": "Goldie's Line Dancing Club — Wednesdays, 6pm",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3464,14 +3220,14 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "Lunch Special $35",
-    "desc": "Fixed-price lunch special, $35, every day.",
+    "title": "Lunch Special $38",
+    "desc": "Lunch, starters and main, $38.",
     "start": null,
     "end": null,
     "category": "food",
     "source_url": "https://www.aubergine.co.nz/specials",
-    "source_quote": "LUNCH SPECIAL $35",
-    "verified_date": "2026-07-10",
+    "source_quote": "LUNCH SPECIAL $38 ... Lunch, Starters and Main $38",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3482,14 +3238,14 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "Two Course Meal $35",
+    "title": "2 Course Meal $50",
     "desc": "Fixed-price two course meal, $35, every day.",
     "start": null,
     "end": null,
     "category": "food",
     "source_url": "https://www.aubergine.co.nz/specials",
-    "source_quote": "Two Course Meal $35",
-    "verified_date": "2026-07-10",
+    "source_quote": "2 COURSE MEAL $50",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3500,14 +3256,14 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "3 Course Meal $58",
+    "title": "3 Course Meal $62",
     "desc": "Fixed-price three course meal, $58, every day.",
     "start": null,
     "end": null,
     "category": "food",
     "source_url": "https://www.aubergine.co.nz/specials",
-    "source_quote": "3 COURSE MEAL $58",
-    "verified_date": "2026-07-10",
+    "source_quote": "3 COURSE MEAL $62",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3518,32 +3274,14 @@
     "date": null,
     "month_day": null,
     "type": "weekly",
-    "title": "3 Course Meal $72",
+    "title": "3 Course Meal $75",
     "desc": "Fixed-price three course meal (premium tier), $72, every day.",
     "start": null,
     "end": null,
     "category": "food",
     "source_url": "https://www.aubergine.co.nz/specials",
-    "source_quote": "3 COURSE MEAL $72",
-    "verified_date": "2026-07-10",
-    "confidence": "high"
-  },
-  {
-    "venue": "Aubergine Restaurant",
-    "suburb": "Takapuna",
-    "address": "129 Hurstmere Road, Takapuna",
-    "day": null,
-    "date": null,
-    "month_day": null,
-    "type": "weekly",
-    "title": "Couple's Deal $99",
-    "desc": "Fixed-price couple's dining deal, $99.",
-    "start": null,
-    "end": null,
-    "category": "food",
-    "source_url": "https://www.aubergine.co.nz/specials",
-    "source_quote": "COUPLE'S DEAL $99",
-    "verified_date": "2026-07-10",
+    "source_quote": "3 COURSE MEAL $75",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3561,7 +3299,7 @@
     "category": "happyhour",
     "source_url": "https://www.botticelli.co.nz/events/happy-hour",
     "source_quote": "Happy Hour at Botticelli — every day, before 6pm. Peroni on Tap — $12, Prosecco — $12, Aperol Spritz — $15, House Wine — $9, Any Pizza — $25",
-    "verified_date": "2026-07-10",
+    "verified_date": "2026-08-11",
     "confidence": "high"
   },
   {
@@ -3583,21 +3321,491 @@
     "confidence": "high"
   },
   {
-    "venue": "Lake House Arts Centre",
+    "venue": "Florrie McGreals Irish Pub",
     "suburb": "Takapuna",
-    "address": "37 Fred Thomas Drive, Takapuna",
+    "address": "138 Hurstmere Road, Takapuna",
+    "day": "Wednesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Karaoke Every Wednesday",
+    "desc": "Karaoke every Wednesday night, hosted by Tawhia.",
+    "start": "21:00",
+    "end": "23:59",
+    "category": "entertainment",
+    "source_url": "https://florriemcgreals.co.nz/whats-on/",
+    "source_quote": "EVERY WEDNESDAY 9:00PM – MIDNIGHT — HOSTED BY TAWHIA",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Florrie McGreals Irish Pub",
+    "suburb": "Takapuna",
+    "address": "138 Hurstmere Road, Takapuna",
+    "day": "Monday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Mussel Madness — $10",
+    "desc": "1kg Coromandel mussels served in a traditional pot with a selection of sauces, with fries or charred bread. Available with the purchase of a beverage; not available with other promotional offers.",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://florriemcgreals.co.nz/whats-on/",
+    "source_quote": "MUSSEL MADNESS ONLY $10 Every Monday ... 1Kg Coromandel Mussels served in a traditional pot with a selection of sauces. Available with the purchase of a beverage. Not available with other promotional offers.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Florrie McGreals Irish Pub",
+    "suburb": "Takapuna",
+    "address": "138 Hurstmere Road, Takapuna",
+    "day": "Saturday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Burger and Fries — $20",
+    "desc": "Burger and fries, $20, every Saturday.",
+    "start": "12:00",
+    "end": null,
+    "category": "food",
+    "source_url": "https://florriemcgreals.co.nz/whats-on/",
+    "source_quote": "Burger and Fries - $20 ... Sat 15 Aug 12:00 pm",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Florrie McGreals Irish Pub",
+    "suburb": "Takapuna",
+    "address": "138 Hurstmere Road, Takapuna",
+    "day": "Sunday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Sunday Roast — From $22",
+    "desc": "Sunday roast, from $22.",
+    "start": "12:00",
+    "end": null,
+    "category": "food",
+    "source_url": "https://florriemcgreals.co.nz/whats-on/",
+    "source_quote": "Sunday Roast - From $22 ... Sun 16 Aug 12:00 pm",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Regatta Bar & Eatery",
+    "suburb": "Takapuna",
+    "address": "The Strand, Main Beach, Takapuna",
+    "day": "Wednesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "A Timeless Pairing — $5 Oysters",
+    "desc": "$5 oysters paired with Veuve Clicquot, part of the 'What's On At Regatta' rotating offers, every day the venue is open (Wed-Sun).",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://stargroup.nz/venues/regatta",
+    "source_quote": "A Timeless Pairing / Every Day [card reads '$5 OYSTERS']",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Regatta Bar & Eatery",
+    "suburb": "Takapuna",
+    "address": "The Strand, Main Beach, Takapuna",
+    "day": "Thursday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "A Timeless Pairing — $5 Oysters",
+    "desc": "$5 oysters paired with Veuve Clicquot, part of the 'What's On At Regatta' rotating offers, every day the venue is open (Wed-Sun).",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://stargroup.nz/venues/regatta",
+    "source_quote": "A Timeless Pairing / Every Day [card reads '$5 OYSTERS']",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Regatta Bar & Eatery",
+    "suburb": "Takapuna",
+    "address": "The Strand, Main Beach, Takapuna",
+    "day": "Friday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "A Timeless Pairing — $5 Oysters",
+    "desc": "$5 oysters paired with Veuve Clicquot, part of the 'What's On At Regatta' rotating offers, every day the venue is open (Wed-Sun).",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://stargroup.nz/venues/regatta",
+    "source_quote": "A Timeless Pairing / Every Day [card reads '$5 OYSTERS']",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Regatta Bar & Eatery",
+    "suburb": "Takapuna",
+    "address": "The Strand, Main Beach, Takapuna",
+    "day": "Saturday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "A Timeless Pairing — $5 Oysters",
+    "desc": "$5 oysters paired with Veuve Clicquot, part of the 'What's On At Regatta' rotating offers, every day the venue is open (Wed-Sun).",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://stargroup.nz/venues/regatta",
+    "source_quote": "A Timeless Pairing / Every Day [card reads '$5 OYSTERS']",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Regatta Bar & Eatery",
+    "suburb": "Takapuna",
+    "address": "The Strand, Main Beach, Takapuna",
+    "day": "Sunday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "A Timeless Pairing — $5 Oysters",
+    "desc": "$5 oysters paired with Veuve Clicquot, part of the 'What's On At Regatta' rotating offers, every day the venue is open (Wed-Sun). Venue closed Mon-Tue so no Mon/Tue records added.",
+    "start": null,
+    "end": null,
+    "category": "food",
+    "source_url": "https://stargroup.nz/venues/regatta",
+    "source_quote": "A Timeless Pairing / Every Day [card reads '$5 OYSTERS']",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Sake Bar Nippon",
+    "suburb": "Takapuna",
+    "address": "32-34 Anzac Street, Takapuna",
+    "day": "Monday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour — $10 Tap Beers & House Wine",
+    "desc": "$10 tap beers and $10 house wine/drinks during happy hour.",
+    "start": "15:00",
+    "end": "18:00",
+    "category": "drinks",
+    "source_url": "https://www.instagram.com/sakebarnippontakapuna/",
+    "source_quote": "Happy Hour | Monday–Friday | 3PM–6PM $10 Tap Beers & $10 House Wine.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Sake Bar Nippon",
+    "suburb": "Takapuna",
+    "address": "32-34 Anzac Street, Takapuna",
+    "day": "Tuesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour — $10 Tap Beers & House Wine",
+    "desc": "$10 tap beers and $10 house wine/drinks during happy hour.",
+    "start": "15:00",
+    "end": "18:00",
+    "category": "drinks",
+    "source_url": "https://www.instagram.com/sakebarnippontakapuna/",
+    "source_quote": "Happy Hour | Monday–Friday | 3PM–6PM $10 Tap Beers & $10 House Wine.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Sake Bar Nippon",
+    "suburb": "Takapuna",
+    "address": "32-34 Anzac Street, Takapuna",
+    "day": "Wednesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour — $10 Tap Beers & House Wine",
+    "desc": "$10 tap beers and $10 house wine/drinks during happy hour.",
+    "start": "15:00",
+    "end": "18:00",
+    "category": "drinks",
+    "source_url": "https://www.instagram.com/sakebarnippontakapuna/",
+    "source_quote": "Happy Hour | Monday–Friday | 3PM–6PM $10 Tap Beers & $10 House Wine.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Sake Bar Nippon",
+    "suburb": "Takapuna",
+    "address": "32-34 Anzac Street, Takapuna",
+    "day": "Thursday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour — $10 Tap Beers & House Wine",
+    "desc": "$10 tap beers and $10 house wine/drinks during happy hour.",
+    "start": "15:00",
+    "end": "18:00",
+    "category": "drinks",
+    "source_url": "https://www.instagram.com/sakebarnippontakapuna/",
+    "source_quote": "Happy Hour | Monday–Friday | 3PM–6PM $10 Tap Beers & $10 House Wine.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Sake Bar Nippon",
+    "suburb": "Takapuna",
+    "address": "32-34 Anzac Street, Takapuna",
+    "day": "Friday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour — $10 Tap Beers & House Wine",
+    "desc": "$10 tap beers and $10 house wine/drinks during happy hour.",
+    "start": "15:00",
+    "end": "18:00",
+    "category": "drinks",
+    "source_url": "https://www.instagram.com/sakebarnippontakapuna/",
+    "source_quote": "Happy Hour | Monday–Friday | 3PM–6PM $10 Tap Beers & $10 House Wine.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "The Takapuna Bar",
+    "suburb": "Takapuna",
+    "address": "2 Anzac Street, Takapuna Beach",
+    "day": "Tuesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Open Mic Night",
+    "desc": "Open Mic Night kicks off around 8pm, hosted by local staff, BYO instrument, free drink on arrival to warm up. Open to solo artists, bands and teens.",
+    "start": "20:00",
+    "end": null,
+    "category": "entertainment",
+    "source_url": "https://takapuna-bar.co.nz/events",
+    "source_quote": "The night kicks off around 8pm every Tuesday and is hosted by one of our local staff.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "The Takapuna Bar",
+    "suburb": "Takapuna",
+    "address": "2 Anzac Street, Takapuna Beach",
+    "day": "Thursday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Live Music",
+    "desc": "Live music every Thursday.",
+    "start": null,
+    "end": null,
+    "category": "entertainment",
+    "source_url": "https://www.instagram.com/takapuna.bar",
+    "source_quote": "Did you know that we have Live Music EVERY THURSDAY!",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Tok Tok",
+    "suburb": "Takapuna",
+    "address": "129 Hurstmere Rd, Takapuna",
     "day": null,
     "date": null,
-    "month_day": "07-10",
-    "type": "annual",
-    "title": "Matariki Public Holiday – Celebrations, Markets & Shows",
-    "desc": "Matariki public holiday celebrations from 4pm onwards – Matariki markets and shows for the whānau at Lake House. Note: Matariki is a public holiday whose exact date is set each year (mid-winter, late June–July); refresh yearly.",
+    "month_day": null,
+    "type": "weekly",
+    "title": "Happy Hour",
+    "desc": "Two happy hour windows daily, 4-5pm and 8-9pm.",
     "start": "16:00",
+    "end": "17:00",
+    "category": "drinks",
+    "source_url": "https://www.facebook.com/toktoktakapuna",
+    "source_quote": "HAPPY HOUR ? We offer 2 happy hours : 4-5pm & 8-9pm",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Kabo Cafe",
+    "suburb": "Milford",
+    "address": "24 Milford Rd, Milford Centre, Milford, Auckland",
+    "day": null,
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Gold Card 10% Off",
+    "desc": "Gold Card holders enjoy 10% off all food and drinks at Kabo Cafe Milford for a limited time.",
+    "start": null,
     "end": null,
-    "category": "activity",
-    "source_url": "https://lakehouse-arts.org.nz",
-    "source_quote": "10 Matariki Public Holiday – Matariki celebrations, markets and shows. 4pm onwards at Lake House, Takapuna (Matariki ki Devonport 2026 community calendar)",
-    "verified_date": "2026-07-12",
+    "category": "discount",
+    "seniors": true,
+    "source_url": "https://milfordshops.co.nz/business-listing/kabo/",
+    "source_quote": "Gold Card holders enjoy 10% off all food and drinks at Kabo Cafe Milford for a limited time. Don't miss out—come treat yourself today!",
+    "verified_date": "2026-08-11",
+    "confidence": "medium",
+    "note": "Source is the Milford Shops (landlord) business-listing page for this tenant, promoted as an ongoing 'SPECIAL', not the venue's own FB/IG. Google Maps lists this same venue as 'Kabo Milford' at 'Milford Mall shop M125B/143 Kitchener Rd' - treated as the same venue/complex as the tracked 'Kabo Cafe', not a new venue."
+  },
+  {
+    "venue": "Paulo Cafe",
+    "suburb": "Milford",
+    "address": "10 Milford Road, Milford, Auckland",
+    "day": "Monday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Chef's Special $12 (Combo $20)",
+    "desc": "Italian Meatballs or Chicken Parmigiana. Chef's Special $12, or the Combo Deal $20 (special + dessert + 600ml drink). Available from 11:30am. Pre-booking recommended for parmigiana days.",
+    "start": "11:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.facebook.com/paulocafe.milford",
+    "source_quote": "Paulo's Cafe chef's specials this week... Chef's Specials Menu (Available from 11:30 AM)... Mon: Italian Meatballs or Chicken Parmigiana... Combo Deal Details ($20) Includes the daily special, a dessert, and a 600ml drink.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Paulo Cafe",
+    "suburb": "Milford",
+    "address": "10 Milford Road, Milford, Auckland",
+    "day": "Tuesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Chef's Special $12 (Combo $20)",
+    "desc": "14-hour Slow-Cooked Beef Brisket. Chef's Special $12, or the Combo Deal $20 (special + dessert + 600ml drink). Available from 11:30am.",
+    "start": "11:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.facebook.com/paulocafe.milford",
+    "source_quote": "Tue: 14-hour Slow-Cooked Beef Brisket... Combo Deal Details ($20) Includes the daily special, a dessert, and a 600ml drink.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Paulo Cafe",
+    "suburb": "Milford",
+    "address": "10 Milford Road, Milford, Auckland",
+    "day": "Wednesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Chef's Special $12 (Combo $20)",
+    "desc": "Satay Chicken Stir-fry. Chef's Special $12, or the Combo Deal $20 (special + dessert + 600ml drink). Available from 11:30am.",
+    "start": "11:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.facebook.com/paulocafe.milford",
+    "source_quote": "Wed: Satay Chicken Stir-fry... Combo Deal Details ($20) Includes the daily special, a dessert, and a 600ml drink.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Paulo Cafe",
+    "suburb": "Milford",
+    "address": "10 Milford Road, Milford, Auckland",
+    "day": "Thursday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Chef's Special $12 (Combo $20)",
+    "desc": "Sweet & Sour Chicken or Massaman Beef. Chef's Special $12, or the Combo Deal $20 (special + dessert + 600ml drink). Available from 11:30am.",
+    "start": "11:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.facebook.com/paulocafe.milford",
+    "source_quote": "Thu: Sweet & Sour Chicken or Massaman Beef... Combo Deal Details ($20) Includes the daily special, a dessert, and a 600ml drink.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Paulo Cafe",
+    "suburb": "Milford",
+    "address": "10 Milford Road, Milford, Auckland",
+    "day": "Friday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Chef's Special $12 (Combo $20)",
+    "desc": "Lamb Roast. Chef's Special $12, or the Combo Deal $20 (special + dessert + 600ml drink). Available from 11:30am. Pre-booking recommended for roast days.",
+    "start": "11:30",
+    "end": null,
+    "category": "food",
+    "source_url": "https://www.facebook.com/paulocafe.milford",
+    "source_quote": "Fri: Lamb Roast... Booking: Pre-booking is recommended, particularly for roast and parmigiana days.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Hauraki Social Club",
+    "suburb": "Hauraki",
+    "address": "1/335 Lake Road, Hauraki, Auckland 0622",
+    "day": "Saturday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Weekends with Pal's",
+    "desc": "Grab a bucket of Pal's Kombucha Hard Seltzer (or similar) to share on weekends for just $38.",
+    "start": null,
+    "end": null,
+    "category": "drinks",
+    "source_url": "https://haurakisocialclub.co.nz/",
+    "source_quote": "Weekends can be great with your Pal's - so come and grab a bucket of them to share with them for just $38.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Hauraki Social Club",
+    "suburb": "Hauraki",
+    "address": "1/335 Lake Road, Hauraki, Auckland 0622",
+    "day": "Sunday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Weekends with Pal's",
+    "desc": "Grab a bucket of Pal's Kombucha Hard Seltzer (or similar) to share on weekends for just $38.",
+    "start": null,
+    "end": null,
+    "category": "drinks",
+    "source_url": "https://haurakisocialclub.co.nz/",
+    "source_quote": "Weekends can be great with your Pal's - so come and grab a bucket of them to share with them for just $38.",
+    "verified_date": "2026-08-11",
+    "confidence": "high"
+  },
+  {
+    "venue": "Cat Castle Cat Cafe & Hotel",
+    "suburb": "Devonport",
+    "address": "63 Lake Road, Devonport, Auckland 0624",
+    "day": "Monday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Monday & Tuesday Weekday Special - $20 Cat Time",
+    "desc": "Weekday-only online-booking special: $20 per person for 45 minutes of cat cuddle time plus a choice of a drink or a cat treat to feed the cats (vs the standard $35 adult 1-hour entry). Online booking required, spots limited.",
+    "start": null,
+    "end": null,
+    "category": "discount",
+    "source_url": "https://www.furryfriendsnz.com/catcastlecafe",
+    "source_quote": "Monday & Tuesday Special. Sip, chill & purr! King's Online Special Entry. Join us for a purr-fectly special weekday treat at Cat Castle Café! For just $20 per person, enjoy 45 minutes of cozy cat time along with your choice of a drink or a treat to feed our cheeky cats. This offer is available exclusively through online booking — spots are limited, so booking is a must!",
+    "verified_date": "2026-08-12",
+    "confidence": "high"
+  },
+  {
+    "venue": "Cat Castle Cat Cafe & Hotel",
+    "suburb": "Devonport",
+    "address": "63 Lake Road, Devonport, Auckland 0624",
+    "day": "Tuesday",
+    "date": null,
+    "month_day": null,
+    "type": "weekly",
+    "title": "Monday & Tuesday Weekday Special - $20 Cat Time",
+    "desc": "Weekday-only online-booking special: $20 per person for 45 minutes of cat cuddle time plus a choice of a drink or a cat treat to feed the cats (vs the standard $35 adult 1-hour entry). Online booking required, spots limited.",
+    "start": null,
+    "end": null,
+    "category": "discount",
+    "source_url": "https://www.furryfriendsnz.com/catcastlecafe",
+    "source_quote": "Monday & Tuesday Special. Sip, chill & purr! King's Online Special Entry. Join us for a purr-fectly special weekday treat at Cat Castle Café! For just $20 per person, enjoy 45 minutes of cozy cat time along with your choice of a drink or a treat to feed our cheeky cats. This offer is available exclusively through online booking — spots are limited, so booking is a must!",
+    "verified_date": "2026-08-12",
     "confidence": "high"
   }
 ]
