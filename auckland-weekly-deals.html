@@ -470,7 +470,7 @@
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Local Deals, by Day</h1>
       <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki &amp; Milford, all in one place.</p>
-      <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> deals &middot; updated weekly</p>
+      <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> <span id="dealCountLabel">deals</span> &middot; updated weekly</p>
     </div>
     <!-- These buttons used to sit in a shrink-0 block that could not wrap, so on a phone the
          header could force the whole page wider than the screen. The page was then horizontally
@@ -577,6 +577,22 @@
       <button id="seniorsQuickClear" type="button" class="px-3 py-1.5 rounded-full text-sm border" style="display:none;border-color:var(--border);color:var(--ink-muted);background:var(--card);">&#x2715; Show all deals</button>
     </div>
 
+    <!-- Quick view switcher. Asked for on the Tauranga launch post: a reader wanted to scan the
+         events on a day without scrolling past every food deal. Deliberately sits ABOVE
+         "More filters" so it is one tap away on mobile, rather than buried in the Category row
+         (which only ever filtered deals, never events). -->
+    <div class="rounded-lg border px-3 py-2.5" style="border-color:#f0cdb4;background:#fdf3ec;">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-sm font-bold flex items-center gap-1.5 shrink-0" style="color:var(--ink);">
+          <span>&#128065;</span> Show
+        </span>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-view="all"    style="border-color:var(--border);">Everything</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-view="food"   style="border-color:var(--border);">Food only</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-view="drinks" style="border-color:var(--border);">Drinks only</button>
+        <button class="filter-chip        px-3 py-1 rounded-full text-sm border" data-view="events" style="border-color:var(--border);">Events only</button>
+      </div>
+    </div>
+
     <!-- Collapsible filter rows — hidden on mobile by default, always visible on sm+ -->
     <div id="filterRows" class="space-y-2 collapsed">
 
@@ -667,6 +683,10 @@
 
 <!-- Footer -->
 <footer class="max-w-4xl mx-auto px-4 py-8 text-center text-xs" style="color:var(--ink-muted);">
+  <!-- Crawlable links into the static day/category hub pages (node generate-hubs.mjs). These exist so search engines and AI crawlers, which
+       mostly do not run JavaScript, can reach the deal data at all: the list above is rendered client-side from deals.json. -->
+  <p data-hub-links class="mb-2">Browse by day: <a href="/monday-deals/" style="text-decoration:underline;">Monday</a> &middot; <a href="/tuesday-deals/" style="text-decoration:underline;">Tuesday</a> &middot; <a href="/wednesday-deals/" style="text-decoration:underline;">Wednesday</a> &middot; <a href="/thursday-deals/" style="text-decoration:underline;">Thursday</a> &middot; <a href="/friday-deals/" style="text-decoration:underline;">Friday</a> &middot; <a href="/saturday-deals/" style="text-decoration:underline;">Saturday</a> &middot; <a href="/sunday-deals/" style="text-decoration:underline;">Sunday</a>
+     &middot; <a href="/happy-hours/" style="text-decoration:underline;">Happy hours</a> &middot; <a href="/quiz-nights/" style="text-decoration:underline;">Quiz nights</a></p>
   <p>Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.</p>
   <p class="mt-1">Local Deals, by Day &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford</p>
 </footer>
@@ -745,6 +765,7 @@ const CAT_LABELS = {
 const SUBURB_ORDER       = ["Devonport","Belmont/Bayswater","Takapuna","Hauraki","Milford"];
 const selectedSuburbs    = new Set(SUBURB_ORDER);
 const selectedCategories = new Set(Object.keys(CAT_LABELS));
+let viewMode          = "all";   // "all" | "food" | "drinks" | "events" — the Show switcher
 let selectedDay       = "all";   // "all" or a DAYS string
 let chainFilter       = "all";   // "all" | "standalone" | "chain"
 let confidenceFilter  = "all";   // "all" | "high"
@@ -946,7 +967,25 @@ function groupEvents(events) {
 }
 
 // ---------- FILTER ----------
+// The Show switcher. "food"/"drinks" narrow the deals AND drop the events; "events" drops
+// every deal. Anything else leaves both alone.
+function eventsAllowed() { return viewMode === "all" || viewMode === "events"; }
+
+// Every place an event can surface (week view + Upcoming) runs through this, so the two can
+// never drift apart again. The guards below are this site's originals, moved not changed.
+function eventPassesFilters(ev) {
+  if (!eventsAllowed()) return false;
+  if (showSeniorsOnly) return false;   // the Seniors view is deals-only
+  if (!selectedSuburbs.has(ev.suburb)) return false;
+  if (ev.category === 'sport' && !(ev.world_cup ? showWorldCup : showSports)) return false;
+  if (!matchesSearch(ev)) return false;
+  return true;
+}
+
 function dealPassesFilters(deal) {
+  if (viewMode === "events") return false;
+  if (viewMode === "food"   && deal.category !== "food") return false;
+  if (viewMode === "drinks" && deal.category !== "drinks" && deal.category !== "happyhour") return false;
   if (!selectedSuburbs.has(deal.suburb)) return false;
   if (!selectedCategories.has(deal.category)) return false;
   if (confidenceFilter === "high" && deal.confidence !== "high") return false;
@@ -1158,7 +1197,13 @@ function render() {
   const view  = document.getElementById("weekView");
 
   const filtered = DEALS.filter(dealPassesFilters);
-  document.getElementById("dealCount").textContent = filtered.length;
+  // In "Events only" the headline number has to count events, or it reads "0 deals"
+  // over a full page of events.
+  const headlineCount = viewMode === "events"
+    ? SPECIAL_EVENTS.filter(ev => ev.date && WEEK_ISO_SET.has(ev.date) && eventPassesFilters(ev)).length
+    : filtered.length;
+  document.getElementById("dealCount").textContent = headlineCount;
+  document.getElementById("dealCountLabel").textContent = viewMode === "events" ? "events" : "deals";
 
   if (selectedSuburbs.size === 0) {
     view.innerHTML = `<div class="text-center py-16" style="color:var(--ink-muted);">Select at least one suburb to see deals.</div>`;
@@ -1180,11 +1225,9 @@ function render() {
   view.innerHTML = daysToShow.map(day => {
     const dayDeals  = weekDeals.filter(d => dealAppliesToDay(d, day));
     // Special events that fall on this day in the current week
-    const dayEvents = showSeniorsOnly ? [] : SPECIAL_EVENTS.filter(ev =>
+    const dayEvents = SPECIAL_EVENTS.filter(ev =>
       ev.date && WEEK_DATES.some(w => w.dayName === day && w.iso === ev.date)
-      && selectedSuburbs.has(ev.suburb)
-      && (ev.category !== 'sport' || (ev.world_cup ? showWorldCup : showSports))
-      && matchesSearch(ev)
+      && eventPassesFilters(ev)
     );
     const totalItems = dayDeals.length + dayEvents.length;
     const isToday = day === today;
@@ -1197,7 +1240,7 @@ function render() {
           ${isToday ? `<span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
                             style="background:var(--today-border);color:#6b4e00;">Today</span>` : ""}
           <span class="text-xs ml-auto" style="color:var(--ink-muted);">
-            ${totalItems} deal${totalItems === 1 ? "" : "s"}
+            ${totalItems} ${viewMode === "events" ? "event" : "deal"}${totalItems === 1 ? "" : "s"}
           </span>
         </div>
         <div class="px-4 pb-4 space-y-3">
@@ -1451,10 +1494,8 @@ function renderUpcoming(upcomingDeals) {
   const items = upcomingDeals.map(d => ({ ...d, _kind: "deal" }));
 
   // Seniors-only view shows just senior discounts — special events aren't discounts.
-  if (!showSeniorsOnly) SPECIAL_EVENTS.forEach(ev => {
-    if (!selectedSuburbs.has(ev.suburb)) return;
-    if (ev.category === 'sport' && !(ev.world_cup ? showWorldCup : showSports)) return;
-    if (!matchesSearch(ev)) return;
+  SPECIAL_EVENTS.forEach(ev => {
+    if (!eventPassesFilters(ev)) return;
     // Include if upcoming (future date) or undated/recurring
     if (!ev.date || ev.date >= WEEK_START) {
       // Exclude events already shown in the week view
@@ -1522,6 +1563,16 @@ document.getElementById("clearSuburbsBtn").addEventListener("click", () => {
   selectedSuburbs.clear();
   syncSuburbChips();
   render();
+});
+
+// Show switcher (radio)
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    viewMode = btn.dataset.view;
+    document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
 });
 
 // Day (radio)
@@ -2087,6 +2138,7 @@ loadData().then(() => {
 // visitor opens the panel, and re-lights whenever a newer id appears. tag: "New" | "Added" | "Update".
 (function(){
   var SITE_UPDATES = [
+    { id:"2026-08-17-showfilter", date:"2026-08-17", tag:"New", text:"New Show row at the top of the filters. Tap Events only to see just the events and activities on a day, or Food only and Drinks only to skip straight to the eating and drinking. Suggested by a reader on Facebook, and it works the same way on every one of our city sites." },
     { id:"2026-08-12-event-of-month", date:"2026-08-12", tag:"New", text:"Event of the month — one standout local event now sits pinned at the top of the page. First up: the Devonport Thrift Market at Stone Oven, Saturday 29 August, 3pm to 6.30pm. Vintage, secondhand and Y2K across 12 vendors, plus burgers, music and matcha." },
     { id:"2026-08-12-belmont", date:"2026-08-12", tag:"New", text:"Belmont and Bayswater now have their own area filter. The Lake Road strip was being filed under Devonport, so it never showed up properly. Fourteen venues there now, including the Rose Centre with four events coming up." },
     { id:"2026-08-12-refresh", date:"2026-08-12", tag:"Update", text:"Full refresh across Devonport, Takapuna, Milford and Hauraki. Every venue re-checked on its own website, Facebook and Instagram: 25 new deals added, 58 more events listed, deals that have finished taken down, and a batch of new venues added." },
