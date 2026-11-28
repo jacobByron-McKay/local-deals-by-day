@@ -155,6 +155,10 @@
   "en": "Live music from 6pm every third Thursday, rotating local acts. Replaces the venue's earlier fortnightly open mic comedy night.",
   "zh": "每月第三个周四18:00起现场音乐，本地乐手轮流登场。取代店内此前每两周一次的开放麦喜剧之夜。"
  },
+ "h0de023d9_16": {
+  "en": "Free Pool Monday",
+  "zh": "周一免费台球"
+ },
  "h0e7ed939_19": {
   "en": "Early Bird Specials",
   "zh": "早鸟特价"
@@ -311,9 +315,17 @@
   "en": "Shoreside Theatre's 31st year of Shakespeare in the outdoor Amphitheatre, alternating Macbeth (set in a modern-day pub) and The Winter's Tale from Fri 15 Jan to Sat 13 Feb. Mostly 7:30pm, with a 2pm indoor matinee of Macbeth on Sun 31 Jan. Adult $30, children under 12 free.",
   "zh": "Shoreside Theatre 连续第31年在户外圆形剧场上演莎士比亚戏剧，1月15日（周五）至2月13日（周六）轮流上演《麦克白》（设定在现代酒吧）和《冬天的故事》。大多为19:30开演，1月31日（周日）14:00另有一场《麦克白》室内日场。成人$30，12岁以下儿童免费。"
  },
+ "h1b97d1e6_45": {
+  "en": "Drag Queen Bingo: Double Trouble Xmas Special",
+  "zh": "变装皇后宾果：圣诞双倍特别场"
+ },
  "h1bb043fb_184": {
   "en": "Devonport Folk Music Club club night: Paul Brown, a larger-than-life Scot with a powerful voice, singing working-class, anti-war and anti-authoritarian songs. Floor singers first half.",
   "zh": "Devonport Folk Music Club 俱乐部之夜：Paul Brown 是一位个性鲜明的苏格兰歌手，嗓音浑厚，演唱工人阶级、反战和反威权主题的歌曲。上半场由到场歌手轮流献唱。"
+ },
+ "h1c004e58_107": {
+  "en": "Dean Te Paa live in the beer garden from 2pm, with bucket deals: 5 Coronas for $30 or 5 Kirin RTDs for $35.",
+  "zh": "下午 2 点起 Dean Te Paa 在啤酒花园现场演出，另有桶装优惠：5 瓶 Corona $30，或 5 瓶 Kirin 预调酒 $35。"
  },
  "h1cd0281b_214": {
   "en": "Camerata Chamber Choir concert of Christmas music across five centuries, with a few carols for the audience to sing. $30 online, $35 cash at the door, $10 students, under 13s free. Supper with the choir afterwards.",
@@ -587,6 +599,10 @@
   "en": "All Day LEGO Club",
   "zh": "全天乐高俱乐部"
  },
+ "h349ce44b_41": {
+  "en": "Free pool with any purchase every Monday.",
+  "zh": "每周一消费任意商品即可免费打台球。"
+ },
  "h34ad6b4c_23": {
   "en": "Randy Feltface: Gimmick",
   "zh": "Randy Feltface：Gimmick 喜剧秀"
@@ -598,6 +614,10 @@
  "h35c51a09_23": {
   "en": "Lunch Set $18.90-$19.90",
   "zh": "午餐套餐$18.90–$19.90"
+ },
+ "h35df1f26_31": {
+  "en": "Poker every Saturday from 12pm.",
+  "zh": "每周六中午 12 点起扑克局。"
  },
  "h36600450_70": {
   "en": "Happy hour every day 4-6pm. House wines/beers/spirits all $12 a glass.",
@@ -946,6 +966,10 @@
  "h5748867a_21": {
   "en": "15% Off Pickup Orders",
   "zh": "自取订单八五折"
+ },
+ "h57d9291e_23": {
+  "en": "Country Time Happy Hour",
+  "zh": "Country Time 欢乐时光"
  },
  "h57ec70c8_24": {
   "en": "Curry Feast for Four $80",
@@ -1507,6 +1531,10 @@
   "en": "Pizza Bundle — Buy 2 Get Free Fries / Buy 3 Get Free Garlic Pizza",
   "zh": "披萨套餐：买2送薯条，买3送蒜香披萨"
  },
+ "h89631d4f_18": {
+  "en": "Ladies Lunch $55pp",
+  "zh": "女士午餐 $55/人"
+ },
  "h8af177ca_85": {
   "en": "Winemaker's dinner with Pegasus Bay, Thursday 24 September, 5:30pm. Booking required.",
   "zh": "与 Pegasus Bay 合办的酿酒师晚宴，9月24日（周四）17:30开始。需提前预订。"
@@ -1534,6 +1562,10 @@
  "h8c484103_28": {
   "en": "Lunch Club $20 Express Lunch",
   "zh": "Lunch Club $20快捷午餐"
+ },
+ "h8d1b88dd_92": {
+  "en": "Drag queen bingo Christmas special, $10 per person including a glass of prosecco on arrival.",
+  "zh": "变装皇后宾果圣诞特别场，每人 $10，到场送一杯普罗赛克起泡酒。"
  },
  "h8d3c9f44_17": {
   "en": "Spritz Season $15",
@@ -1807,6 +1839,10 @@
   "en": "Choose any 3 tacos for $20 (Birria, Asada & Campechano available with surcharge).",
   "zh": "任选3个塔可$20（Birria、Asada和Campechano需加价）。"
  },
+ "ha50de658_26": {
+  "en": "Sunday Sess and Bucket Day",
+  "zh": "周日畅饮桶装日"
+ },
  "ha5e907f3_20": {
   "en": "Low & Slow Thursdays",
   "zh": "周四低温慢烤之夜"
@@ -1967,6 +2003,10 @@
   "en": "Interactive workshop crafting sardine keychains from seed beads.",
   "zh": "互动工作坊，用米珠制作沙丁鱼钥匙扣。"
  },
+ "hb6f4d4e1_16": {
+  "en": "Karaoke Thursday",
+  "zh": "周四卡拉 OK"
+ },
  "hb8f87c81_25": {
   "en": "Free Bean Spread on Tacos",
   "zh": "塔可免费加豆泥"
@@ -2006,6 +2046,10 @@
  "hbaf75cd8_17": {
   "en": "2 Course Meal $50",
   "zh": "两道菜套餐 $50"
+ },
+ "hbb2c3a67_14": {
+  "en": "Saturday Poker",
+  "zh": "周六扑克"
  },
  "hbb896902_19": {
   "en": "Weekends with Pal's",
@@ -2139,6 +2183,10 @@
   "en": "French Bistro Evenings",
   "zh": "法式小馆晚餐"
  },
+ "hc6faedf6_56": {
+  "en": "Karaoke on Thursdays, with NRL on the screens in season.",
+  "zh": "每周四卡拉 OK，赛季期间屏幕直播 NRL 橄榄球联赛。"
+ },
  "hc7217d08_74": {
   "en": "Live music every Friday: duo 6pm to 8pm, band 8pm to 11pm, DJ 11pm to 1am.",
   "zh": "每周五现场音乐：18:00–20:00二人组，20:00–23:00乐队，23:00–01:00 DJ。"
@@ -2218,6 +2266,10 @@
  "hcca35538_143": {
   "en": "Handmade crafts, gifts and treats market from midday, with a live concert from the afternoon. Market free entry, concert by voluntary donation.",
   "zh": "12:00起有手工艺品、礼品和美食集市，下午起有现场音乐会。集市免费入场，音乐会自愿捐款。"
+ },
+ "hcca62a93_22": {
+  "en": "Thirsty Thursday $69pp",
+  "zh": "畅饮星期四 $69/人"
  },
  "hccbd0637_57": {
   "en": "Full live band tribute to Neil Diamond with all the hits.",
@@ -2347,6 +2399,10 @@
   "en": "3 Course Meal $62",
   "zh": "三道菜套餐 $62"
  },
+ "hd7dbec21_67": {
+  "en": "Weekday happy hour 3pm to 6pm: $7 Coronas, $7 Steinlagers and more.",
+  "zh": "工作日欢乐时光，下午 3 点到 6 点：Corona $7、Steinlager $7 等。"
+ },
  "hd88b88aa_110": {
   "en": "Weekly Friday night touch rugby for adults, run by North Shore Rugby Club, with a beer at the club afterwards.",
   "zh": "每周五晚的成人触式橄榄球，由 North Shore Rugby Club 组织，赛后可在俱乐部喝杯啤酒。"
@@ -2390,6 +2446,10 @@
  "hdc0f8198_35": {
   "en": "Crafty Thursday — $10 Craft Beers",
   "zh": "精酿周四：精酿啤酒$10"
+ },
+ "hdd00a427_305": {
+  "en": "Full November refresh, plus a new Northcote Rd area: Bushman's Grill's weekend lunch feasts and The Beer Spot's Tuesday quiz and Sunday live music. Every venue re-checked, over 80 new deals added, 29 more upcoming events, and finished specials taken down only where the venue itself shows they have ended.",
+  "zh": "十一月全面更新，并新增诺斯科特路区域：Bushman's Grill 的周末午餐大餐，以及 The Beer Spot 的周二问答之夜和周日现场音乐。每家店都重新核查过，新增 80 多条优惠和 29 场即将举行的活动；只有店家自己表明已结束的特价才会下架。"
  },
  "hdd0cb78d_100": {
   "en": "Premium steak $26 (choice of cut) from 4pm. Add a side of chips, green salad or mac n cheese for $6.",
@@ -2462,6 +2522,10 @@
  "he4e5873e_25": {
   "en": "Sunday's Are Looking Long",
   "zh": "Sunday's Are Looking Long 周日长聚"
+ },
+ "he505a655_95": {
+  "en": "3 course lunch with a drink on arrival, $55 per person, Thursday to Sunday. Bookings essential.",
+  "zh": "三道菜午餐，到店送一杯饮品，每人 $55，周四至周日供应。必须预订。"
  },
  "he52df08c_114": {
   "en": "Classic sunday roast with rotating meat option or vegan nut roast, served with veges, gravy and Yorkshire pudding.",
@@ -2638,6 +2702,10 @@
  "hf489ce49_217": {
   "en": "Neverland Studios 19th original end-of-year dance show, about a group of kids who blow up the internet and force the world to disconnect. Fri 4 Dec 6pm, Sat 5 Dec 10am, 2pm and 6pm, Sun 6 Dec 11am and 4pm. $28 to $42.",
   "zh": "Neverland Studios 第19部原创年终舞蹈秀，讲述一群孩子让互联网瘫痪、迫使全世界断网的故事。12月4日（周五）18:00；12月5日（周六）10:00、14:00、18:00；12月6日（周日）11:00、16:00。$28至$42。"
+ },
+ "hf4a90beb_72": {
+  "en": "A main plus 2 hours of bottomless drinks for $69 per person, 7pm to 9pm.",
+  "zh": "一份主菜加 2 小时无限畅饮，每人 $69，晚上 7 点到 9 点。"
  },
  "hf51f9e5a_33": {
   "en": "Community Table Tennis (Thursday)",

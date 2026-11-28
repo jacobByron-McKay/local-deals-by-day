@@ -10,37 +10,37 @@ The site deliberately lists small independent local businesses. Deals from very 
 
 As at 2026-11-28:
 
-- **288 deals** across **60 venues**
+- **302 deals** across **61 venues**
 - **347 venues** tracked in total
-- **100 dated events** in the community calendar
+- **101 dated events** in the community calendar
 
 ### Deals by day of the week
 
-- **Monday**: 20 deals
-- **Tuesday**: 44 deals
-- **Wednesday**: 43 deals
-- **Thursday**: 49 deals
-- **Friday**: 46 deals
-- **Saturday**: 29 deals
-- **Sunday**: 40 deals
-- **Every day** (runs all week): 17 deals
+- **Monday**: 22 deals
+- **Tuesday**: 45 deals
+- **Wednesday**: 44 deals
+- **Thursday**: 53 deals
+- **Friday**: 48 deals
+- **Saturday**: 31 deals
+- **Sunday**: 41 deals
+- **Every day** (runs all week): 18 deals
 
 ### Deals by category
 
-- **Food deals**: 138
-- **Entertainment, live music and gigs**: 40
-- **Drink deals**: 38
-- **Happy hours**: 33
+- **Food deals**: 142
+- **Entertainment, live music and gigs**: 42
+- **Drink deals**: 40
+- **Happy hours**: 38
 - **General discounts**: 22
-- **Quiz nights and activities**: 17
+- **Quiz nights and activities**: 18
 
 ### Deals by suburb
 
-- **Takapuna**: 106 deals
-- **Devonport**: 91 deals
-- **Milford**: 70 deals
+- **Takapuna**: 112 deals
+- **Devonport**: 92 deals
+- **Milford**: 74 deals
 - **Hauraki**: 15 deals
-- **Northcote Rd**: 5 deals
+- **Northcote Rd**: 8 deals
 - **Belmont/Bayswater**: 1 deals
 
 ## Key pages
@@ -52,14 +52,14 @@ As at 2026-11-28:
 
 Static pages, no JavaScript required, each listing that day's deals grouped by suburb with times, prices and a link to the venue page.
 
-- [What's on in Auckland on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 36 deals.
-- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 59 deals.
-- [What's on in Auckland on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 59 deals.
-- [What's on in Auckland on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 65 deals.
-- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 61 deals.
-- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 44 deals.
-- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 53 deals.
-- [Happy hours in Auckland](https://local-deals-by-day.co.nz/happy-hours/): 33 deals.
+- [What's on in Auckland on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 38 deals.
+- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 60 deals.
+- [What's on in Auckland on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 60 deals.
+- [What's on in Auckland on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 69 deals.
+- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 63 deals.
+- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 46 deals.
+- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 54 deals.
+- [Happy hours in Auckland](https://local-deals-by-day.co.nz/happy-hours/): 38 deals.
 - [Quiz nights in Auckland](https://local-deals-by-day.co.nz/quiz-nights/): 10 deals.
 - [All days and categories](https://local-deals-by-day.co.nz/deals-index.html)
 - [Hub sitemap](https://local-deals-by-day.co.nz/sitemap-hubs.xml)
@@ -68,8 +68,8 @@ Static pages, no JavaScript required, each listing that day's deals grouped by s
 
 Each venue with deals has its own static HTML page listing that venue's deals with days, times, prices and the source they were verified from, plus its address, phone, Google rating and links. These pages are plain server-rendered HTML and carry schema.org structured data, so they are readable without JavaScript.
 
-- [Cousin Scott's, Takapuna - 14 deals](https://local-deals-by-day.co.nz/venue/cousin-scott-s.html)
-- [Milford Motel, Milford - 14 deals](https://local-deals-by-day.co.nz/venue/milford-motel.html)
+- [Cousin Scott's, Takapuna - 20 deals](https://local-deals-by-day.co.nz/venue/cousin-scott-s.html)
+- [Milford Motel, Milford - 18 deals](https://local-deals-by-day.co.nz/venue/milford-motel.html)
 - [Devon on the Wharf, Devonport - 13 deals](https://local-deals-by-day.co.nz/venue/devon-on-the-wharf.html)
 - [Florrie McGreals Irish Pub, Takapuna - 13 deals](https://local-deals-by-day.co.nz/venue/florrie-mcgreals-irish-pub.html)
 - [Curry Cloud Indian Eatery & Bar, Devonport - 12 deals](https://local-deals-by-day.co.nz/venue/curry-cloud-indian-eatery-and-bar.html)
@@ -86,10 +86,10 @@ Each venue with deals has its own static HTML page listing that venue's deals wi
 - [Mimosa Cafe, Takapuna - 7 deals](https://local-deals-by-day.co.nz/venue/mimosa-cafe.html)
 - [PYM's of Milford, Milford - 7 deals](https://local-deals-by-day.co.nz/venue/pym-s-of-milford.html)
 - [Takapuna Beachside Cinemas (Berkeley), Takapuna - 7 deals](https://local-deals-by-day.co.nz/venue/takapuna-beachside-cinemas-berkeley.html)
+- [The Patriot, Devonport - 7 deals](https://local-deals-by-day.co.nz/venue/the-patriot.html)
 - [Vondel, Devonport - 7 deals](https://local-deals-by-day.co.nz/venue/vondel.html)
 - [Sam's Mediterranean Eatery, Takapuna - 6 deals](https://local-deals-by-day.co.nz/venue/sam-s-mediterranean-eatery.html)
 - [Taylors on Hurstmere, Takapuna - 6 deals](https://local-deals-by-day.co.nz/venue/taylors-on-hurstmere.html)
-- [The Patriot, Devonport - 6 deals](https://local-deals-by-day.co.nz/venue/the-patriot.html)
 - [Goldie's Bar & Yard, Takapuna - 5 deals](https://local-deals-by-day.co.nz/venue/goldie-s-bar-and-yard.html)
 - [Paulo Cafe, Milford - 5 deals](https://local-deals-by-day.co.nz/venue/paulo-cafe.html)
 - [Tiny Triumphs, Devonport - 5 deals](https://local-deals-by-day.co.nz/venue/tiny-triumphs.html)
@@ -101,6 +101,7 @@ Each venue with deals has its own static HTML page listing that venue's deals wi
 - [Anokha Indian Restaurant, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/anokha-indian-restaurant.html)
 - [Bushman's Grill, Northcote Rd - 3 deals](https://local-deals-by-day.co.nz/venue/bushman-s-grill.html)
 - [Milford Beach Pizza, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/milford-beach-pizza.html)
+- [Pat's Garage, Northcote Rd - 3 deals](https://local-deals-by-day.co.nz/venue/pat-s-garage.html)
 - [The Hub Milford, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/the-hub-milford.html)
 - [Waitemata Golf Club, Devonport - 3 deals](https://local-deals-by-day.co.nz/venue/waitemata-golf-club.html)
 - [Cat Castle Cat Cafe & Hotel, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/cat-castle-cat-cafe-and-hotel.html)

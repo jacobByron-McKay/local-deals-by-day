@@ -1697,5 +1697,20 @@
     "source_url": "https://thebeerspot.co.nz/northcote",
     "source_quote": "10 DEC Sip and Sculpt Thursday 6:30pm - 9:00pm Tickets ... Our talented instructor will guide you through creating your very own masterpiece from air dry clay.",
     "confidence": "high"
+  },
+  {
+    "venue": "The Patriot",
+    "suburb": "Devonport",
+    "address": "14 Victoria Road, Devonport",
+    "title": "Drag Queen Bingo: Double Trouble Xmas Special",
+    "date": "2026-12-17",
+    "end_date": null,
+    "start": "19:00",
+    "end": null,
+    "desc": "Drag queen bingo Christmas special, $10 per person including a glass of prosecco on arrival.",
+    "category": "entertainment",
+    "source_url": "https://www.facebook.com/thepatriotdevonport",
+    "source_quote": "Drag Queen Bingo Double Trouble Xmas Special, Thu 17 Dec 2026 7pm, $10pp incl. a glass of prosecco on arrival (own FB event, posted 16 Nov 2026)",
+    "confidence": "high"
   }
 ]
