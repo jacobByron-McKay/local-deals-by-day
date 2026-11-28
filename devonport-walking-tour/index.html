@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Language first, before anything paints: EN / 中文, shared with the main page. See i18n.js. -->
+<script src="i18n.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RQ2Q5HSWJ6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RQ2Q5HSWJ6');
+</script>
+<title>Devonport Free Walking Tour — pick your stops, pick your hours | Local Deals by Day</title>
+<meta name="description" content="A free, self-guided walking tour of Devonport, Auckland. Coffee, pies, scones, a navy museum, a swim, ice cream and a view. Choose how long you have and the route adjusts.">
+<link rel="icon" type="image/png" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="canonical" href="https://local-deals-by-day.co.nz/devonport-walking-tour/">
+<meta property="og:title" content="Devonport Free Walking Tour">
+<meta property="og:description" content="Free and self-guided. Pick how long you have, toggle the stops you want, and follow the map. Coffee, pies, scones, a museum, a swim, ice cream and the best view in Auckland.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://local-deals-by-day.co.nz/devonport-walking-tour/">
+<meta property="og:image" content="https://local-deals-by-day.co.nz/devonport-walking-tour/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* ============================================================================
+   Devonport Free Walking Tour
+   ----------------------------------------------------------------------------
+   Design brief, so future edits do not drift:
+     - The audience is a tourist off the ferry, on a phone, often older, often in
+       sun glare, often one-handed with a coffee in the other. Nothing here is
+       allowed to be fiddly. Minimum touch target is 44px, the modal close button
+       is 52px, and no control depends on hover.
+     - Kiwi summer, understated. Harbour teal, pohutukawa red for the route line,
+       warm sand paper. No jandals-and-fern cliches.
+     - Everything degrades. If the network dies after first paint the map tiles
+       stop but the stop list, the times and the write-ups still work. If the
+       weather API is down the button says so and offers MetService instead.
+     - Colours match the parent Local Deals by Day site so this reads as the same
+       family, with its own accent so it reads as its own thing.
+   ========================================================================== */
+:root {
+  --ink:        #1a2332;
+  --ink-muted:  #5a6478;
+  --paper:      #faf7f0;   /* warmer than the parent site's paper: sand, not grey */
+  --card:       #ffffff;
+  --accent:     #0e7c7b;   /* harbour teal, same as the parent site */
+  --accent-soft:#e6f3f2;
+  --accent-ink: #095a59;
+  --route:      #c2432f;   /* pohutukawa, used for the drawn route line and pins */
+  --route-soft: #fdeeeb;
+  --sun:        #e0a020;   /* daylight and sunset furniture */
+  --sun-soft:   #fdf3dd;
+  --border:     #e4ddcd;
+  --card-edge:  #d5cbb5;
+  --sea:        #cfe6ec;
+  --ok:         #2f7d4f;
+  --warn:       #b4531a;
+  --radius:     14px;
+  --shadow:     0 1px 2px rgba(26,35,50,.07), 0 6px 18px rgba(26,35,50,.06);
+  --tap:        44px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;          /* never smaller: this page is read in the sun */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+a { color: var(--accent-ink); }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Header ---------- */
+.hdr { background: var(--card); border-bottom: 1px solid var(--border); }
+.hdr-in { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.hdr-txt { flex: 1; min-width: 0; }
+.hdr h1 { font-size: 20px; line-height: 1.2; }
+.hdr .sub { font-size: 13px; color: var(--ink-muted); margin: 2px 0 0; }
+.pill-free {
+  display: inline-block; background: var(--accent); color: #fff; font-size: 11px;
+  font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; vertical-align: 2px; margin-right: 7px;
+}
+.hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: var(--tap); padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--card-edge); background: var(--card); color: var(--ink);
+  font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: background .12s ease, border-color .12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.sun     { background: var(--sun-soft); border-color: #e8d19a; color: #6b4a08; }
+/* "small" is about visual weight, not about the target. It stays a full 44px
+   tall because every one of these is a real control on a tourist's phone. */
+.btn.small   { min-height: var(--tap); padding: 0 14px; font-size: 13.5px; }
+.btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ---------- Intro strip ---------- */
+.intro { background: var(--accent-soft); border-bottom: 1px solid #bcdedb; }
+.intro p { margin: 0; padding: 10px 0; font-size: 14px; color: #0b4b4a; }
+
+/* ---------- Controls ---------- */
+.controls { padding: 14px 0 4px; }
+.ctl-card {
+  background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 14px; margin-bottom: 12px;
+}
+.ctl-label {
+  display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px;
+}
+/* The duration picker. Four big targets, not a slider: a slider is the single
+   worst control to operate one-handed on a moving ferry, and these are presets
+   rather than a continuum anyway. */
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.seg button {
+  min-height: 56px; border-radius: 12px; border: 2px solid var(--card-edge);
+  background: var(--card); cursor: pointer; padding: 6px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1.15; transition: all .12s ease;
+}
+.seg button .big { font-size: 17px; font-weight: 700; }
+.seg button .sml { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+.seg button[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.seg button[aria-pressed="true"] .sml { color: var(--accent-ink); }
+
+.ctl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+select, input[type="time"] {
+  min-height: var(--tap); border-radius: 10px; border: 1px solid var(--card-edge);
+  background: var(--card); padding: 0 10px; font-size: 15px; color: var(--ink);
+}
+
+/* Daylight readout */
+.sun-strip {
+  margin-top: 12px; background: var(--sun-soft); border: 1px solid #ecd9a8;
+  border-radius: 12px; padding: 10px 12px; font-size: 14px; color: #6b4a08;
+  display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+}
+.sun-strip b { font-weight: 700; }
+.sun-warn { color: var(--warn); font-weight: 600; }
+
+/* Summary bar: what the current selection actually adds up to */
+.summary {
+  display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline;
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  font-size: 14px;
+}
+.summary .num { font-size: 20px; font-weight: 700; }
+.summary .over { color: var(--warn); }
+
+/* ---------- Stop chooser ---------- */
+.chooser-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; background: none; border: 0; cursor: pointer; padding: 0; min-height: var(--tap);
+}
+.chooser-head .caret { font-size: 13px; color: var(--ink-muted); font-weight: 600; }
+.chooser-body { margin-top: 10px; }
+.chooser-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.cat-group { margin-bottom: 14px; }
+.cat-group > h4 {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: 6px;
+}
+.toggle-list { display: grid; gap: 6px; }
+@media (min-width: 640px) { .toggle-list { grid-template-columns: 1fr 1fr; } }
+/* Each stop toggle is a full-width row, so the whole row is the target rather
+   than a small checkbox. Older users kept missing a 20px checkbox in testing. */
+/* min-width:0 is load bearing. Without it the button is a grid item with an
+   automatic minimum size, so a long stop name pushed the button wider than its
+   track, which widened the layout viewport on a 360px phone and pushed the modal
+   close button off the right edge of the screen. */
+.toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  text-align: left; min-height: var(--tap); padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--card); cursor: pointer;
+}
+.toggle-list > * { min-width: 0; }
+.toggle .box {
+  width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--card-edge);
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: #fff; background: var(--card);
+}
+.toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.toggle[aria-pressed="true"] .box { background: var(--accent); border-color: var(--accent); }
+.toggle .nm { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toggle .mn { font-size: 12px; color: var(--ink-muted); flex: 0 0 auto; }
+
+/* ---------- Layout: map + list ---------- */
+.main { display: grid; gap: 14px; padding-bottom: 40px; }
+@media (min-width: 900px) {
+  .main { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: start; }
+  .map-col { position: sticky; top: 14px; }
+}
+#map {
+  height: 46vh; min-height: 300px; border-radius: var(--radius);
+  border: 1px solid var(--card-edge); box-shadow: var(--shadow); background: var(--sea);
+}
+@media (min-width: 900px) { #map { height: calc(100vh - 40px); min-height: 460px; } }
+.map-note { font-size: 12px; color: var(--ink-muted); margin: 6px 2px 0; }
+
+/* ---------- Stop list ---------- */
+.stop-list { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.stop {
+  display: flex; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+  background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 12px; align-items: flex-start;
+  transition: transform .1s ease, box-shadow .1s ease;
+}
+.stop:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(26,35,50,.1); }
+.stop .no {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px;
+  background: var(--route); color: #fff; font-weight: 700; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.stop .body { flex: 1; min-width: 0; }
+/* These three are spans so the whole row stays one button, which keeps the
+   tap target the size of the card. They still need to stack. */
+.stop .nm { display: block; font-size: 16px; font-weight: 650; line-height: 1.25; }
+.stop .meta { display: block; font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
+.stop .arrive { display: block; font-size: 13px; margin-top: 5px; font-weight: 600; color: var(--accent-ink); }
+.stop .arrive.shut { color: var(--warn); }
+.stop .thumb {
+  flex: 0 0 auto; width: 62px; height: 62px; border-radius: 10px; object-fit: cover;
+  background: var(--accent-soft); border: 1px solid var(--border);
+}
+.stop.near { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(14,124,123,.16); }
+.near-flag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em;
+  text-transform: uppercase; background: var(--accent); color: #fff;
+  padding: 1px 7px; border-radius: 999px; margin-bottom: 4px;
+}
+.leg {
+  display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 15px;
+  font-size: 13px; color: var(--ink-muted);
+}
+.leg .line { width: 2px; height: 18px; background: var(--route); opacity: .45; border-radius: 2px; }
+.tip-row {
+  margin: 0; padding: 9px 12px; border-radius: 10px; font-size: 13px;
+  background: var(--sun-soft); border: 1px solid #ecd9a8; color: #6b4a08;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 1000; display: none;
+  background: rgba(20,26,36,.55); backdrop-filter: blur(2px);
+  padding: 0; overscroll-behavior: contain;
+}
+.modal.open { display: block; }
+.modal-panel {
+  position: absolute; inset: auto 0 0 0; max-height: 92vh; overflow-y: auto;
+  background: var(--card); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.3);
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) {
+  .modal { padding: 24px; }
+  .modal-panel {
+    position: relative; inset: auto; margin: 0 auto; max-width: 620px;
+    border-radius: 18px; max-height: calc(100vh - 48px);
+  }
+}
+/* The close button. Deliberately oversized and pinned, because a tourist holding
+   a phone in one hand with a coffee in the other cannot hit a 24px x. It stays
+   visible while the panel scrolls, and the whole backdrop closes too. */
+.modal-x {
+  position: sticky; top: 0; float: right; margin: 8px 8px 0 0; z-index: 3;
+  width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--card-edge);
+  background: rgba(255,255,255,.94); color: var(--ink); font-size: 26px; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,.16);
+}
+.modal-x:active { background: #f0ece2; }
+.modal-body { padding: 0 18px 8px; }
+.mh-photo {
+  width: calc(100% + 36px); margin: 0 -18px 14px; height: 200px; object-fit: cover;
+  display: block; background: var(--accent-soft);
+}
+/* Shown when a stop has no openly licensed photo yet, or a photo fails to load.
+   A quiet sand-and-teal panel rather than an empty grey box or a broken icon. */
+.ph-photo {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); background: linear-gradient(160deg, var(--accent-soft), var(--sea));
+}
+.ph-photo svg { width: 46%; max-width: 64px; height: auto; display: block; }
+.stop .thumb.ph-photo svg { width: 30px; }
+.mh-photo.ph-photo { height: 96px; }
+/* Credit for an openly licensed photo: small, but readable and tappable. */
+.photo-credit {
+  margin: -8px 0 12px; font-size: 12px; line-height: 1.4; color: var(--ink-muted);
+}
+.photo-credit a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
+.mh-cat {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; background: var(--route-soft); color: #8c2f1f;
+  padding: 2px 9px; border-radius: 999px;
+}
+.mh-name { font-size: 23px; line-height: 1.2; margin: 8px 0 2px; }
+.mh-meta { font-size: 14px; color: var(--ink-muted); margin: 0; }
+.mh-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.chip {
+  font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--border);
+}
+.chip.g { background: var(--sun-soft); border-color: #ecd9a8; color: #6b4a08; }
+.chip.free { background: var(--accent-soft); border-color: #bcdedb; color: var(--accent-ink); }
+.sec-title {
+  font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--ink-muted); margin: 20px 0 8px; padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.rev {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.rev p { margin: 0; font-size: 14px; }
+.rev .who { font-size: 12px; color: var(--ink-muted); margin-top: 5px; }
+.why { font-size: 15px; line-height: 1.6; margin: 0; }
+.why + .why { margin-top: 10px; }
+.hours-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.hours-tbl td { padding: 3px 0; }
+.hours-tbl td:first-child { color: var(--ink-muted); width: 46px; }
+.hours-tbl tr.now td { font-weight: 700; color: var(--accent-ink); }
+.mh-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* Ratings + comments, same shape as the parent site so they feel like one product */
+.vr-stars { display: flex; gap: 2px; }
+.vr-star {
+  background: none; border: 0; cursor: pointer; font-size: 30px; line-height: 1;
+  color: #d8d2c4; padding: 2px 3px; min-width: 40px; min-height: 40px;
+}
+.vr-star.on { color: var(--sun); }
+.vr-summary { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+.vc-item { border-bottom: 1px solid var(--border); padding: 9px 0; }
+.vc-item p { margin: 0; font-size: 14px; }
+.vc-time { font-size: 12px; color: var(--ink-muted); }
+.vc-form { margin-top: 10px; }
+.vc-input {
+  width: 100%; border: 1px solid var(--card-edge); border-radius: 10px; padding: 9px 10px;
+  font: inherit; font-size: 15px; resize: vertical;
+}
+.vc-hp { position: absolute; left: -9999px; }
+.vc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.vc-note { font-size: 12px; color: var(--ink-muted); }
+.hint { font-size: 13px; color: var(--ink-muted); }
+
+/* Op shop cards inside their own modal */
+.op { border: 1px solid var(--card-edge); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: var(--card); }
+.op h4 { font-size: 17px; }
+/* The shop name is the way into its own page, so it has to look tappable and be
+   a real target, not a 17px line of text. */
+.op-open {
+  background: none; border: 0; padding: 4px 0; min-height: var(--tap);
+  font: inherit; font-size: 17px; font-weight: 650; color: var(--accent-ink);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;
+}
+.op .op-meta { font-size: 13px; color: var(--ink-muted); margin: 2px 0 8px; }
+.op .rev { margin-bottom: 6px; }
+
+/* Weather sheet */
+.wx-now { display: flex; align-items: center; gap: 14px; }
+.wx-temp { font-size: 40px; font-weight: 700; line-height: 1; }
+.wx-hours { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; }
+.wx-h {
+  flex: 0 0 auto; width: 66px; text-align: center; border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 4px; background: var(--paper); font-size: 13px;
+}
+.wx-h .t { font-weight: 700; font-size: 15px; }
+.wx-src { font-size: 12px; color: var(--ink-muted); margin-top: 10px; }
+
+/* Map furniture */
+.pin {
+  width: 30px; height: 30px; border-radius: 999px; background: var(--route); color: #fff;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;
+}
+.pin.off { background: #9aa2ae; }
+/* Lettered choices behind a "pick one" stop: smaller and hollow, so they read as
+   options off the route rather than numbered stops on it. */
+.pin.pick-pin {
+  width: 22px; height: 22px; font-size: 11px; background: #fff; color: var(--route);
+  border: 2px solid var(--route);
+}
+.pin.pick-pin.inline { display: inline-flex; vertical-align: middle; box-shadow: none; }
+.leaflet-popup-content { margin: 12px 14px; font-size: 14px; }
+.leaflet-popup-content b { font-size: 15px; }
+.pop-btn {
+  display: inline-block; margin-top: 8px; background: var(--accent); color: #fff;
+  border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+  font-size: 14px;
+}
+
+/* Leaflet's own ".leaflet-container a" colour outranks a plain class, so the
+   popup link is pinned at higher specificity or it renders blue on teal. */
+.pop-rating { font-weight: 700; color: #b26a00; }
+.pop-rating span { font-weight: 400; color: var(--ink-muted); }
+.pop-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.pop-actions .pop-btn { margin-top: 0; text-align: center; text-decoration: none; }
+.leaflet-popup-content a.pop-gmaps, a.pop-gmaps { color: #fff; }
+.pop-actions .pop-more { background: #fff; color: var(--accent-ink); border: 1.5px solid var(--accent); }
+
+/* Footer */
+.ftr { border-top: 1px solid var(--border); background: var(--card); padding: 20px 0 30px; font-size: 13px; color: var(--ink-muted); }
+.ftr a { font-weight: 600; }
+.ftr p { margin: 0 0 8px; }
+
+/* Language. Hidden until the translation file is in, so there is no English flash
+   (i18n.js lifts it after 3 seconds whatever happens). The switch keeps the 44px
+   target like every other control here. */
+html.i18n-loading body { visibility: hidden; }
+html[lang="zh-CN"] body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+html[lang="zh-CN"] .ctl-label, html[lang="zh-CN"] .field label, html[lang="zh-CN"] .sec-title,
+html[lang="zh-CN"] .cat-group > h4, html[lang="zh-CN"] .mh-cat { letter-spacing: .02em; }
+.lang-switch {
+  display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; overflow: hidden;
+  min-height: var(--tap); align-self: center;
+}
+.lang-switch button {
+  min-height: var(--tap); min-width: 46px; padding: 0 10px; border: 0; background: var(--card);
+  color: var(--accent-ink); font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.lang-switch button.active { background: var(--accent); color: #fff; }
+
+/* A load failure must say something human, not leave a blank page */
+.fatal { margin: 40px auto; max-width: 520px; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <div class="hdr-txt">
+      <h1><span class="pill-free">Free</span><span id="tourName">Devonport Free Walking Tour</span></h1>
+      <p class="sub">Self guided. Pick how long you have, tick the stops you want, follow the map.</p>
+    </div>
+    <div class="hdr-actions">
+      <div id="langSwitch" class="lang-switch" role="group" aria-label="Language / 语言" data-no-i18n></div>
+      <button id="wxBtn" class="btn sun" type="button">Weather</button>
+      <a class="btn" href="/">Deals</a>
+    </div>
+  </div>
+</header>
+
+<div class="intro">
+  <div class="wrap"><p id="introLine">Off the ferry with a few hours to kill? This is the walk the locals would send you on.</p></div>
+</div>
+
+<div class="wrap controls">
+
+  <div class="ctl-card">
+    <span class="ctl-label" id="durLabel">How long have you got?</span>
+    <div class="seg" role="group" aria-labelledby="durLabel" id="durSeg"></div>
+
+    <div class="ctl-row">
+      <div class="field">
+        <label for="startTime">Starting at</label>
+        <input type="time" id="startTime" step="900">
+      </div>
+      <div class="field">
+        <label for="dayPick">Day</label>
+        <select id="dayPick">
+          <option value="mon">Monday</option><option value="tue">Tuesday</option>
+          <option value="wed">Wednesday</option><option value="thu">Thursday</option>
+          <option value="fri">Friday</option><option value="sat">Saturday</option>
+          <option value="sun">Sunday</option>
+        </select>
+      </div>
+      <div class="field" style="justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button id="daylightBtn" class="btn" type="button" aria-pressed="false">Finish in daylight</button>
+      </div>
+    </div>
+
+    <div class="sun-strip" id="sunStrip"></div>
+
+    <div class="summary" id="summary"></div>
+  </div>
+
+  <div class="ctl-card">
+    <button class="chooser-head" id="chooserToggle" type="button" aria-expanded="false" aria-controls="chooserBody">
+      <span class="ctl-label" style="margin:0;">Your stops <span id="chooserCount" style="text-transform:none;letter-spacing:0;font-weight:600;"></span></span>
+      <span class="caret" id="chooserCaret">Show</span>
+    </button>
+    <div class="chooser-body" id="chooserBody" hidden>
+      <div class="chooser-actions">
+        <button class="btn small" type="button" id="selAll">Select all</button>
+        <button class="btn small" type="button" id="selNone">Clear all</button>
+        <button class="btn small" type="button" id="selReset">Back to the suggested route</button>
+        <button class="btn small primary" type="button" id="opShopBtn">Op shops</button>
+      </div>
+      <div id="chooserGroups"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="wrap main">
+  <div class="map-col">
+    <div id="map"></div>
+    <p class="map-note" id="mapNote">Tap a numbered pin to open that stop.</p>
+  </div>
+  <div>
+    <ol class="stop-list" id="stopList"></ol>
+  </div>
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><strong>This walk is free and always will be.</strong> No bookings, no guide, no tip at the end. Walk it in any order you like.</p>
+    <p><strong>Want the history as well?</strong> The Devonport Business Association has a self-guided heritage walk along Victoria Road, about an hour, covering the landmarks, the buildings and the people who lived and worked there.
+      <a href="https://dba-website.cdn.prismic.io/dba-website/s9PxoIXA4pz9GtGZ_walking-tour-map-episode-1.pdf" target="_blank" rel="noopener">Their map (PDF)</a> &middot;
+      <a href="https://www.devonport.co.nz/" target="_blank" rel="noopener">devonport.co.nz</a></p>
+    <p>Opening hours and prices change. Check with the venue if it matters. Spotted something wrong, or a stop we have missed? <a href="mailto:local.deals.by.day@gmail.com">local.deals.by.day@gmail.com</a></p>
+    <p hidden>Follow the walk on Instagram: <a id="igLink" href="#" target="_blank" rel="noopener"></a></p>
+    <p>Part of <a href="/">Local Deals by Day</a>. Map data &copy; OpenStreetMap contributors.</p>
+    <p id="updatedLine"></p>
+  </div>
+</footer>
+
+<!-- Stop detail -->
+<div class="modal" id="stopModal" role="dialog" aria-modal="true" aria-labelledby="stopModalName">
+  <div class="modal-panel">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="stopModalBody"></div>
+  </div>
+</div>
+
+<!-- Op shops -->
+<div class="modal" id="opModal" role="dialog" aria-modal="true" aria-labelledby="opModalTitle">
+  <div class="modal-panel">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="opModalBody"></div>
+  </div>
+</div>
+
+<!-- Weather -->
+<div class="modal" id="wxModal" role="dialog" aria-modal="true" aria-labelledby="wxTitle">
+  <div class="modal-panel">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-body" id="wxBody"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

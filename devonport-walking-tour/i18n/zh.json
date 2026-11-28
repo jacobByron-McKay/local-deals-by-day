@@ -1,0 +1,904 @@
+{
+ "_about": "Chinese (Simplified) for the Devonport walking tour. \"ui\": interface text keyed by the exact English (t() in app.js, static text in index.html). \"content\": tour-data.json text keyed by i18nKey(English), so changed English shows in English until translated again. Check with: python tools/i18n_missing.py --tour. See I18N.md.",
+ "ui": {
+  "page.title": "德文波特免费 City Walk｜自选站点和时长｜Local Deals by Day",
+  "page.description": "德文波特（奥克兰）免费自助徒步路线：咖啡、肉派、司康饼、海军博物馆、海边游泳、冰淇淋和绝美海景。选好你有多少时间，路线自动调整。",
+  "Free": "免费",
+  "Devonport Free Walking Tour": "德文波特免费 City Walk",
+  "Self guided. Pick how long you have, tick the stops you want, follow the map.": "自助路线，不用跟团。选好时长，勾选想去的站点，跟着地图走。",
+  "Weather": "天气",
+  "Deals": "本地优惠",
+  "Off the ferry with a few hours to kill? This is the walk the locals would send you on.": "下了渡轮，有几个小时可以逛？这就是本地人会推荐给你的路线。",
+  "How long have you got?": "你有多少时间？",
+  "Starting at": "出发时间",
+  "Day": "星期",
+  "Finish in daylight": "天黑前走完",
+  "Your stops": "你的站点",
+  "Select all": "全选",
+  "Clear all": "全部取消",
+  "Back to the suggested route": "恢复推荐路线",
+  "Op shops": "二手慈善店",
+  "Tap a numbered pin to open that stop.": "点地图上的数字图标，查看该站点详情。",
+  "Close": "关闭",
+  "This walk is free and always will be.": "这条路线免费，而且永远免费。",
+  "No bookings, no guide, no tip at the end. Walk it in any order you like.": "不用预订，没有导游，结束时也不用给小费。顺序随你安排。",
+  "Want the history as well?": "还想了解历史？",
+  "The Devonport Business Association has a self-guided heritage walk along Victoria Road, about an hour, covering the landmarks, the buildings and the people who lived and worked there.": "德文波特商业协会（Devonport Business Association）有一条沿 Victoria Road 的自助历史步道，约 1 小时，介绍沿途地标、老建筑，以及曾在这里生活和工作的人。",
+  "Their map (PDF)": "他们的地图（PDF，英文）",
+  "Opening hours and prices change. Check with the venue if it matters. Spotted something wrong, or a stop we have missed?": "营业时间和价格可能变动，重要的话请先向店家确认。发现信息有误，或者我们漏掉了好去处？请发邮件给",
+  "Follow the walk on Instagram:": "在 Instagram 上关注这条路线：",
+  "Part of": "本页面属于",
+  ". Map data © OpenStreetMap contributors.": "。地图数据 © OpenStreetMap 贡献者。",
+  "Monday": "星期一",
+  "Tuesday": "星期二",
+  "Wednesday": "星期三",
+  "Thursday": "星期四",
+  "Friday": "星期五",
+  "Saturday": "星期六",
+  "Sunday": "星期日",
+  "Mon": "周一",
+  "Tue": "周二",
+  "Wed": "周三",
+  "Thu": "周四",
+  "Fri": "周五",
+  "Sat": "周六",
+  "Sun": "周日",
+  "{n} min": "{n} 分钟",
+  "{n} hour": "{n} 小时",
+  "{n} hours": "{n} 小时",
+  "{h}h {m}m": "{h} 小时 {m} 分钟",
+  "({n} of {total} selected)": "（已选 {n} 个，共 {total} 个）",
+  "Show": "展开",
+  "Hide": "收起",
+  "Sunrise <b>{time}</b>": "日出 <b>{time}</b>",
+  "Sunset <b>{time}</b>": "日落 <b>{time}</b>",
+  "Golden hour from <b>{time}</b>": "黄金时刻 <b>{time}</b> 开始",
+  "You would finish <b>{dur}</b> before sunset.": "你会在日落前 <b>{dur}</b> 走完。",
+  "You would finish {dur} after sunset. Still light enough to walk until about {time}, but you will miss the view from the hill.": "你会在日落后 {dur} 才走完。大约 {time} 前天还够亮，可以继续走，但会错过山顶的风景。",
+  "You would finish in the dark, after {time}. Start earlier, or tap Finish in daylight.": "你要到 {time} 以后天黑了才能走完。请早点出发，或者点“天黑前走完”。",
+  "No stops selected. Tap a duration above, or open Your stops and tick a few.": "还没有选站点。点上方的时长，或者展开“你的站点”勾选几个。",
+  "{dur} total": "共 {dur}",
+  "{n} stop": "{n} 个站点",
+  "{n} stops": "{n} 个站点",
+  "{km} km walking": "步行 {km} 公里",
+  "Finish about <b>{time}</b>": "约 <b>{time}</b> 走完",
+  "That is longer than the {route} you picked. Untick a stop or two.": "超出了你选的“{route}”。取消一两个站点吧。",
+  "Nothing selected yet.": "还没有选择站点。",
+  "{n} min walk": "步行 {n} 分钟",
+  "{n} m": "{n} 米",
+  "(approx)": "（估算）",
+  "Arrive about {time}": "约 {time} 到达",
+  "shut, opens {time}": "未营业，{time} 开门",
+  "closed {day}": "{day}不营业",
+  "after dark": "天已黑",
+  "You are here": "你在这里",
+  "Zoom in": "放大",
+  "Zoom out": "缩小",
+  "Map unavailable. The stop list below still works.": "地图暂时无法加载，下方的站点列表仍可正常使用。",
+  "({n} Google reviews)": "（{n} 条 Google 评价）",
+  "({n} Google review)": "（{n} 条 Google 评价）",
+  "Open in Google Maps": "在 Google 地图中打开",
+  "More about this stop": "查看站点详情",
+  "Op shop option {letter}": "二手慈善店选项 {letter}",
+  "Hours not listed. Worth a quick check before you set off.": "未列出营业时间，出发前最好先查一下。",
+  "Not listed": "未列出",
+  "Closed": "不营业",
+  "Open 24 hours": "24 小时开放",
+  "{from} to {to}": "{from}至{to}",
+  ", ": "，",
+  "What people say on Google": "Google 上的评价（中文译文）",
+  "Google review": "Google 评价",
+  "Read all {n} reviews on Google": "在 Google 上查看全部 {n} 条评价（英文）",
+  "{n} Google reviews": "{n} 条 Google 评价",
+  "Allow {n} min": "建议停留 {n} 分钟",
+  "Shut when you would get here. Opens {time} on {day}.": "你到达时还没开门。{day} {time} 开门。",
+  "Shut when you would get here on {day}.": "你到达时不营业，{day}不开门。",
+  "Why it is on the walk": "为什么值得来",
+  "Getting in": "到达与无障碍",
+  "Opening hours": "营业时间",
+  "Website": "官网",
+  "Call": "打电话",
+  "Photo: {who}, {licence}, {source}": "图片：{who}，{licence}，{source}",
+  "Photo: {who}, {source}": "图片：{who}，{source}",
+  "Rate this stop": "为这个站点评分",
+  "Rate this stop out of 5": "为这个站点打分（满分 5 星）",
+  "{n} star": "{n} 星",
+  "{n} stars": "{n} 星",
+  "Loading...": "加载中…",
+  "Comments": "评论",
+  "Loading comments...": "正在加载评论…",
+  "Been here? Leave a tip for the next person. No account needed": "来过这里？给下一位游客留个小建议吧，无需注册",
+  "Posts instantly, be kind": "即时发布，请友善发言",
+  "Post": "发布",
+  "just now": "刚刚",
+  "{n}m ago": "{n} 分钟前",
+  "{n}h ago": "{n} 小时前",
+  "{n}d ago": "{n} 天前",
+  "No ratings yet. Tap a star to be the first": "还没有评分，点星星来做第一个评分的人",
+  "<b>{avg}</b> &#9733; ({n} rating)": "<b>{avg}</b> &#9733;（{n} 个评分）",
+  "<b>{avg}</b> &#9733; ({n} ratings)": "<b>{avg}</b> &#9733;（{n} 个评分）",
+  "Saving...": "正在保存…",
+  "you: {n}&#9733;": "你的评分：{n}&#9733;",
+  "Could not save, try again": "保存失败，请重试",
+  "No comments yet. Say something.": "还没有评论，来说两句吧。",
+  "Posting...": "正在发布…",
+  "Posted, thanks": "已发布，谢谢！",
+  "Could not post, try again": "发布失败，请重试",
+  "Hours not listed": "未列出营业时间",
+  "Closed {day}": "{day}不营业",
+  "Open {from} to {to} {day}": "{day} {from}至{to} 营业",
+  "Pick one": "任选一家",
+  "{n} min from the wharf": "距码头 {n} 分钟",
+  "The rest are under the Op shops button at the top.": "其他店铺请点页面顶部的“二手慈善店”按钮查看。",
+  "Devonport op shops": "德文波特二手慈善店",
+  "{n} in the village, all within a few minutes of the ferry. Most are run by volunteers, so the hours move around.": "镇上共有 {n} 家，离渡轮码头都只有几分钟路程。大多由志愿者经营，所以营业时间常有变动。",
+  "Further out, if you have the day": "稍远一些，适合时间充裕的你",
+  "These are off the walk. The last one is a bus ride, not a stroll.": "这些不在步行路线上。最后一家要坐公交车，走路不太现实。",
+  "The op shop list is being checked. Back shortly.": "二手慈善店列表正在核实中，稍后回来看看。",
+  "Devonport right now": "德文波特此刻天气",
+  "Checking...": "正在查询…",
+  "See forecast": "查看预报",
+  "Feels like {temp}&deg; &middot; wind {wind} km/h": "体感 {temp}&deg; &middot; 风速 {wind} 公里/小时",
+  ", gusting {n}": "，阵风 {n}",
+  "UV is extreme today. There is almost no shade on Mount Victoria or on the beach, so take a hat and sunscreen.": "今天紫外线极强。维多利亚山（Mount Victoria）和海滩上几乎没有遮阴，记得戴帽子、涂防晒。",
+  "Next few hours": "未来几小时",
+  "Weather data by Open-Meteo.com": "天气数据来自 Open-Meteo.com",
+  "{openmeteo}, which serves New Zealand from the ECMWF and other global models. For an official warning or a marine forecast use {metservice}.": "{openmeteo}，新西兰数据基于欧洲中期天气预报中心（ECMWF）等全球模型。官方预警和海洋预报请看 {metservice}。",
+  "Devonport weather": "德文波特天气",
+  "Could not load the live forecast just now.": "暂时无法加载实时天气预报。",
+  "Clear": "晴",
+  "Mostly clear": "大致晴朗",
+  "Partly cloudy": "局部多云",
+  "Overcast": "阴",
+  "Fog": "雾",
+  "Light drizzle": "小毛毛雨",
+  "Drizzle": "毛毛雨",
+  "Heavy drizzle": "大毛毛雨",
+  "Light rain": "小雨",
+  "Rain": "中雨",
+  "Heavy rain": "大雨",
+  "Freezing rain": "冻雨",
+  "Snow": "雪",
+  "Showers": "阵雨",
+  "Heavy showers": "强阵雨",
+  "Thunderstorm": "雷暴",
+  "Show where I am": "显示我的位置",
+  "Location not available": "无法获取位置",
+  "Finding you...": "正在定位…",
+  "Stop following me": "停止定位",
+  "Could not get your location": "无法获取你的位置",
+  "Stops and hours last checked {date}.": "站点和营业时间最后核实于 {date}。",
+  "The walk did not load": "路线没有加载出来",
+  "Something went wrong fetching the tour. Give the page a refresh.": "加载路线时出了点问题，请刷新页面。"
+ },
+ "content": {
+  "h03108ef3_81": {
+   "en": "Great op shop. (I'm biased, I volunteer there). Good old fashioned style op shop.",
+   "zh": "很棒的二手慈善店。（我有点偏心，因为我在那里做志愿者。）很有老派风格的二手慈善店。"
+  },
+  "h03847f7c_55": {
+   "en": "Great op shop, good variety and friendly helpful staff.",
+   "zh": "很棒的二手慈善店，商品种类丰富，店员友好又热心。"
+  },
+  "h072e14b9_43": {
+   "en": "lovely op shop, will definitely come again!",
+   "zh": "很可爱的二手慈善店，一定还会再来！"
+  },
+  "h07333354_10": {
+   "en": "Swim spots",
+   "zh": "游泳地点"
+  },
+  "h086bed54_23": {
+   "en": "Sushi to carry with you",
+   "zh": "可以边走边吃的寿司"
+  },
+  "h0a01b862_88": {
+   "en": "Best chocolates in Auckland! You can watch them being made whilst you make your choices.",
+   "zh": "奥克兰最好吃的巧克力！挑选的时候还能看着他们现场制作。"
+  },
+  "h0b077600_26": {
+   "en": "Takarunga / Mount Victoria",
+   "zh": "Takarunga / Mount Victoria（维多利亚山）"
+  },
+  "h0b5b46a6_17": {
+   "en": "Narrow Neck Beach",
+   "zh": "Narrow Neck Beach（纳罗内克海滩）"
+  },
+  "h0db6871b_109": {
+   "en": "Pleasant and handy reserve. Can swing at the eastern end and shop at the western. Closest toilets at Library.",
+   "zh": "宜人又方便的公园。东头可以荡秋千，西头可以逛街购物。最近的厕所在图书馆。"
+  },
+  "h0e28590f_168": {
+   "en": "Flat grass and sealed paths, step free from the ferry terminal. Auckland Council lists access from Victoria Road and Flagstaff Terrace. Fine for a pram or a wheelchair.",
+   "zh": "草地平坦，小路都有铺装，从德文波特渡轮码头过来全程无台阶。奥克兰市议会列出的入口在 Victoria Road 和 Flagstaff Terrace。婴儿车和轮椅都可以轻松通行。"
+  },
+  "h0ef548b9_132": {
+   "en": "Save some room. Dulcie, down on the waterfront later in the walk, is the one people come to Devonport for the smoked cheddar scones.",
+   "zh": "留点肚子。路线后半段海滨的 Dulcie，才是大家专程来德文波特吃烟熏切达司康的地方。"
+  },
+  "h0fa3abb4_83": {
+   "en": "Amazing vegetarian planner tikka pie. Best vege pie I’ve ever had. 100% must try!",
+   "zh": "超赞的素食 paneer tikka（印度奶酪提卡）派。是我吃过最好吃的素食派。100%必须一试！"
+  },
+  "h13c098db_66": {
+   "en": "Yum! Good flavors. Could see two maungas from the outdoor seating.",
+   "zh": "好吃！味道很好。坐在户外座位上能看到两座山（maunga）。"
+  },
+  "h14906354_86": {
+   "en": "Good spot for a relaxing stroll. The sunset view and night view are also worth seeing.",
+   "zh": "适合悠闲散步的好地方。日落和夜景也值得一看。"
+  },
+  "h15a4bf48_12": {
+   "en": "Made on site",
+   "zh": "店内现做"
+  },
+  "h1742c17a_56": {
+   "en": "Wild cherry tea was nice. Poetry section has good choice",
+   "zh": "野樱桃茶很好喝。诗歌区选择很多"
+  },
+  "h1793d4a3_14": {
+   "en": "Ferry stopover",
+   "zh": "渡轮中转"
+  },
+  "h183b019e_31": {
+   "en": "Sheltered swim under North Head",
+   "zh": "北角山脚下，风浪小，适合游泳"
+  },
+  "h1a11c290_129": {
+   "en": "Absolutely lovely shop and the staff there are even better, so kind and thoughtful. Will definitely be back and highly recommend.",
+   "zh": "非常可爱的店，店员更好，既亲切又体贴。一定会再来，强烈推荐。"
+  },
+  "h1ac2693d_6": {
+   "en": "Bakery",
+   "zh": "面包店"
+  },
+  "h1c149a3c_4": {
+   "en": "Koha",
+   "zh": "随意捐赠（koha）"
+  },
+  "h1d63031e_38": {
+   "en": "Beautiful location, steeped in history",
+   "zh": "风景优美，历史底蕴深厚。"
+  },
+  "h1e482a64_78": {
+   "en": "A great place to visit. A big variety of yummy chocolates and friendly staff..",
+   "zh": "很值得一去的地方。好吃的巧克力种类繁多，店员也很友好。"
+  },
+  "h1fcdb9a7_92": {
+   "en": "Great little cafe, nice outdoor area. Soft scramble was 10/10 and so was the berry smoothie.",
+   "zh": "很棒的小咖啡馆，户外区域也不错。嫩炒蛋10/10，莓果奶昔也是10/10。"
+  },
+  "h20adabc6_39": {
+   "en": "Smoked cheddar scones on the waterfront",
+   "zh": "海边的烟熏切达奶酪司康饼"
+  },
+  "h21b59a98_64": {
+   "en": "Closed Mondays and Tuesdays, so it catches out midweek visitors.",
+   "zh": "周一和周二不营业，周中来的游客很容易扑空。"
+  },
+  "h230fe2f9_115": {
+   "en": "I visit almost every recycle shop on the shore whose staff are volunteers. This is the best value by far. Recommend",
+   "zh": "北岸几乎每一家由志愿者经营的二手回收店我都去过。这家性价比是最高的，遥遥领先。推荐"
+  },
+  "h28d000a4_197": {
+   "en": "Two scones on the menu, a sweet one and a smoked cheddar one. The sweet one takes date butter, or whipped ricotta and raw honeycomb, for a bit extra. The cheddar one is the one with the reputation.",
+   "zh": "菜单上有两款司康：一款甜味，一款烟熏切达。甜司康可以加一点钱，搭配椰枣黄油，或者搅打意式乳清奶酪（ricotta）配生蜂巢。真正有名气的是切达那款。"
+  },
+  "h29922526_96": {
+   "en": "Perfect for a brunch or just coffees before/after walking around and sightseeing on Mt Victoria.",
+   "zh": "非常适合来吃早午餐，或者在维多利亚山（Mt Victoria）散步观光之前或之后来喝杯咖啡。"
+  },
+  "h2c2267fd_72": {
+   "en": "Classic Kiwi Dairy with generous TipTop ice creams and friendly service.",
+   "zh": "经典的新西兰街角小店（dairy），TipTop 冰淇淋分量十足，服务也很友好。"
+  },
+  "h2d128440_128": {
+   "en": "...what a great little spot tucked away in a corner of Devonport! Great atmosphere, lovely service, and absolutely amazing food.",
+   "zh": "……藏在德文波特一角，真是个很棒的小店！氛围很好，服务贴心，食物绝对惊艳。"
+  },
+  "h2e2197e2_81": {
+   "en": "The most overpriced op shop I have ever entered, absolutely shockingly expensive!",
+   "zh": "这是我进过定价最离谱的二手慈善店，贵得简直吓人！"
+  },
+  "h2f5708fd_91": {
+   "en": "Really well maintained, great variety for the size. The ladies who work there are so lovely",
+   "zh": "打理得非常好，以店面大小来说种类很丰富。在那里工作的女士们人都特别好"
+  },
+  "h2f8d7834_71": {
+   "en": "Chilled atmosphere, great variety of beers & you can order burgers too.",
+   "zh": "氛围轻松，啤酒种类很多，还可以点汉堡。"
+  },
+  "h350c2e2f_112": {
+   "en": "One of my current favourite library, beach side, very good interior design too! there is playground nearby also!",
+   "zh": "我目前最喜欢的图书馆之一，就在海边，室内设计也非常好！附近还有游乐场！"
+  },
+  "h35c8625e_65": {
+   "en": "The new store is lovely and such a great addition to the village.",
+   "zh": "新店很漂亮，给小镇增色不少。"
+  },
+  "h3614d424_152": {
+   "en": "...impressed with the quality of the dishes and the great choice of scones (sweet or savoury). I choose a savoury scone with crispy chicken skin butter.",
+   "zh": "……菜品的质量和丰富的司康饼选择（甜的或咸的）让我印象深刻。我选了一个咸司康饼，配脆鸡皮黄油。"
+  },
+  "h368ac103_11": {
+   "en": "The Patriot",
+   "zh": "The Patriot"
+  },
+  "h374998e3_7": {
+   "en": "The lot",
+   "zh": "全部打卡"
+  },
+  "h37ec826f_60": {
+   "en": "Amazing food! Authentic. Generous portions reasonably priced",
+   "zh": "食物超赞！很地道。分量足，价格合理。"
+  },
+  "h38495dea_11": {
+   "en": "Green space",
+   "zh": "绿地公园"
+  },
+  "h3ae83400_22": {
+   "en": "The green by the water",
+   "zh": "海边的大草坪"
+  },
+  "h3af34bd0_68": {
+   "en": "Great variety, fresh sushi, and unbeatable prices. Highly recommend!",
+   "zh": "品种丰富，寿司新鲜，价格无可匹敌。强烈推荐！"
+  },
+  "h3d8fed1f_124": {
+   "en": "A great wee museum. We walked up from the waterfront. The museum is set in lovely grounds. The museum is a relocated church.",
+   "zh": "一座很棒的小博物馆。我们是从海滨走上来的。博物馆坐落在漂亮的园地里。博物馆本身是一座搬迁过来的教堂。"
+  },
+  "h415c2bde_46": {
+   "en": "No wheelchair accessible entrance, per Google.",
+   "zh": "据谷歌信息，没有轮椅无障碍入口。"
+  },
+  "h47bef095_106": {
+   "en": "Quite a small op shop but had some lovely pieces and the lady we spoke to was such a delight to be around!",
+   "zh": "店面挺小的，但有一些很漂亮的物件，和我们聊天的那位女士让人相处起来特别愉快！"
+  },
+  "h4823bb43_154": {
+   "en": "classic devonport stop. broad selection including a naval section, war section, etc. great cookbook range. friendly staff. always new stock being donated.",
+   "zh": "德文波特的经典一站。种类很广，有海军专区、战争专区等等。烹饪书选择很多。店员友好。总有新捐赠的书上架。"
+  },
+  "h4ee3bc54_110": {
+   "en": "Our family loves this sushi cafe - we can always find a seat, the service is quick, and the food is delicious.",
+   "zh": "我们全家都很喜欢这家寿司咖啡馆：总能找到座位，上餐很快，食物也很好吃。"
+  },
+  "h52c10cc6_36": {
+   "en": "Best value Op Shop on the peninsular",
+   "zh": "半岛上性价比最高的二手慈善店"
+  },
+  "h52ceedb7_107": {
+   "en": "This place continues to be charming. Love the decor and seats comfy. Helpful staff and nice wine selection.",
+   "zh": "这里一如既往地有魅力。很喜欢这里的装潢，座椅也很舒服。店员很热心，葡萄酒选择也不错。"
+  },
+  "h52f6eb3a_36": {
+   "en": "Great for Art books & Cortado coffee",
+   "zh": "很适合淘艺术类书籍，可塔朵（Cortado）咖啡也很棒"
+  },
+  "h52f881b3_32": {
+   "en": "Great for fishing off the wharf.",
+   "zh": "很适合在码头上钓鱼。"
+  },
+  "h53816c03_8": {
+   "en": "Op shops",
+   "zh": "二手慈善店"
+  },
+  "h54e95db5_17": {
+   "en": "Devonport Library",
+   "zh": "Devonport Library（德文波特图书馆）"
+  },
+  "h559cb7d8_23": {
+   "en": "Toilets, shade and wifi",
+   "zh": "有洗手间、阴凉处和 Wi-Fi"
+  },
+  "h55b261a9_26": {
+   "en": "Ten scoops if you are game",
+   "zh": "敢挑战的话可以来十个球"
+  },
+  "h5689e128_57": {
+   "en": "Wet but water is calm. Bring on the winter solstice swim!",
+   "zh": "天气潮湿，但水面很平静。冬至冬泳，放马过来吧！"
+  },
+  "h568c8770_86": {
+   "en": "The store is not very big but my partner bought a very nice Kathmandu vest for only $8",
+   "zh": "店面不大，但我的伴侣只花了$8就买到一件很不错的 Kathmandu 马甲"
+  },
+  "h57cedfdc_22": {
+   "en": "The classic, 3 hrs max",
+   "zh": "经典路线，最多 3 小时"
+  },
+  "h57d1cd69_49": {
+   "en": "The swim, plus a pontoon in summer when it is out",
+   "zh": "游泳的好去处，夏天放出浮台时还能游到浮台"
+  },
+  "h58f9a0c0_86": {
+   "en": "Definitely recommend this place for ice cream. Lemon and Lime Scoop is a great choice!",
+   "zh": "绝对推荐来这里吃冰淇淋。Lemon and Lime Scoop（柠檬青柠口味）是很棒的选择！"
+  },
+  "h592fb94b_12": {
+   "en": "Getting here",
+   "zh": "交通"
+  },
+  "h5b3ac631_72": {
+   "en": "The Coffee is excellent and the cheese scones the very best in Auckland.",
+   "zh": "咖啡非常棒，芝士司康饼是全奥克兰最好的。"
+  },
+  "h5cea5cf5_20": {
+   "en": "Coffee and breakfast",
+   "zh": "咖啡和早餐"
+  },
+  "h5d076aad_74": {
+   "en": "Atmosphere so good, price on Tuesday was unmatched, loved the vibes inside",
+   "zh": "氛围超好，周二的价格无可匹敌，很喜欢里面的感觉。"
+  },
+  "h5da92cee_97": {
+   "en": "This place is a little gem. The atmosphere is lovely after a short ferry ride across the harbour.",
+   "zh": "这里是个小宝藏。坐渡轮短短渡过海港之后来到这里，氛围很棒。"
+  },
+  "h5dbbb2d2_85": {
+   "en": "Safe for young children and easy access to the beach. Great views across to Rangitoto",
+   "zh": "对小朋友很安全，下到海滩也很方便。可以远眺朗伊托托岛（Rangitoto），景色很棒。"
+  },
+  "h5e4603f4_18": {
+   "en": "Pies and doughnuts",
+   "zh": "肉派和甜甜圈"
+  },
+  "h5fb50f14_73": {
+   "en": "Great little place for a drink & some snacks. It’s dog friendly as well",
+   "zh": "喝一杯配点小吃的好地方。还欢迎带狗狗。"
+  },
+  "h5fe19ec6_233": {
+   "en": "Step free off the ferry and out onto Marine Square, and the village end of the walk is flat. The terminal sits in the Devonport Wharf building at the bottom of Victoria Road. Getting here costs a ferry fare; being here costs nothing.",
+   "zh": "下渡轮走到 Marine Square 全程无台阶，步行路线的小镇这一段也都是平路。德文波特渡轮码头位于 Victoria Road 坡底的 Devonport Wharf 大楼内。来这里要付渡轮票钱，到了这里则不花一分钱。"
+  },
+  "h60e131a2_7": {
+   "en": "Op shop",
+   "zh": "二手慈善店"
+  },
+  "h61d93bb3_19": {
+   "en": "Small bar, big list",
+   "zh": "小酒吧，酒单很长"
+  },
+  "h63075726_198": {
+   "en": "Beyond the walking loop: it sits north of Vauxhall, so use it as a swap for Cheltenham if you have a car rather than as a stop on foot from the wharf. Flat access down to the sand from the car park.",
+   "zh": "不在步行环线上：它位于 Vauxhall 以北，所以如果你有车，可以拿它代替切尔滕纳姆海滩（Cheltenham Beach），而不要把它当成从码头步行前往的一站。从停车场下到沙滩是平路。"
+  },
+  "h6386880c_11": {
+   "en": "Torpedo Bay",
+   "zh": "Torpedo Bay（鱼雷湾）"
+  },
+  "h63b87dda_7": {
+   "en": "The Vic",
+   "zh": "The Vic"
+  },
+  "h68a84b78_21": {
+   "en": "Food to take with you",
+   "zh": "外带美食"
+  },
+  "h68e268ce_5": {
+   "en": "Shops",
+   "zh": "小店"
+  },
+  "h6a5a77b6_33": {
+   "en": "Volunteer run, weekend afternoons",
+   "zh": "志愿者运营，周末下午开放"
+  },
+  "h6d181972_95": {
+   "en": "I always have bang bang chicken when I come here. It’s a real treat and I love it every time.",
+   "zh": "我每次来都点棒棒鸡（bang bang chicken）。真的很享受，每次吃都很喜欢。"
+  },
+  "h6e88de68_86": {
+   "en": "Popped in whilst visiting Devonport in this pub that used to be a Bank of New Zealand.",
+   "zh": "游览德文波特时顺路进了这家酒吧，这里以前是一家 Bank of New Zealand 银行。"
+  },
+  "h6e8ad243_138": {
+   "en": "Rates 1.7 on Google, and almost every low review says the same thing: the prices. Good stock and long hours, but it is not a bargain shop.",
+   "zh": "在谷歌上评分只有1.7，几乎所有低分评论说的都是同一件事：价格。货品不错，营业时间也长，但这里不是捡便宜的地方。"
+  },
+  "h6fb50b79_20": {
+   "en": "Devonport Chocolates",
+   "zh": "Devonport Chocolates"
+  },
+  "h708c592a_74": {
+   "en": "Lovely beach for a walk or picnic :) Great view of Rangitoto, and vessels.",
+   "zh": "很可爱的海滩，适合散步或野餐。可以欣赏朗伊托托岛（Rangitoto）和来往船只的美景。"
+  },
+  "h71104094_154": {
+   "en": "Cosy, informative, free. Great effort to save and promote the local history. Kids friendly, with some old-fashioned table games, a piano, and a typewriter",
+   "zh": "温馨、内容丰富、免费。为保护和推广本地历史花了很大心血。对孩子很友好，有一些老式桌游、一架钢琴和一台打字机。"
+  },
+  "h73a06d20_289": {
+   "en": "The whole promenade is flat sealed footpath. Google walking directions give 19 minutes and 1.4 km from the ferry terminal to the Torpedo Bay Navy Museum along King Edward Parade. Auckland Council calls this stretch the Devonport to Naval Base Path. Pram and wheelchair friendly end to end.",
+   "zh": "整条海滨步道都是平坦的铺装人行道。根据谷歌步行导航，从德文波特渡轮码头沿 King Edward Parade 走到鱼雷湾（Torpedo Bay）的海军博物馆需19分钟，全程1.4公里。奥克兰市议会把这一段叫作 Devonport to Naval Base Path。从头到尾都适合婴儿车和轮椅。"
+  },
+  "h752ada13_65": {
+   "en": "Free for NZ residents, $15 for international visitors 18 and over",
+   "zh": "新西兰居民免费，18 岁及以上国际游客 $15"
+  },
+  "h776f2b74_83": {
+   "en": "Off the ferry with a few hours to kill? This is the walk a local would send you on.",
+   "zh": "下了渡轮，有几个小时可以逛？这就是本地人会推荐给你的路线。"
+  },
+  "h780ea1b2_20": {
+   "en": "A drink on the wharf",
+   "zh": "在码头上喝一杯"
+  },
+  "h7b0fdf5d_634": {
+   "en": "A steady climb from Cheltenham Beach or from King Edward Parade. Auckland Council gives access from Takarunga Road, with the vehicle gate open 6 am to 8 pm in summer and 7 am to 7 pm in winter, and the pedestrian gates 6 am to 10 pm in summer and 7 am to 8:30 pm in winter. There is a summit road, so unlike Mount Victoria you can drive up during vehicle-gate hours. Some of the heritage tunnels have been closed since October 2026 until further notice, so some may be shut when you visit; follow the signs on site. Where they are open, the tunnels are uneven underfoot and unlit in places, so they are not pram or wheelchair terrain.",
+   "zh": "从切尔滕纳姆海滩（Cheltenham Beach）或 King Edward Parade 上山，是一段持续的上坡。奥克兰市议会给出的入口在 Takarunga Road：车辆闸门夏季6:00至20:00开放，冬季7:00至19:00开放；行人入口夏季6:00至22:00开放，冬季7:00至20:30开放。这里有通往山顶的车道，所以和维多利亚山（Mount Victoria）不同，在车辆闸门开放时间内可以开车上山。部分历史地道自2026年10月起关闭，何时重开另行通知，所以你到访时可能有些地道不开放，请按现场指示牌行走。开放的地道里地面高低不平，有些地方没有照明，不适合婴儿车和轮椅。"
+  },
+  "h7b38cd3d_15": {
+   "en": "Stone Oven Cafe",
+   "zh": "Stone Oven Cafe"
+  },
+  "h7b7df666_23": {
+   "en": "Maungauika / North Head",
+   "zh": "Maungauika / North Head（北角）"
+  },
+  "h7ce4dc3c_28": {
+   "en": "The view that sells Auckland",
+   "zh": "让人爱上奥克兰的风景"
+  },
+  "h833e1555_66": {
+   "en": "Gun emplacements and the harbour mouth; some tunnels may be closed",
+   "zh": "炮台遗址和港口入海口；部分地道可能关闭"
+  },
+  "h834604c7_94": {
+   "en": "Excellent quality! A lot of high end brands clothing and items. I thoroughly enjoyed my visit.",
+   "zh": "品质一流！有很多高端品牌的衣服和物品。我这次逛得非常开心。"
+  },
+  "h84400b10_113": {
+   "en": "Buffet style sushi, pay by the piece. Great little selection of both hot and cold items. Quick, simple and tasty.",
+   "zh": "自选式寿司，按件计价。冷热品种都有，选择不多但很精。快捷、简单又好吃。"
+  },
+  "h84479be4_117": {
+   "en": "Great place to get a full breakfast or just stop in for a quick coffee. Great ambiance for meeting people or working.",
+   "zh": "很适合来吃一顿丰盛的早餐，或者只是顺路进来快速喝杯咖啡。氛围很好，适合约人见面或者办公。"
+  },
+  "h8589bcd4_69": {
+   "en": "Fantastic cafe. Great coffee and food. Good sized play area for kids.",
+   "zh": "超棒的咖啡馆。咖啡和食物都很好。儿童游乐区面积也不小。"
+  },
+  "h86e65e06_6": {
+   "en": "Scones",
+   "zh": "司康饼"
+  },
+  "h8809859f_93": {
+   "en": "Very interesting. Well presented. Really helpful history of NZ navy with some great displays.",
+   "zh": "非常有趣。展陈用心。对新西兰海军历史的介绍很有帮助，还有一些很棒的展品。"
+  },
+  "h89858874_23": {
+   "en": "A small but nice beach.",
+   "zh": "一片不大但很不错的海滩。"
+  },
+  "h8b0452c5_15": {
+   "en": "Windsor Reserve",
+   "zh": "Windsor Reserve（温莎公园）"
+  },
+  "h8df645c5_67": {
+   "en": "It’s worth a walk from the beach to the library and to the shops.",
+   "zh": "从海滩走到图书馆再走到商店，这段路很值得一走。"
+  },
+  "h8e18a726_21": {
+   "en": "The proper pub option",
+   "zh": "正宗的酒馆之选"
+  },
+  "h90852ebe_9": {
+   "en": "Ice cream",
+   "zh": "冰淇淋"
+  },
+  "h94a40003_11": {
+   "en": "Lily Eatery",
+   "zh": "Lily Eatery"
+  },
+  "h961b8dd5_7": {
+   "en": "3 hours",
+   "zh": "3 小时"
+  },
+  "h99052806_28": {
+   "en": "Free Walking Tours Devonport",
+   "zh": "德文波特免费 City Walk"
+  },
+  "h99ed8802_16": {
+   "en": "Devonport Museum",
+   "zh": "Devonport Museum（德文波特博物馆）"
+  },
+  "h9c830bc0_14": {
+   "en": "Corelli's Cafe",
+   "zh": "Corelli's Cafe"
+  },
+  "h9d98cdf6_96": {
+   "en": "Wide concourses can efficiently move people. The facilities, including restrooms are very clean.",
+   "zh": "大厅宽敞，人流疏散很高效。各项设施包括洗手间都非常干净。"
+  },
+  "h9f57d5e2_114": {
+   "en": "The walk up to the top is worth it. One of the best views of Auckland city you can get, and it is absolutely free.",
+   "zh": "走上山顶很值得。这里能看到奥克兰市中心最好的景色之一，而且完全免费。"
+  },
+  "ha18d66b1_13": {
+   "en": "Tiny Triumphs",
+   "zh": "Tiny Triumphs"
+  },
+  "ha2ac2e4f_214": {
+   "en": "Flat access off Bath Street and the Cheltenham Road end. Google walking directions give 7 minutes and 550 m from Maungauika / North Head. The beach shelves very gently, so the water goes a long way out at low tide.",
+   "zh": "从 Bath Street 和 Cheltenham Road 那一头进入都是平路。根据谷歌步行导航，从北角（Maungauika / North Head）过来需7分钟，550米。海滩坡度非常平缓，所以退潮时海水会退得很远。"
+  },
+  "ha3cb67ef_7": {
+   "en": "5 hours",
+   "zh": "5 小时"
+  },
+  "ha5968bed_87": {
+   "en": "What a little local treasure that we have only just discovered. Very helpful volunteer.",
+   "zh": "真是一处我们才刚刚发现的本地小宝藏。志愿者非常热心。"
+  },
+  "ha64d58a6_98": {
+   "en": "Great location, filtered water available, toilet is clean and spacious study area in this library.",
+   "zh": "位置很好，有过滤饮用水，厕所干净，这家图书馆还有宽敞的自习区。"
+  },
+  "ha6dadbe5_98": {
+   "en": "This place is awesome! Park, shade, playground, beach, shops. For the kids, this place has it all!",
+   "zh": "这里太棒了！有公园、树荫、游乐场、海滩、商店。对孩子们来说，这里应有尽有！"
+  },
+  "ha7e226ee_56": {
+   "en": "2024: Fair pricing, check the cabinet for possible gems.",
+   "zh": "2024年：价格公道，记得看看玻璃柜，说不定能淘到宝。"
+  },
+  "haa703778_84": {
+   "en": "Traditional pub food at reasonable prices. Hamburgers, bangers and mash, nachos etc.",
+   "zh": "传统酒吧餐，价格合理。汉堡、香肠土豆泥（bangers and mash）、玉米片（nachos）等等。"
+  },
+  "haa9e4bc1_148": {
+   "en": "Cool little bar with a library/lounge room aesthetic. Craft beer on top and you can order burgers from across the street to be delivered to the bar.",
+   "zh": "很酷的小酒吧，有图书馆/客厅般的风格。有精酿啤酒，还可以点街对面的汉堡送到酒吧来。"
+  },
+  "hab7c6d6c_102": {
+   "en": "Sweet shady park with band stand and ideal picnic spots near library and opposite playground and beach",
+   "zh": "很可爱的林荫公园，有音乐台，还有理想的野餐地点，靠近图书馆，对面就是游乐场和海滩。"
+  },
+  "had3df467_68": {
+   "en": "Decent ferry terminal with all facilities needed to run the service.",
+   "zh": "不错的渡轮码头，运营所需的设施一应俱全。"
+  },
+  "had700dda_217": {
+   "en": "Flat the whole way from the village along the King Edward Parade footpath. Google walking directions give 19 minutes and 1.4 km from the ferry terminal to the Navy Museum. Pram and wheelchair friendly on the footpath.",
+   "zh": "从小镇沿 King Edward Parade 的人行道一路都是平路。根据谷歌步行导航，从德文波特渡轮码头到海军博物馆需19分钟，全程1.4公里。在人行道上，婴儿车和轮椅都方便通行。"
+  },
+  "hb08afda6_66": {
+   "en": "New Zealand's oldest purpose-built picture theatre, opened in 1912",
+   "zh": "新西兰最古老的专建电影院，1912 年开业"
+  },
+  "hb3c9b594_32": {
+   "en": "The view back across to the city",
+   "zh": "隔海回望奥克兰市区"
+  },
+  "hb3ee8828_41": {
+   "en": "Pick one of three, all close to the wharf",
+   "zh": "三家任选一家，都离码头很近"
+  },
+  "hb58d1fc7_12": {
+   "en": "Worth a look",
+   "zh": "值得一看"
+  },
+  "hb6198c4a_24": {
+   "en": "Devonport Ferry Terminal",
+   "zh": "Devonport Ferry Terminal（德文波特渡轮码头）"
+  },
+  "hb73ab993_31": {
+   "en": "The cheese scone was perfection",
+   "zh": "芝士司康饼简直完美。"
+  },
+  "hb7a886b2_97": {
+   "en": "It was an easy hike around 10-15mins. The start point is a kilometer away from the ferry station.",
+   "zh": "是一段很轻松的徒步，大约10–15分钟。起点离渡轮码头一公里。"
+  },
+  "hb9ad699c_98": {
+   "en": "The Sunday roast special was a delight. Butternut squash was tasty and the halloumi was delicious.",
+   "zh": "周日烤肉餐特价让人很惊喜。奶油南瓜很好吃，哈罗米芝士（halloumi）也很美味。"
+  },
+  "hba859c4e_8": {
+   "en": "Full day",
+   "zh": "一整天"
+  },
+  "hbb935832_7": {
+   "en": "Museums",
+   "zh": "博物馆"
+  },
+  "hbcc89431_118": {
+   "en": "Nice place to take the kids and tell them war stories. They were really intrigued especially going through the tunnels",
+   "zh": "很适合带孩子来，给他们讲讲战争故事。他们特别感兴趣，尤其是穿过地道的时候。"
+  },
+  "hbe2202cc_23": {
+   "en": "Torpedo Bay Navy Museum",
+   "zh": "Torpedo Bay Navy Museum（海军博物馆）"
+  },
+  "hbf3ce011_17": {
+   "en": "Baked @ Devonport",
+   "zh": "Baked @ Devonport"
+  },
+  "hbf86fff8_106": {
+   "en": "A well maintained newly looked library. Located next to the wharf, ferry, reserve, shops; very convenient.",
+   "zh": "一座维护良好、看起来很新的图书馆。紧邻码头、渡轮、公园和商店；非常方便。"
+  },
+  "hc0a03c38_83": {
+   "en": "Never seen these sort of prices at an op shop before even with the high end brands.",
+   "zh": "从没在二手慈善店见过这种价格，就算是高端品牌也没见过。"
+  },
+  "hc1c58354_92": {
+   "en": "this is the best op shop i have ever been too! great prices compared to wellington op shops!",
+   "zh": "这是我去过最好的二手慈善店！价格比惠灵顿的二手慈善店好太多了！"
+  },
+  "hc1e94891_105": {
+   "en": "Salvation army store that has a limited selection, but it's still worth a stop if you're passing through.",
+   "zh": "这家 Salvation Army 门店选择有限，不过如果路过，还是值得进去看看。"
+  },
+  "hc1ee3cf1_170": {
+   "en": "Very well stocked despite being a smaller space, and everything was good quality and clean. Staff are lovely and helpful, and there is a changing room for trying clothes.",
+   "zh": "虽然店面不大，但货品非常齐全，所有东西质量都很好，也很干净。店员亲切又热心，还有试衣间可以试穿衣服。"
+  },
+  "hc3548288_34": {
+   "en": "On the water, with a cafe attached",
+   "zh": "就在海边，馆内还有咖啡馆"
+  },
+  "hc5baf1ea_74": {
+   "en": "The theatre is charming and nostalgic with comfortable sofa style seating.",
+   "zh": "影院很有魅力，充满怀旧感，还有舒适的沙发式座椅。"
+  },
+  "hc6ab7ab7_5": {
+   "en": "Asahi",
+   "zh": "Asahi"
+  },
+  "hca924090_89": {
+   "en": "I had their sausage roll and Whitaker chocolate donut and both were absolutely delicious!",
+   "zh": "我点了他们的香肠卷和 Whitaker 巧克力甜甜圈，两样都超级好吃！"
+  },
+  "hcc2197e9_131": {
+   "en": "Come for their superb egg or ham rolls. Stay for their brilliant store baked sweet and savoury pies. Espresso coffee at the window.",
+   "zh": "冲着他们超赞的鸡蛋或火腿面包卷而来，再为他们店里现烤的出色甜派和咸派留下来。窗口还有意式浓缩咖啡。"
+  },
+  "hcfde4fb4_15": {
+   "en": "Swim and a view",
+   "zh": "游泳加看风景"
+  },
+  "hd1081462_30": {
+   "en": "Devonport Beach and waterfront",
+   "zh": "Devonport Beach（德文波特海滩与海滨）"
+  },
+  "hd1556fe4_12": {
+   "en": "Whites Dairy",
+   "zh": "Whites Dairy"
+  },
+  "hd2f97a4e_11": {
+   "en": "The Kestrel",
+   "zh": "The Kestrel"
+  },
+  "hd329b205_97": {
+   "en": "Colourful shop selling interesting second -hand goods donated from residents living in Devonport.",
+   "zh": "色彩缤纷的小店，出售德文波特居民捐赠的各种有趣二手物品。"
+  },
+  "hd3d46963_63": {
+   "en": "Very friendly staff! Lots of flavored chocolate to choose from.",
+   "zh": "店员非常友好！有很多口味的巧克力可以选。"
+  },
+  "hd43ff4c1_6": {
+   "en": "Coffee",
+   "zh": "咖啡"
+  },
+  "hd6a67f55_75": {
+   "en": "The food here is standard pub quality, but very hearty and very satisfying.",
+   "zh": "这里的食物是标准的酒吧水准，但分量很足，非常满足。"
+  },
+  "hd7d71bb8_103": {
+   "en": "...this beach had clean bathrooms with showers, foot rinse, a long shallow area for children to play...",
+   "zh": "……这片海滩有干净的洗手间和淋浴、冲脚处，还有一大片长长的浅水区可以让孩子们玩耍……"
+  },
+  "hd95cb67d_21": {
+   "en": "Where the ferry lands",
+   "zh": "渡轮靠岸的地方"
+  },
+  "hd9e41022_63": {
+   "en": "Thought two people wouldn't be able to finish it, but we did!!!",
+   "zh": "本以为两个人吃不完，结果我们吃完了！！！"
+  },
+  "hda1c7a8f_16": {
+   "en": "Cheltenham Beach",
+   "zh": "Cheltenham Beach（切尔滕纳姆海滩）"
+  },
+  "hdae43be5_152": {
+   "en": "Not a huge museum but some very interesting displays and information about the New Zealand Navy. Walkable from the ferry pier or you can take an AT bus.",
+   "zh": "博物馆不算大，但有一些关于新西兰海军的非常有趣的展品和资料。从渡轮码头步行就能到，也可以坐 AT 公交。"
+  },
+  "hdb29da0d_138": {
+   "en": "Out on Lake Road, about 23 minutes on foot from the wharf, and no reviews to go on yet. Card only, no cash, and closed on public holidays.",
+   "zh": "位于 Lake Road，从码头步行约23分钟，目前还没有评论可以参考。只收银行卡，不收现金，公共假日不营业。"
+  },
+  "hdc1d4671_5": {
+   "en": "Views",
+   "zh": "观景"
+  },
+  "hdcc33b16_66": {
+   "en": "Quiet and peaceful, got a cool magazine with photos taken in 1950s",
+   "zh": "安静祥和，淘到一本很酷的杂志，里面有20世纪50年代拍的照片"
+  },
+  "hdde7d016_116": {
+   "en": "...this little terminal feels more like a destination in itself while serving as a gateway to the community as well.",
+   "zh": "……这个小码头本身就更像一个目的地，同时也是通往社区的门户。"
+  },
+  "hdf04fe09_6": {
+   "en": "Dulcie",
+   "zh": "Dulcie"
+  },
+  "hdf2d71b2_9": {
+   "en": "1.5 hours",
+   "zh": "1.5 小时"
+  },
+  "he2368d22_22": {
+   "en": "Courtyard out the back",
+   "zh": "后面有个小庭院"
+  },
+  "he417955d_103": {
+   "en": "This is an easy walk up to the top. You will be rewarded with five star panoramic views from the vista.",
+   "zh": "走到山顶很轻松。在观景点你会收获五星级的全景视野。"
+  },
+  "he4a4c045_88": {
+   "en": "Very spacious! With great sun striking their outdoor set up. Smash Burger is the best!!!",
+   "zh": "非常宽敞！户外座位区阳光充足。Smash Burger 汉堡是最棒的！！！"
+  },
+  "he5cc6910_100": {
+   "en": "Love Cheltenham Beach. You can climb the stairs up to North Head. And it's calm and beautiful there.",
+   "zh": "很喜欢切尔滕纳姆海滩（Cheltenham Beach）。可以爬楼梯上到北角（North Head）。那里又宁静又美丽。"
+  },
+  "he66ccfb3_110": {
+   "en": "Excellent balanced flat white. One of the best scones I have had at a cafe. Beach front location is very nice.",
+   "zh": "馥芮白（flat white）口感平衡，非常出色。是我在咖啡馆吃过最好吃的司康饼之一。海滨的位置非常好。"
+  },
+  "hedc4b07c_137": {
+   "en": "Great place for a scenic walk and explore the historic tunnels and learn some history. Access to a beautiful long beach, 360 degree views",
+   "zh": "很适合来这里观景散步、探索历史地道、了解一些历史。可以通往一片美丽的长海滩，还有360度全景。"
+  },
+  "hef6a372e_673": {
+   "en": "A real climb, but a short one. Google walking directions from the ferry terminal give 8 minutes and 550 m via Victoria Road and label the route mostly flat, so treat that as the time to the foot of the maunga rather than to the tihi; reviewers put the climb itself at about 10 to 15 minutes. Paths are sealed. The summit road is permanently closed to private motor vehicles, so nobody drives to the top, but people with limited mobility and their drivers can get an access code on the day of their visit to open the barrier arm (Tupuna Maunga Authority). The main entrance on Kerr Street is gated: 7am to 8:30pm in summer and 7am to 7pm in winter (Tupuna Maunga Authority).",
+   "zh": "确实要爬坡，但路程不长。谷歌步行导航显示，从德文波特渡轮码头经 Victoria Road 步行8分钟、550米，并标注路线大部分平坦，所以这个时间应理解为走到火山（maunga）山脚，而不是到山顶（tihi）；据评论者说，爬坡本身大约要10到15分钟。道路都有铺装。山顶车道永久禁止私家机动车通行，所以没有人能开车到山顶；不过据祖先火山管理局（Tūpuna Maunga Authority）介绍，行动不便的人及其司机可以在到访当天获取通行码，打开道闸。Kerr Street 上的主入口设有闸门：夏季7:00至20:30开放，冬季7:00至19:00开放（祖先火山管理局）。"
+  },
+  "hef81f7f1_61": {
+   "en": "Incredible range of books. Plan to spend a long time browsing",
+   "zh": "书的种类多得惊人。做好花很长时间慢慢逛的准备"
+  },
+  "hefe95778_32": {
+   "en": "The other Clarence Street bakery",
+   "zh": "Clarence Street 上的另一家面包店"
+  },
+  "hf3e6cf84_100": {
+   "en": "Beautiful view of Rangitoto island from the beach. Play ground for kids. Overall a good picnic spot.",
+   "zh": "从海滩上可以看到朗伊托托岛（Rangitoto）的美景。有儿童游乐场。总的来说是个不错的野餐地点。"
+  },
+  "hf4d828d9_18": {
+   "en": "A drink at the end",
+   "zh": "收尾喝一杯"
+  },
+  "hf57d207e_32": {
+   "en": "The quieter beach, further round",
+   "zh": "再往前走一点，更安静的海滩"
+  },
+  "hfa8597b5_113": {
+   "en": "Probably one of it not the best second hand book store I've been to, great collection and very reasonable prices.",
+   "zh": "这可能是我去过最好的二手书店之一，甚至可以说就是最好的，藏书很棒，价格也非常实惠。"
+  },
+  "hfaa1b40b_107": {
+   "en": "Sand, playgrounds, pretty cool walks and oh.. the water..not too mention the cafés. Nothing to fault here.",
+   "zh": "沙滩、游乐场、很不错的步道，还有……那片海水……更别提那些咖啡馆了。这里挑不出毛病。"
+  },
+  "hfbeabd63_153": {
+   "en": "Such a quant little op/shop full of magical nic nacs at reasonable prices, head on over to Belmont on the shore tucked away next to the Shoe Repair Shop.",
+   "zh": "非常别致的一家二手慈善小店，满是充满魔力的小摆件，价格合理。快去北岸的贝尔蒙特（Belmont）看看，它就藏在 Shoe Repair Shop 隔壁。"
+  },
+  "hfd66f1e0_89": {
+   "en": "Incredible historic spot, heaps of great adventures to be had here. Views to die for too.",
+   "zh": "了不起的历史景点，在这里可以有很多精彩的探险。景色也美得让人窒息。"
+  },
+  "hfefd75c2_122": {
+   "en": "Staff were super helpful and the exhibition was high quality and really informative. I learnt a lot and the kids loved it!",
+   "zh": "工作人员超级热心，展览质量很高，内容非常丰富。我学到了很多，孩子们也很喜欢！"
+  }
+ }
+}

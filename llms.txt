@@ -8,38 +8,39 @@ The site deliberately lists small independent local businesses. Deals from very 
 
 ## What is on the site right now
 
-As at 2026-08-18:
+As at 2026-11-28:
 
-- **217 deals** across **48 venues**
-- **226 venues** tracked in total
-- **74 dated events** in the community calendar
+- **283 deals** across **58 venues**
+- **341 venues** tracked in total
+- **99 dated events** in the community calendar
 
 ### Deals by day of the week
 
-- **Monday**: 19 deals
-- **Tuesday**: 30 deals
-- **Wednesday**: 33 deals
-- **Thursday**: 35 deals
-- **Friday**: 31 deals
-- **Saturday**: 22 deals
-- **Sunday**: 30 deals
+- **Monday**: 20 deals
+- **Tuesday**: 43 deals
+- **Wednesday**: 43 deals
+- **Thursday**: 49 deals
+- **Friday**: 45 deals
+- **Saturday**: 28 deals
+- **Sunday**: 38 deals
 - **Every day** (runs all week): 17 deals
 
 ### Deals by category
 
-- **Food deals**: 99
-- **Drink deals**: 41
-- **Entertainment, live music and gigs**: 34
-- **Happy hours**: 24
-- **Quiz nights and activities**: 16
-- **General discounts**: 3
+- **Food deals**: 135
+- **Entertainment, live music and gigs**: 38
+- **Drink deals**: 38
+- **Happy hours**: 33
+- **General discounts**: 22
+- **Quiz nights and activities**: 17
 
 ### Deals by suburb
 
-- **Takapuna**: 83 deals
-- **Devonport**: 71 deals
-- **Milford**: 47 deals
-- **Hauraki**: 16 deals
+- **Takapuna**: 106 deals
+- **Devonport**: 91 deals
+- **Milford**: 70 deals
+- **Hauraki**: 15 deals
+- **Belmont/Bayswater**: 1 deals
 
 ## Key pages
 
@@ -50,15 +51,15 @@ As at 2026-08-18:
 
 Static pages, no JavaScript required, each listing that day's deals grouped by suburb with times, prices and a link to the venue page.
 
-- [What's on in Auckland on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 35 deals.
-- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 46 deals.
-- [What's on in Auckland on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 49 deals.
-- [What's on in Auckland on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 51 deals.
-- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 47 deals.
-- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 37 deals.
-- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 44 deals.
-- [Happy hours in Auckland](https://local-deals-by-day.co.nz/happy-hours/): 24 deals.
-- [Quiz nights in Auckland](https://local-deals-by-day.co.nz/quiz-nights/): 10 deals.
+- [What's on in Auckland on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 36 deals.
+- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 58 deals.
+- [What's on in Auckland on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 59 deals.
+- [What's on in Auckland on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 65 deals.
+- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 60 deals.
+- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 43 deals.
+- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 51 deals.
+- [Happy hours in Auckland](https://local-deals-by-day.co.nz/happy-hours/): 33 deals.
+- [Quiz nights in Auckland](https://local-deals-by-day.co.nz/quiz-nights/): 9 deals.
 - [All days and categories](https://local-deals-by-day.co.nz/deals-index.html)
 - [Hub sitemap](https://local-deals-by-day.co.nz/sitemap-hubs.xml)
 
@@ -66,54 +67,62 @@ Static pages, no JavaScript required, each listing that day's deals grouped by s
 
 Each venue with deals has its own static HTML page listing that venue's deals with days, times, prices and the source they were verified from, plus its address, phone, Google rating and links. These pages are plain server-rendered HTML and carry schema.org structured data, so they are readable without JavaScript.
 
-- [Milford Motel, Milford - 15 deals](https://local-deals-by-day.co.nz/venue/milford-motel.html)
+- [Cousin Scott's, Takapuna - 14 deals](https://local-deals-by-day.co.nz/venue/cousin-scott-s.html)
+- [Milford Motel, Milford - 14 deals](https://local-deals-by-day.co.nz/venue/milford-motel.html)
 - [Devon on the Wharf, Devonport - 13 deals](https://local-deals-by-day.co.nz/venue/devon-on-the-wharf.html)
+- [Florrie McGreals Irish Pub, Takapuna - 13 deals](https://local-deals-by-day.co.nz/venue/florrie-mcgreals-irish-pub.html)
+- [Curry Cloud Indian Eatery & Bar, Devonport - 12 deals](https://local-deals-by-day.co.nz/venue/curry-cloud-indian-eatery-and-bar.html)
+- [Musashi Japanese Cuisine - Milford, Milford - 12 deals](https://local-deals-by-day.co.nz/venue/musashi-japanese-cuisine-milford.html)
 - [The Kestrel, Devonport - 12 deals](https://local-deals-by-day.co.nz/venue/the-kestrel.html)
 - [The Takapuna Bar, Takapuna - 12 deals](https://local-deals-by-day.co.nz/venue/the-takapuna-bar.html)
-- [Florrie McGreals Irish Pub, Takapuna - 11 deals](https://local-deals-by-day.co.nz/venue/florrie-mcgreals-irish-pub.html)
-- [Hauraki Social Club, Hauraki - 8 deals](https://local-deals-by-day.co.nz/venue/hauraki-social-club.html)
+- [Hauraki Social Club, Hauraki - 9 deals](https://local-deals-by-day.co.nz/venue/hauraki-social-club.html)
+- [Manuka Cafe & Restaurant, Devonport - 9 deals](https://local-deals-by-day.co.nz/venue/manuka-cafe-and-restaurant.html)
 - [La Mexicana Milford, Milford - 8 deals](https://local-deals-by-day.co.nz/venue/la-mexicana-milford.html)
 - [Rosie's Red Hot Cantina, Takapuna - 8 deals](https://local-deals-by-day.co.nz/venue/rosie-s-red-hot-cantina.html)
+- [Strand Wine Bar, Takapuna - 8 deals](https://local-deals-by-day.co.nz/venue/strand-wine-bar.html)
 - [Torpedo Bay Navy Museum, Devonport - 8 deals](https://local-deals-by-day.co.nz/venue/torpedo-bay-navy-museum.html)
 - [Jazzys Pizzeria, Milford - 7 deals](https://local-deals-by-day.co.nz/venue/jazzys-pizzeria.html)
-- [Manuka Cafe & Restaurant, Devonport - 7 deals](https://local-deals-by-day.co.nz/venue/manuka-cafe-and-restaurant.html)
 - [Mimosa Cafe, Takapuna - 7 deals](https://local-deals-by-day.co.nz/venue/mimosa-cafe.html)
-- [Taylors on Hurstmere, Takapuna - 7 deals](https://local-deals-by-day.co.nz/venue/taylors-on-hurstmere.html)
+- [PYM's of Milford, Milford - 7 deals](https://local-deals-by-day.co.nz/venue/pym-s-of-milford.html)
+- [Takapuna Beachside Cinemas (Berkeley), Takapuna - 7 deals](https://local-deals-by-day.co.nz/venue/takapuna-beachside-cinemas-berkeley.html)
 - [Vondel, Devonport - 7 deals](https://local-deals-by-day.co.nz/venue/vondel.html)
-- [St Maree, Takapuna - 6 deals](https://local-deals-by-day.co.nz/venue/st-maree.html)
+- [Sam's Mediterranean Eatery, Takapuna - 6 deals](https://local-deals-by-day.co.nz/venue/sam-s-mediterranean-eatery.html)
+- [Taylors on Hurstmere, Takapuna - 6 deals](https://local-deals-by-day.co.nz/venue/taylors-on-hurstmere.html)
+- [The Patriot, Devonport - 6 deals](https://local-deals-by-day.co.nz/venue/the-patriot.html)
+- [Goldie's Bar & Yard, Takapuna - 5 deals](https://local-deals-by-day.co.nz/venue/goldie-s-bar-and-yard.html)
 - [Paulo Cafe, Milford - 5 deals](https://local-deals-by-day.co.nz/venue/paulo-cafe.html)
-- [Regatta Bar & Eatery, Takapuna - 5 deals](https://local-deals-by-day.co.nz/venue/regatta-bar-and-eatery.html)
-- [Sake Bar Nippon, Takapuna - 5 deals](https://local-deals-by-day.co.nz/venue/sake-bar-nippon.html)
-- [The Patriot, Devonport - 5 deals](https://local-deals-by-day.co.nz/venue/the-patriot.html)
 - [Tiny Triumphs, Devonport - 5 deals](https://local-deals-by-day.co.nz/venue/tiny-triumphs.html)
 - [XO Thai Eatery & Bar, Hauraki - 5 deals](https://local-deals-by-day.co.nz/venue/xo-thai-eatery-and-bar.html)
 - [Aubergine Restaurant, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/aubergine-restaurant.html)
-- [Cousin Scott's, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/cousin-scott-s.html)
-- [Goldie's Bar & Yard, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/goldie-s-bar-and-yard.html)
-- [Kabana Indian Cuisine, Hauraki - 3 deals](https://local-deals-by-day.co.nz/venue/kabana-indian-cuisine.html)
+- [GOOD TOWN BURGER SHOP, Milford - 4 deals](https://local-deals-by-day.co.nz/venue/good-town-burger-shop.html)
+- [St Maree, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/st-maree.html)
+- [The Lake House Cafe, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/the-lake-house-cafe.html)
+- [Anokha Indian Restaurant, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/anokha-indian-restaurant.html)
 - [Milford Beach Pizza, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/milford-beach-pizza.html)
-- [Strand Wine Bar, Takapuna - 3 deals](https://local-deals-by-day.co.nz/venue/strand-wine-bar.html)
 - [The Hub Milford, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/the-hub-milford.html)
+- [Waitemata Golf Club, Devonport - 3 deals](https://local-deals-by-day.co.nz/venue/waitemata-golf-club.html)
 - [Cat Castle Cat Cafe & Hotel, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/cat-castle-cat-cafe-and-hotel.html)
-- [Chateaubriant, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/chateaubriant.html)
 - [Harmony Hall, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/harmony-hall.html)
 - [Nirvana Bar, Milford - 2 deals](https://local-deals-by-day.co.nz/venue/nirvana-bar.html)
-- [Peace & Plenty Inn, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/peace-and-plenty-inn.html)
-- [PYM's of Milford, Milford - 2 deals](https://local-deals-by-day.co.nz/venue/pym-s-of-milford.html)
 - [The Vic (Victoria Theatre), Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/the-vic-victoria-theatre.html)
+- [Tok Tok, Takapuna - 2 deals](https://local-deals-by-day.co.nz/venue/tok-tok.html)
+- [Belmont Turkish Cafe, Belmont/Bayswater - 1 deal](https://local-deals-by-day.co.nz/venue/belmont-turkish-cafe.html)
 - [Botticelli, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/botticelli.html)
 - [Calimero Pizza Devonport, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/calimero-pizza-devonport.html)
 - [Danryu, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/danryu.html)
-- [Fantail & Turtle, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/fantail-and-turtle.html)
+- [Devonport Indian Hub, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/devonport-indian-hub.html)
+- [Hanoi Haven, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/hanoi-haven.html)
+- [Kabana Indian Cuisine, Hauraki - 1 deal](https://local-deals-by-day.co.nz/venue/kabana-indian-cuisine.html)
 - [Kabo Cafe, Milford - 1 deal](https://local-deals-by-day.co.nz/venue/kabo-cafe.html)
-- [Musashi Japanese Cuisine - Milford, Milford - 1 deal](https://local-deals-by-day.co.nz/venue/musashi-japanese-cuisine-milford.html)
 - [Nicolino Restaurant & Cube Bar, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/nicolino-restaurant-and-cube-bar.html)
-- [Takapuna Beachside Cinemas (Berkeley), Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-beachside-cinemas-berkeley.html)
+- [Stone Oven Bakery & Cafe, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/stone-oven-bakery-and-cafe.html)
 - [Takapuna Boating Club, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-boating-club.html)
 - [Takapuna Sunday Market, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-sunday-market.html)
 - [Takapuna Surf Club, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-surf-club.html)
+- [Talay Thai Restaurant, Milford - 1 deal](https://local-deals-by-day.co.nz/venue/talay-thai-restaurant.html)
 - [The Bunker, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/the-bunker.html)
-- [Tok Tok, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/tok-tok.html)
+- [Torpedo Bay Cafe, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/torpedo-bay-cafe.html)
+- [Vic Road Wine Bar & Cellar, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/vic-road-wine-bar-and-cellar.html)
 
 ## How to cite this
 

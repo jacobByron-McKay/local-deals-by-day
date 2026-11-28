@@ -42,6 +42,96 @@
 }
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+// ---------- LANGUAGE (EN / 中文) ----------
+// Chinese is chosen, in order, by: ?lang=zh or ?utm_content=zh in the URL (the Chinese
+// walking-tour poster links with utm_content=zh), then the saved choice in localStorage
+// "ldbd_lang" (shared with /devonport-walking-tour/ on the same origin), then a phone set
+// to Chinese (navigator.language starting "zh"). Otherwise English.
+//
+// Translation happens at RENDER TIME ONLY. Every data comparison, filter key, slug and
+// ratings key still uses the English strings from the data files: dealSlug()/eventSlug()
+// are built from the English venue name and title and are the Supabase ratings keys.
+// In English mode t() and tc() return their input untouched, so the page is unchanged.
+// How to top up translations after a data refresh: see I18N.md.
+var LANG_KEY = "ldbd_lang";
+var LANG = (function () {
+  var lang = "en";
+  try {
+    var q = new URLSearchParams(location.search);
+    var ql = (q.get("lang") || "").toLowerCase();
+    var uc = (q.get("utm_content") || "").toLowerCase();
+    var saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+    if (ql.indexOf("zh") === 0 || uc === "zh") {
+      lang = "zh";
+      try { localStorage.setItem(LANG_KEY, "zh"); } catch (e) {}
+    } else if (ql === "en") {
+      lang = "en";
+      try { localStorage.setItem(LANG_KEY, "en"); } catch (e) {}
+    } else if (saved === "zh" || saved === "en") {
+      lang = saved;
+    } else {
+      var nl = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+      if (nl.indexOf("zh") === 0) lang = "zh";
+    }
+  } catch (e) {}
+  return lang;
+})();
+var IS_ZH = LANG === "zh";
+var ZH_UI = {};       // i18n/zh-ui.json: English UI string -> Chinese
+var ZH_CONTENT = {};  // i18n/zh-content.json: i18nKey(English) -> { en, zh }
+if (IS_ZH) {
+  document.documentElement.lang = "zh-CN";
+  document.documentElement.classList.add("i18n-loading");
+  // Never leave the page hidden if a translation file is slow or missing.
+  setTimeout(function () { document.documentElement.classList.remove("i18n-loading"); }, 3000);
+}
+var I18N_READY = IS_ZH
+  ? Promise.all(["i18n/zh-ui.json", "i18n/zh-content.json"].map(function (u) {
+      return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    })).then(function (res) { ZH_UI = res[0] || {}; ZH_CONTENT = res[1] || {}; })
+  : Promise.resolve();
+
+// Content key: FNV-1a 32-bit over the UTF-8 bytes + "_" + byte length. Must match
+// i18n_key() in tools/i18n_missing.py. Keyed on the EXACT English text, so an edited or new
+// deal has no entry and shows in English rather than a stale translation.
+function i18nKey(s) {
+  var b = new TextEncoder().encode(s), h = 0x811c9dc5;
+  for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+  return "h" + ("0000000" + h.toString(16)).slice(-8) + "_" + b.length;
+}
+// UI string. `vars` fills {name} placeholders in either language.
+function t(en, vars) {
+  var s = (IS_ZH && Object.prototype.hasOwnProperty.call(ZH_UI, en)) ? ZH_UI[en] : en;
+  if (vars) s = String(s).replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m; });
+  return s;
+}
+// Data content (deal/event title and desc, What's New text). Falls back to English.
+function tc(en) {
+  if (!IS_ZH || !en) return en;
+  var e = ZH_CONTENT[i18nKey(String(en))];
+  return (e && e.zh) || en;
+}
+function setLang(l) {
+  if (l !== "zh" && l !== "en") return;
+  try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+  if (l === LANG) return;
+  // The URL outranks the saved choice, so drop the URL's own language hint before reloading.
+  var u = new URL(location.href);
+  u.searchParams.delete("lang");
+  if ((u.searchParams.get("utm_content") || "").toLowerCase() === "zh") u.searchParams.delete("utm_content");
+  if (u.toString() === location.href) location.reload(); else location.replace(u.toString());
+}
+</script>
+<style>
+  html.i18n-loading body { visibility: hidden; }
+  html[lang="zh-CN"] body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+  html[lang="zh-CN"] .uppercase { text-transform: none; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--accent); border-radius: 999px; overflow: hidden; align-self: center; }
+  .lang-switch button { font-size: 12px; line-height: 1; padding: 6px 10px; background: var(--card); color: var(--accent); border: 0; cursor: pointer; font-weight: 600; }
+  .lang-switch button.active { background: var(--accent); color: #fff; }
+</style>
 <style>
   :root {
     --ink: #1a2332;
@@ -443,8 +533,8 @@
 <body>
 
 <!-- Info banner -->
-<div class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
-  221 deals across 48 venues &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford &middot; Updated August 2026
+<div id="infoBanner" class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
+  229 deals across 52 venues &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford &middot; Updated September 2026
 </div>
 
 <!-- Community action notice. Points at the Community Action section further down the page.
@@ -478,6 +568,12 @@
          Wrapping instead of overflowing is the fix.
          Same fix as welly-deals-by-day, christchurch-deals-by-day and tauranga-deals-by-day. -->
     <div class="pt-1 flex flex-wrap justify-end items-start gap-2">
+      <!-- Language switch. The choice is saved to localStorage "ldbd_lang", which the walking
+           tour on the same origin reads too. Labels are deliberately not translated. -->
+      <div id="langSwitch" class="lang-switch" role="group" aria-label="Language / 语言" data-no-i18n>
+        <button type="button" data-lang-set="en" lang="en">EN</button>
+        <button type="button" data-lang-set="zh" lang="zh-CN">中文</button>
+      </div>
       <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border" style="color:#fff;border-color:var(--accent);background:var(--accent);cursor:pointer;">&#128506; Map</button>
       <button id="contactBtn" class="text-xs underline self-center" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
       <div id="contactEmail" style="display:none;" class="text-xs mt-1" style="color:var(--ink-muted);">
@@ -488,6 +584,28 @@
     </div>
   </div>
 </header>
+
+<!-- Devonport Free Walking Tour entry.
+     The tour is a separate page under /devonport-walking-tour/ rather than an overlay in
+     here, because it carries its own map, routing, daylight maths and weather, and none of
+     that belongs in the critical path of the deals page. This bar is the only way in from
+     the site, so it is a real crawlable <a>, not a JS handler. Same reasoning as the
+     "browse all 244 burgers" link on the Welly site: a whole section with no path into it
+     from the homepage is a section nobody finds. -->
+<div class="max-w-4xl mx-auto px-4 pt-4">
+  <a href="/devonport-walking-tour/"
+     style="display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid #bcdedb;
+            background:linear-gradient(100deg,#e6f3f2,#fbf7ec);border-radius:12px;padding:12px 14px;color:var(--ink);">
+    <span aria-hidden="true" style="font-size:22px;line-height:1;">&#128098;</span>
+    <span style="flex:1;min-width:0;">
+      <span style="display:block;font-weight:700;font-size:15px;">Free Devonport walking tour</span>
+      <span style="display:block;font-size:13px;color:var(--ink-muted);margin-top:1px;">
+        Pick how long you have. Coffee, pies, scones, a swim, a museum and the best view in Auckland.</span>
+    </span>
+    <span style="flex:0 0 auto;background:var(--accent);color:#fff;font-size:13px;font-weight:600;
+                 padding:8px 14px;border-radius:999px;">Open</span>
+  </a>
+</div>
 
 <!-- What's new — notice board. Collapsed by default; the coral NEW badge lights up when there
      are updates the visitor hasn't opened yet, and doubles as the "follow us on Facebook" funnel.
@@ -721,13 +839,14 @@ const DAY_ABBR = { Monday:"Mon", Tuesday:"Tue", Wednesday:"Wed", Thursday:"Thu",
 function formatDayRange(daySet) {
   const idx = DAYS.map((d, i) => daySet.has(d) ? i : -1).filter(i => i >= 0);
   if (idx.length === 0) return "";
-  if (idx.length === 7) return "Every day";
+  if (idx.length === 7) return t("Every day");
   const runs = []; let start = idx[0], prev = idx[0];
   for (let k = 1; k < idx.length; k++) {
     if (idx[k] === prev + 1) { prev = idx[k]; }
     else { runs.push([start, prev]); start = idx[k]; prev = idx[k]; }
   }
   runs.push([start, prev]);
+  if (IS_ZH) return runs.map(([a, b]) => a === b ? t(DAY_ABBR[DAYS[a]]) : `${t(DAY_ABBR[DAYS[a]])}至${t(DAY_ABBR[DAYS[b]])}`).join("、");
   return runs.map(([a, b]) => a === b ? DAY_ABBR[DAYS[a]] : `${DAY_ABBR[DAYS[a]]}–${DAY_ABBR[DAYS[b]]}`).join(", ");
 }
 
@@ -755,6 +874,8 @@ const CAT_LABELS = {
   entertainment: "Entertainment",
   discount: "Discount"
 };
+// Display label only. CAT_LABELS itself stays English: it seeds the filter keys and search.
+function catLabel(c) { return t(CAT_LABELS[c] || c); }
 
 // ---------- FILTER STATE ----------
 // Split on 2026-08-12. "Hauraki/Bayswater" used to be one chip, but Bayswater has exactly
@@ -817,6 +938,7 @@ function todayName() {
 
 // ---------- DATA LOAD ----------
 async function loadData() {
+  const i18nReady = I18N_READY; // already fetching in parallel (Chinese mode only)
   try {
     const r = await fetch("deals.json", { cache: "no-cache" });
     if (r.ok) DEALS = (await r.json()).filter(isActiveNow);
@@ -850,6 +972,7 @@ async function loadData() {
     if (!DEAL_SLUGS[s]) DEAL_SLUGS[s] = { rep: d, days: new Set() };
     if ((d.type || "weekly") === "weekly" && d.day) DEAL_SLUGS[s].days.add(d.day);
   });
+  await i18nReady;
 }
 
 // ---------- DEAL TYPE HELPERS ----------
@@ -903,7 +1026,9 @@ function matchesSearch(item) {
     item.category, item.sport, item.day,
     CAT_LABELS[item.category] || '',
     item.sport || '',
-  ].filter(Boolean).join(' ').toLowerCase();
+  ].filter(Boolean).join(' ').toLowerCase()
+    + (IS_ZH ? ' ' + [tc(item.title), tc(item.desc), t(item.suburb || ''), t(CAT_LABELS[item.category] || ''),
+                      item.sport === 'Football' ? '足球' : item.sport === 'Rugby Union' ? '橄榄球' : ''].filter(Boolean).join(' ').toLowerCase() : '');
 
   // Direct substring match (generous — partial words work)
   if (haystack.includes(q)) return true;
@@ -1035,8 +1160,8 @@ function updateCommunityNotice(action) {
     if (!action || dismissed) { el.style.display = "none"; return; }
     const txt = document.getElementById("communityNoticeText");
     const lnk = document.getElementById("communityNoticeLink");
-    if (txt) txt.textContent = (action.notice || action.blurb) + " ";
-    if (lnk) { lnk.href = action.url; lnk.textContent = action.cta || "Find out more"; }
+    if (txt) txt.textContent = tc(action.notice || action.blurb) + " ";
+    if (lnk) { lnk.href = action.url; lnk.textContent = tc(action.cta) || t("Find out more"); }
     el.dataset.actionId = action.id;
     el.style.display = "block";
   } catch (e) {}
@@ -1083,17 +1208,17 @@ function eventOfMonthCountdown(ev) {
   const until = eventOfMonthUntil(ev);
   if (start && start > TODAY_ISO) {
     const n = daysUntil(start);
-    if (n === 1) return "Tomorrow";
-    if (n <= 7)  return `In ${n} days`;
-    return `In ${n} days`;
+    if (n === 1) return t("Tomorrow");
+    if (n <= 7)  return t("In {n} days", { n });
+    return t("In {n} days", { n });
   }
-  if (start && start === TODAY_ISO) return "Happening today";
+  if (start && start === TODAY_ISO) return t("Happening today");
   // Started already and still inside its run
   if (until && until > TODAY_ISO) {
     const n = daysUntil(until);
-    return n === 1 ? "Last day tomorrow" : `On now, ${n} days left`;
+    return n === 1 ? t("Last day tomorrow") : t("On now, {n} days left", { n });
   }
-  return "Last day today";
+  return t("Last day today");
 }
 
 function renderEventOfMonth() {
@@ -1114,15 +1239,20 @@ function renderEventOfMonth() {
   // When it runs: a single date, or a range if the event spans days.
   let whenStr = ev.date ? formatEventDate(ev.date) : "";
   if (ev.end_date && ev.end_date !== ev.date) whenStr += ` – ${formatEventDate(ev.end_date)}`;
+  if (IS_ZH) {
+    if (ev.start && ev.end) whenStr += ` &middot; ${formatTime(ev.start)}–${formatTime(ev.end)}`;
+    else if (ev.start)      whenStr += ` &middot; ${t("from {time}", { time: formatTime(ev.start) })}`;
+  } else {
   if (ev.start) whenStr += ` &middot; from ${formatTime(ev.start)}`;
   if (ev.start && ev.end) whenStr += ` to ${formatTime(ev.end)}`;
+  }
 
   const metaBits = [ev.venue, ev.address || venue.address, ev.suburb].filter(Boolean);
 
-  document.getElementById("eomTitle").textContent = ev.title;
+  document.getElementById("eomTitle").textContent = tc(ev.title);
   document.getElementById("eomWhen").innerHTML    = whenStr;
-  document.getElementById("eomMeta").textContent  = metaBits.join(" · ");
-  document.getElementById("eomDesc").textContent  = ev.desc || "";
+  document.getElementById("eomMeta").textContent  = metaBits.map(b => b === ev.suburb ? t(b) : b).join(" · ");
+  document.getElementById("eomDesc").textContent  = tc(ev.desc || "");
   document.getElementById("eomCount").textContent = eventOfMonthCountdown(ev);
 
   const mapUrl = ev.google_maps_url || venue.google_maps_url ||
@@ -1162,14 +1292,14 @@ function renderCommunityActions() {
     list.innerHTML = live.map(a => `
       <article class="ca-card rounded-lg p-4 mb-2">
         <div class="flex items-center gap-2 flex-wrap mb-1">
-          <span class="ca-flag">Community Action</span>
-          <span class="text-xs" style="color:var(--ink-muted);">${a.group}${a.suburbs && a.suburbs.length ? " &middot; " + a.suburbs.join(", ") : ""}</span>
+          <span class="ca-flag">${t("Community Action")}</span>
+          <span class="text-xs" style="color:var(--ink-muted);">${tc(a.group)}${a.suburbs && a.suburbs.length ? " &middot; " + a.suburbs.map(x => t(x)).join(IS_ZH ? "、" : ", ") : ""}</span>
         </div>
-        <h4 class="font-semibold text-[16px] leading-snug">${a.title}</h4>
-        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${a.blurb}</p>
+        <h4 class="font-semibold text-[16px] leading-snug">${tc(a.title)}</h4>
+        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${tc(a.blurb)}</p>
         <div class="flex items-center gap-4 mt-3 flex-wrap">
-          <a href="${a.url}" target="_blank" rel="noopener" class="ca-btn">${a.cta || "Find out more"}</a>
-          ${a.more_url ? `<a href="${a.more_url}" target="_blank" rel="noopener" class="text-xs underline" style="color:var(--ink-muted);">Read the background</a>` : ""}
+          <a href="${a.url}" target="_blank" rel="noopener" class="ca-btn">${tc(a.cta) || t("Find out more")}</a>
+          ${a.more_url ? `<a href="${a.more_url}" target="_blank" rel="noopener" class="text-xs underline" style="color:var(--ink-muted);">${t("Read the background")}</a>` : ""}
         </div>
       </article>`).join("");
 
@@ -1203,10 +1333,10 @@ function render() {
     ? SPECIAL_EVENTS.filter(ev => ev.date && WEEK_ISO_SET.has(ev.date) && eventPassesFilters(ev)).length
     : filtered.length;
   document.getElementById("dealCount").textContent = headlineCount;
-  document.getElementById("dealCountLabel").textContent = viewMode === "events" ? "events" : "deals";
+  document.getElementById("dealCountLabel").textContent = viewMode === "events" ? t("events") : t("deals");
 
   if (selectedSuburbs.size === 0) {
-    view.innerHTML = `<div class="text-center py-16" style="color:var(--ink-muted);">Select at least one suburb to see deals.</div>`;
+    view.innerHTML = `<div class="text-center py-16" style="color:var(--ink-muted);">${t("Select at least one suburb to see deals.")}</div>`;
     renderUpcoming(filtered);
     return;
   }
@@ -1236,21 +1366,21 @@ function render() {
       <section class="day-section ${isToday ? "today" : ""} rounded-lg mb-4 overflow-hidden"
                style="${isToday ? "" : "background:transparent;"}">
         <div class="flex items-baseline gap-3 px-4 pt-4 pb-2">
-          <h2 class="text-lg font-semibold">${day}</h2>
+          <h2 class="text-lg font-semibold">${t(day)}</h2>
           ${isToday ? `<span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
-                            style="background:var(--today-border);color:#6b4e00;">Today</span>` : ""}
+                            style="background:var(--today-border);color:#6b4e00;">${t("Today")}</span>` : ""}
           <span class="text-xs ml-auto" style="color:var(--ink-muted);">
-            ${totalItems} ${viewMode === "events" ? "event" : "deal"}${totalItems === 1 ? "" : "s"}
+            ${IS_ZH ? t(viewMode === "events" ? "{n} events" : "{n} deals", { n: totalItems }) : `${totalItems} ${viewMode === "events" ? "event" : "deal"}${totalItems === 1 ? "" : "s"}`}
           </span>
         </div>
         <div class="px-4 pb-4 space-y-3">
           ${totalItems === 0
-            ? `<div class="text-sm italic py-3" style="color:var(--ink-muted);">Nothing on ${day} matching your filters.</div>`
+            ? `<div class="text-sm italic py-3" style="color:var(--ink-muted);">${IS_ZH ? t("Nothing on {day} matching your filters.", { day: t(day) }) : `Nothing on ${day} matching your filters.`}</div>`
             : (() => {
                 const activeSuburbs = SUBURB_ORDER.filter(s => selectedSuburbs.has(s));
                 let cards;
                 if (activeSuburbs.length > 1) {
-                  const subLabel = s => `<div class="text-xs font-semibold uppercase tracking-wider pt-1 pb-0.5" style="color:var(--ink-muted);">${s}</div>`;
+                  const subLabel = s => `<div class="text-xs font-semibold uppercase tracking-wider pt-1 pb-0.5" style="color:var(--ink-muted);">${t(s)}</div>`;
                   const splitDeals = (deals, events) => {
                     const food = deals.filter(d => d.category === 'food');
                     const rest = deals.filter(d => d.category !== 'food');
@@ -1285,30 +1415,30 @@ function renderVenueProfile(name) {
   const v = VENUES_MAP[name] || {};
   const deals = DEALS_BY_VENUE[name] || [];
   const rating = v.google_rating ? `<span style="color:#b45309;font-weight:600;">&#9733; ${v.google_rating}</span>` : "";
-  const meta = [v.category_hint, v.suburb, rating].filter(Boolean).join(" &middot; ");
+  const meta = [v.category_hint && t(v.category_hint), v.suburb && t(v.suburb), rating].filter(Boolean).join(" &middot; ");
   const act = [];
-  if (v.google_maps_url) act.push(`<a class="vp-btn" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; Map &amp; directions</a>`);
-  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">Website</a>`);
+  if (v.google_maps_url) act.push(`<a class="vp-btn" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; ${t("Map &amp; directions")}</a>`);
+  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">${t("Website")}</a>`);
   if (v.facebook)  act.push(`<a class="vp-btn" href="${v.facebook}" target="_blank" rel="noopener">Facebook</a>`);
   if (v.instagram) act.push(`<a class="vp-btn" href="${v.instagram}" target="_blank" rel="noopener">Instagram</a>`);
-  const googleBit = v.google_rating ? `<span class="vr-google" title="Google rating">Google &#9733; ${v.google_rating}</span>` : "";
+  const googleBit = v.google_rating ? `<span class="vr-google" title="${t("Google rating")}">Google &#9733; ${v.google_rating}</span>` : "";
   const seen = new Set();
   const distinct = deals.filter(d => { const s = dealSlug(d); if (seen.has(s)) return false; seen.add(s); return true; });
   const dealsHtml = distinct.length ? distinct.map(d => {
     const s = dealSlug(d);
     const daySet = (DEAL_SLUGS[s] && DEAL_SLUGS[s].days) || new Set();
-    const when = daySet.size ? formatDayRange(daySet) : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : 'Every day');
-    const time = d.start && d.end ? `${formatTime(d.start)}–${formatTime(d.end)}` : (d.start ? 'from ' + formatTime(d.start) : '');
-    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${CAT_LABELS[d.category] || d.category}</span><span class="vp-when">${when}${time ? ' · ' + time : ''}</span></div><h4 class="vp-deal-title">${d.title}</h4>${d.desc ? `<p class="vp-deal-desc">${d.desc}</p>` : ''}<span class="vp-deal-cta">&#9733; Tap to rate &amp; review this deal &rarr;</span></div>`;
-  }).join('') : `<p class="sd-hint" style="margin-top:6px;">No recurring deals recorded here yet.</p>`;
+    const when = daySet.size ? formatDayRange(daySet) : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : t('Every day'));
+    const time = d.start && d.end ? `${formatTime(d.start)}–${formatTime(d.end)}` : (d.start ? (IS_ZH ? t("from {time}", { time: formatTime(d.start) }) : 'from ' + formatTime(d.start)) : '');
+    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catLabel(d.category)}</span><span class="vp-when">${when}${time ? ' · ' + time : ''}</span></div><h4 class="vp-deal-title">${tc(d.title)}</h4>${d.desc ? `<p class="vp-deal-desc">${tc(d.desc)}</p>` : ''}<span class="vp-deal-cta">&#9733; ${t("Tap to rate &amp; review this deal")} &rarr;</span></div>`;
+  }).join('') : `<p class="sd-hint" style="margin-top:6px;">${t("No recurring deals recorded here yet.")}</p>`;
   return `
-    <h2 class="vp-name">${name}${v.is_chain ? ` <span class="vp-chip">Chain</span>` : ""}</h2>
+    <h2 class="vp-name">${name}${v.is_chain ? ` <span class="vp-chip">${t("Chain")}</span>` : ""}</h2>
     <p class="vp-meta">${meta}</p>
     ${v.address ? `<p class="vp-addr">&#128205; ${v.address}</p>` : ""}
     ${act.length ? `<div class="vp-actions">${act.join("")}</div>` : ""}
     ${googleBit ? `<div class="vp-actions">${googleBit}</div>` : ""}
-    <div class="vp-section-title">What's on here</div>
-    ${distinct.length ? `<p class="sd-hint" style="margin-bottom:10px;">Ratings &amp; reviews are now per-deal — tap any deal to rate it or leave a comment.</p>` : ""}
+    <div class="vp-section-title">${t("What's on here")}</div>
+    ${distinct.length ? `<p class="sd-hint" style="margin-bottom:10px;">${t("Ratings &amp; reviews are now per-deal — tap any deal to rate it or leave a comment.")}</p>` : ""}
     ${dealsHtml}`;
 }
 
@@ -1317,26 +1447,26 @@ function renderVenueProfile(name) {
 // own slug is the ratings/comments key, so each deal accrues its own reviews.
 function renderDealDetail(slug) {
   const entry = DEAL_SLUGS[slug];
-  if (!entry) return `<p class="sd-hint">Sorry — that deal could not be found.</p>`;
+  if (!entry) return `<p class="sd-hint">${t("Sorry — that deal could not be found.")}</p>`;
   const d = entry.rep;
   const v = VENUES_MAP[d.venue] || {};
-  const catLabel = CAT_LABELS[d.category] || d.category;
-  const t = d.type || "weekly";
+  const catText = catLabel(d.category);
+  const typ = d.type || "weekly";
 
   let when;
-  if (t === "one-off")     when = d.date ? formatEventDate(d.date) : "One-off";
-  else if (t === "annual") when = "Annual";
-  else                     when = entry.days.size ? formatDayRange(entry.days) : "Every day";
+  if (typ === "one-off")     when = d.date ? formatEventDate(d.date) : t("One-off");
+  else if (typ === "annual") when = t("Annual");
+  else                       when = entry.days.size ? formatDayRange(entry.days) : t("Every day");
   const time = d.start && d.end ? `${formatTime(d.start)}–${formatTime(d.end)}`
-             : d.start ? `from ${formatTime(d.start)}` : "";
+             : d.start ? t("from {time}", { time: formatTime(d.start) }) : "";
   const isMedium = d.confidence && d.confidence !== "high";
-  const conf = isMedium ? `<p style="font-size:12px;color:#d97706;margin-top:8px;">&#9432; Unverified — confirm with the venue before visiting.</p>` : "";
+  const conf = isMedium ? `<p style="font-size:12px;color:#d97706;margin-top:8px;">&#9432; ${t("Unverified — confirm with the venue before visiting.")}</p>` : "";
 
   const venueSlug = v._slug || slugify(d.venue);
-  const vRating = v.google_rating ? `<span class="vr-google" title="Google rating">Google &#9733; ${v.google_rating}</span>` : "";
+  const vRating = v.google_rating ? `<span class="vr-google" title="${t("Google rating")}">Google &#9733; ${v.google_rating}</span>` : "";
 
   const act = [];
-  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">Website</a>`);
+  if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">${t("Website")}</a>`);
   if (v.facebook)  act.push(`<a class="vp-btn" href="${v.facebook}" target="_blank" rel="noopener">Facebook</a>`);
   if (v.instagram) act.push(`<a class="vp-btn" href="${v.instagram}" target="_blank" rel="noopener">Instagram</a>`);
 
@@ -1345,62 +1475,62 @@ function renderDealDetail(slug) {
   const othersHtml = others.map(od => {
     const s = dealSlug(od);
     const daySet = (DEAL_SLUGS[s] && DEAL_SLUGS[s].days) || new Set();
-    const ow = daySet.size ? formatDayRange(daySet) : (od.type === 'one-off' && od.date ? formatEventDate(od.date) : 'Every day');
-    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${od.category} px-2 py-0.5 rounded">${CAT_LABELS[od.category] || od.category}</span><span class="vp-when">${ow}</span></div><h4 class="vp-deal-title">${od.title}</h4><span class="vp-deal-cta">&#9733; Tap to rate &amp; review &rarr;</span></div>`;
+    const ow = daySet.size ? formatDayRange(daySet) : (od.type === 'one-off' && od.date ? formatEventDate(od.date) : t('Every day'));
+    return `<div class="vp-deal tappable" data-deal-open="${s}"><div class="vp-deal-head"><span class="cat-badge cat-${od.category} px-2 py-0.5 rounded">${catLabel(od.category)}</span><span class="vp-when">${ow}</span></div><h4 class="vp-deal-title">${tc(od.title)}</h4><span class="vp-deal-cta">&#9733; ${t("Tap to rate &amp; review")} &rarr;</span></div>`;
   }).join("");
 
   return `
-    <p style="margin-bottom:4px;"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catLabel}</span></p>
-    <h2 class="vp-name">${d.title}</h2>
-    <p class="vp-meta"><a class="wd-venue-link" href="/venue/${venueSlug}.html" data-venue-open="${venueSlug}">${d.venue}</a> &middot; ${d.suburb}</p>
+    <p style="margin-bottom:4px;"><span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catText}</span></p>
+    <h2 class="vp-name">${tc(d.title)}</h2>
+    <p class="vp-meta"><a class="wd-venue-link" href="/venue/${venueSlug}.html" data-venue-open="${venueSlug}">${d.venue}</a> &middot; ${t(d.suburb)}</p>
     <p class="vp-when" style="margin-top:10px;">${when}${time ? " &middot; " + time : ""}</p>
     ${conf}
-    <div class="vp-actions"><button type="button" class="wd-plan-add wd-plan-add-detail" data-plan-add="${slug}" data-plan-label-on="&#10003; In your plan" data-plan-label-off="&#43; Add to plan" aria-label="Add this deal to your plan">&#43; Add to plan</button></div>
-    ${d.desc ? `<p class="vp-deal-desc" style="font-size:14px;margin-top:8px;">${d.desc}</p>` : ""}
+    <div class="vp-actions"><button type="button" class="wd-plan-add wd-plan-add-detail" data-plan-add="${slug}" data-plan-label-on="&#10003; ${t("In your plan")}" data-plan-label-off="&#43; ${t("Add to plan")}" aria-label="${t("Add this deal to your plan")}">&#43; ${t("Add to plan")}</button></div>
+    ${d.desc ? `<p class="vp-deal-desc" style="font-size:14px;margin-top:8px;">${tc(d.desc)}</p>` : ""}
     <div class="vp-actions">
-      ${v.google_maps_url ? `<a class="vp-btn primary" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; Open in Google Maps</a>` : ""}
-      ${d.source_url ? `<a class="vp-btn" href="${d.source_url}" target="_blank" rel="noopener">Source</a>` : ""}
+      ${v.google_maps_url ? `<a class="vp-btn primary" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; ${t("Open in Google Maps")}</a>` : ""}
+      ${d.source_url ? `<a class="vp-btn" href="${d.source_url}" target="_blank" rel="noopener">${t("Source")}</a>` : ""}
     </div>
 
-    <div class="vp-section-title">Rate this deal</div>
+    <div class="vp-section-title">${t("Rate this deal")}</div>
     <div class="vr" data-vr-slug="${slug}">
-      <div class="vr-stars" role="radiogroup" aria-label="Rate this deal out of 5">
-        ${[1,2,3,4,5].map(i => `<button type="button" class="vr-star" data-star="${i}" aria-label="${i} star${i>1?'s':''}">&#9733;</button>`).join("")}
+      <div class="vr-stars" role="radiogroup" aria-label="${t("Rate this deal out of 5")}">
+        ${[1,2,3,4,5].map(i => `<button type="button" class="vr-star" data-star="${i}" aria-label="${IS_ZH ? t("{n} stars", { n: i }) : `${i} star${i>1?'s':''}`}">&#9733;</button>`).join("")}
       </div>
-      <div class="vr-summary" data-vr-summary>Loading…</div>
+      <div class="vr-summary" data-vr-summary>${t("Loading…")}</div>
     </div>
 
-    <div class="vp-section-title">Comments on this deal</div>
+    <div class="vp-section-title">${t("Comments on this deal")}</div>
     <div class="vc" data-vc-slug="${slug}">
-      <div class="vc-list" data-vc-list><p class="sd-hint">Loading comments…</p></div>
+      <div class="vc-list" data-vc-list><p class="sd-hint">${t("Loading comments…")}</p></div>
       <form class="vc-form" data-vc-form>
         <input type="text" class="vc-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <textarea class="vc-input" data-vc-input maxlength="1000" rows="2" placeholder="Tried this deal? Leave a comment — no account needed"></textarea>
+        <textarea class="vc-input" data-vc-input maxlength="1000" rows="2" placeholder="${t("Tried this deal? Leave a comment — no account needed")}"></textarea>
         <div class="vc-row">
-          <span class="vc-note" data-vc-note>Posts instantly &middot; be kind</span>
-          <button type="submit" class="vp-btn primary vc-submit">Post</button>
+          <span class="vc-note" data-vc-note>${t("Posts instantly &middot; be kind")}</span>
+          <button type="submit" class="vp-btn primary vc-submit">${t("Post")}</button>
         </div>
       </form>
     </div>
 
-    <div class="vp-section-title">About ${d.venue}</div>
-    <p class="vp-meta">${[v.category_hint, v.suburb || d.suburb].filter(Boolean).join(" &middot; ")}</p>
+    <div class="vp-section-title">${t("About {venue}", { venue: d.venue })}</div>
+    <p class="vp-meta">${[v.category_hint && t(v.category_hint), t(v.suburb || d.suburb)].filter(Boolean).join(" &middot; ")}</p>
     ${v.address ? `<p class="vp-addr">&#128205; ${v.address}</p>` : ""}
     ${vRating ? `<div class="vp-actions">${vRating}</div>` : ""}
     ${act.length ? `<div class="vp-actions">${act.join("")}</div>` : ""}
-    ${othersHtml ? `<p class="sd-hint" style="margin-top:16px;">Other deals here — tap to rate:</p>${othersHtml}` : ""}`;
+    ${othersHtml ? `<p class="sd-hint" style="margin-top:16px;">${t("Other deals here — tap to rate:")}</p>${othersHtml}` : ""}`;
 }
 
 function renderCard(d) {
   const timeStr = d.start && d.end ? `${formatTime(d.start)} – ${formatTime(d.end)}`
-                : d.start          ? `from ${formatTime(d.start)}`
+                : d.start          ? t("from {time}", { time: formatTime(d.start) })
                 : "";
-  const catLabel  = CAT_LABELS[d.category] || d.category;
+  const catText   = catLabel(d.category);
   const sourceUrl = d.source_url || "#";
   const isMedium  = d.confidence && d.confidence !== "high";
   const confTip   = isMedium
-    ? `Unverified — confirm with venue before visiting`
-    : `Verified — confirmed from venue's own channel`;
+    ? t(`Unverified — confirm with venue before visiting`)
+    : t(`Verified — confirmed from venue's own channel`);
   const confIcon  = `<span class="conf-tip text-xs select-none"
     style="color:${isMedium ? '#d97706' : '#c0c8d4'};"
     data-tip="${confTip}">ⓘ</span>`;
@@ -1424,63 +1554,63 @@ function renderCard(d) {
       <div class="flex-1 min-w-0">
         <div class="flex items-start gap-2 mb-1">
           <div class="flex items-center gap-2 flex-wrap flex-1 min-w-0">
-            <span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catLabel}</span>
-            ${d.seniors ? `<span class="cat-badge px-2 py-0.5 rounded" style="background:var(--accent-soft, #e0e7ff);color:var(--accent, #4338ca);">Seniors</span>` : ""}
-            <span class="text-xs" style="color:var(--ink-muted);">${venueName} &middot; ${d.suburb} ${ratingBadge}</span>
+            <span class="cat-badge cat-${d.category} px-2 py-0.5 rounded">${catText}</span>
+            ${d.seniors ? `<span class="cat-badge px-2 py-0.5 rounded" style="background:var(--accent-soft, #e0e7ff);color:var(--accent, #4338ca);">${t("Seniors")}</span>` : ""}
+            <span class="text-xs" style="color:var(--ink-muted);">${venueName} &middot; ${t(d.suburb)} ${ratingBadge}</span>
           </div>
           ${confIcon}
         </div>
-        <h3 class="font-semibold text-[15px] leading-snug"><button type="button" class="dd-title-btn" data-deal-open="${dealSlug(d)}">${d.title}</button></h3>
-        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${d.desc}</p>
+        <h3 class="font-semibold text-[15px] leading-snug"><button type="button" class="dd-title-btn" data-deal-open="${dealSlug(d)}">${tc(d.title)}</button></h3>
+        <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${tc(d.desc)}</p>
         <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
-          <button type="button" class="wd-deal-rate" data-deal-open="${dealSlug(d)}" aria-label="Rate and review this deal">&#9733; Rate &amp; review</button>
-          <button type="button" class="wd-plan-add" data-plan-add="${dealSlug(d)}" data-plan-label-on="&#10003; In plan" data-plan-label-off="&#43; Plan" aria-label="Add this deal to your plan">&#43; Plan</button>
+          <button type="button" class="wd-deal-rate" data-deal-open="${dealSlug(d)}" aria-label="${t("Rate and review this deal")}">&#9733; ${t("Rate &amp; review")}</button>
+          <button type="button" class="wd-plan-add" data-plan-add="${dealSlug(d)}" data-plan-label-on="&#10003; ${t("In plan")}" data-plan-label-off="&#43; ${t("Plan")}" aria-label="${t("Add this deal to your plan")}">&#43; ${t("Plan")}</button>
           ${dateTag}
           ${timeStr ? `<span>&#128336; ${timeStr}</span>` : ""}
-          ${d.verified_date ? `<span>&middot; verified ${d.verified_date}</span>` : ""}
+          ${d.verified_date ? `<span>&middot; ${t("verified {date}", { date: d.verified_date })}</span>` : ""}
           <a href="${sourceUrl}" target="_blank" rel="noopener"
-             class="ml-auto underline" style="color:var(--accent);">source</a>
+             class="ml-auto underline" style="color:var(--accent);">${t("source")}</a>
         </div>
       </div>
     </article>`;
 }
 
 function sportBadge(ev) {
-  if (ev.world_cup) return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">&#127942; World Cup</span>`;
-  if (ev.sport === 'Rugby Union') return `<span class="cat-badge cat-sport-rugby px-2 py-0.5 rounded">Rugby Union</span>`;
-  if (ev.sport === 'Football')   return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">Football</span>`;
-  if (ev.genre) return `<span class="cat-badge cat-genre-music px-2 py-0.5 rounded">&#9835; ${ev.genre}</span>`;
-  return `<span class="cat-badge cat-event px-2 py-0.5 rounded">Event</span>`;
+  if (ev.world_cup) return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">&#127942; ${t("World Cup")}</span>`;
+  if (ev.sport === 'Rugby Union') return `<span class="cat-badge cat-sport-rugby px-2 py-0.5 rounded">${t("Rugby Union")}</span>`;
+  if (ev.sport === 'Football')   return `<span class="cat-badge cat-sport-football px-2 py-0.5 rounded">${t("Football")}</span>`;
+  if (ev.genre) return `<span class="cat-badge cat-genre-music px-2 py-0.5 rounded">&#9835; ${tc(ev.genre)}</span>`;
+  return `<span class="cat-badge cat-event px-2 py-0.5 rounded">${t("Event")}</span>`;
 }
 
 function renderEventCard(ev) {
-  const dateStr = ev.date ? formatEventDate(ev.date) : "Recurring / seasonal";
-  const timeStr = ev.start ? `&#128336; from ${formatTime(ev.start)}` : "";
+  const dateStr = ev.date ? formatEventDate(ev.date) : t("Recurring / seasonal");
+  const timeStr = ev.start ? `&#128336; ${t("from {time}", { time: formatTime(ev.start) })}` : "";
   const confBadge = ev.confidence && ev.confidence !== 'high'
-    ? `<span class="text-xs" style="color:#d97706;">&#9432; Unverified</span>` : "";
+    ? `<span class="text-xs" style="color:#d97706;">&#9432; ${t("Unverified")}</span>` : "";
   const venueLabel = ev.venues && ev.venues.length > 1
-    ? `${ev.venues.length} venues: ${ev.venues.join(', ')}`
+    ? t("{n} venues: {list}", { n: ev.venues.length, list: ev.venues.join(', ') })
     : ev.venue;
   return `
     <article class="deal-card rounded-lg p-3 border mb-2 ${ev.featured ? "featured" : ""}" style="background:var(--card);border-color:var(--card-edge);">
       <div class="flex items-center gap-2 flex-wrap mb-1">
-        ${ev.featured ? `<span class="featured-flag">${ev.featured_label || "&#127942; Featured"}</span>` : ""}
+        ${ev.featured ? `<span class="featured-flag">${tc(ev.featured_label) || "&#127942; " + t("Featured")}</span>` : ""}
         ${sportBadge(ev)}
-        <span class="text-xs" style="color:var(--ink-muted);">${venueLabel} &middot; ${ev.suburb}</span>
+        <span class="text-xs" style="color:var(--ink-muted);">${venueLabel} &middot; ${t(ev.suburb)}</span>
         ${confBadge}
       </div>
-      <h4 class="font-semibold ${ev.featured ? "text-[17px]" : "text-[15px]"} leading-snug">${ev.title}</h4>
-      <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${ev.desc}</p>
+      <h4 class="font-semibold ${ev.featured ? "text-[17px]" : "text-[15px]"} leading-snug">${tc(ev.title)}</h4>
+      <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${tc(ev.desc)}</p>
       <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
         <span>&#128197; ${dateStr}</span>
         ${timeStr ? `<span>${timeStr}</span>` : ""}
         ${ev.teamsheet_url
           ? `<a href="${ev.teamsheet_url}" target="_blank" rel="noopener"
-                class="ml-auto underline font-semibold" style="color:#c2185b;">&#128203; Team Sheets</a>`
+                class="ml-auto underline font-semibold" style="color:#c2185b;">&#128203; ${t("Team Sheets")}</a>`
           : ""}
         ${ev.source_url
           ? `<a href="${ev.source_url}" target="_blank" rel="noopener"
-                class="${ev.teamsheet_url ? "" : "ml-auto"} underline" style="color:var(--accent);">source</a>`
+                class="${ev.teamsheet_url ? "" : "ml-auto"} underline" style="color:var(--accent);">${t("source")}</a>`
           : ""}
       </div>
     </article>`;
@@ -1524,6 +1654,7 @@ function renderUpcoming(upcomingDeals) {
 function formatTime(t) {
   if (!t) return "";
   const [h, m] = t.split(":").map(Number);
+  if (IS_ZH) return `${h}:${String(m || 0).padStart(2, "0")}`;   // 24-hour clock reads best in Chinese
   const period = h >= 12 ? "pm" : "am";
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return m === 0 ? `${h12}${period}` : `${h12}:${String(m).padStart(2,"0")}${period}`;
@@ -1534,6 +1665,7 @@ function formatEventDate(iso) {
   const d = new Date(iso + "T00:00:00");
   // Include the weekday (e.g. "Fri, 25 Jul 2026") so a scheduled event reads at a glance the
   // same way the weekly deals do — you can see which day it lands on.
+  if (IS_ZH) return isNaN(d) ? iso : d.toLocaleDateString("zh-CN", { year:"numeric", month:"long", day:"numeric", weekday:"short" });
   return isNaN(d) ? iso : d.toLocaleDateString("en-NZ", { weekday:"short", day:"numeric", month:"short", year:"numeric" });
 }
 
@@ -1640,7 +1772,7 @@ function setSeniorsOnly(on) {
   document.getElementById("seniorsToggle").classList.toggle("active", on);
   const quick = document.getElementById("seniorsQuick");
   quick.classList.toggle("active", on);
-  quick.textContent = on ? "Showing senior discounts" : "Show senior discounts only";
+  quick.textContent = on ? t("Showing senior discounts") : t("Show senior discounts only");
   document.getElementById("seniorsQuickClear").style.display = on ? "inline-flex" : "none";
   render();
 }
@@ -1749,8 +1881,8 @@ document.getElementById("contactBtn").addEventListener("click", function() {
     rows.classList.toggle("collapsed", !open);
     toggle.classList.toggle("open", open);
     toggle.innerHTML = open
-      ? 'Filters <span aria-hidden="true">&#9652;</span>'
-      : 'More filters <span aria-hidden="true">&#9662;</span>';
+      ? t('Filters') + ' <span aria-hidden="true">&#9652;</span>'
+      : t('More filters') + ' <span aria-hidden="true">&#9662;</span>';
   }
   toggle.addEventListener("click", () => setOpen(rows.classList.contains("collapsed")));
   const closeBtn = document.getElementById("filterCloseBtn");
@@ -1766,6 +1898,64 @@ document.getElementById("contactBtn").addEventListener("click", function() {
   window.addEventListener("resize", updateScrollPadding);
   setTimeout(updateScrollPadding, 100);
 })();
+
+// ---------- CHINESE MODE: static page text ----------
+// The fixed HTML (header, filters, footer, map bar, plan panel) is translated once at boot
+// by matching each text node against i18n/zh-ui.json. Leading/trailing emoji, arrows and
+// separators are kept and only the words in between are looked up. Containers that hold
+// rendered data are skipped; those are translated by render() itself via t() and tc().
+const I18N_SKIP = "#weekView, #upcomingList, #venueProfileBody, #whatsNewList, #communityList, #mapCanvas, .wd-plan-list, [data-no-i18n], script, style, noscript";
+function zhTextLookup(raw) {
+  const has = k => Object.prototype.hasOwnProperty.call(ZH_UI, k);
+  const core = String(raw).replace(/\s+/g, " ").trim();
+  if (!core) return null;
+  const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+  if (has(core)) return lead + ZH_UI[core] + trail;
+  const m = core.match(/^([\s\p{Extended_Pictographic}\p{So}\u00b7\u00d7\ufe0f\u200d|]*)(.*?)([\s\p{Extended_Pictographic}\p{So}\u00b7\u00d7\ufe0f|…]*)$/su);
+  if (m && m[2] && has(m[2])) return lead + m[1] + ZH_UI[m[2]] + m[3] + trail;
+  return null;
+}
+function zhBanner() {
+  // "229 deals across 52 venues · Devonport, Belmont, ... & Milford · Updated September 2026"
+  // is edited by hand on every refresh, so it is parsed rather than looked up whole.
+  const bn = document.getElementById("infoBanner");
+  if (!bn) return;
+  const m = bn.textContent.replace(/\s+/g, " ").trim().match(/^(\d+) deals across (\d+) venues · (.+?) · Updated ([A-Za-z]+) (\d{4})$/);
+  if (!m) return;
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const areas = m[3].split(/\s*,\s*|\s*&\s*/).filter(Boolean).map(a => t(a));
+  const areaText = areas.length > 1 ? areas.slice(0, -1).join("、") + t("and") + areas[areas.length - 1] : areas.join("");
+  const mon = months.indexOf(m[4]) + 1;
+  bn.textContent = [t("{venues} venues, {deals} deals", { venues: m[2], deals: m[1] }), areaText,
+                    mon ? t("Updated {year}-{month}", { year: m[5], month: mon }) : m[4] + " " + m[5]].join(" · ");
+}
+function applyStaticZh() {
+  if (!IS_ZH) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (n.parentElement && n.parentElement.closest(I18N_SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => { const z = zhTextLookup(n.nodeValue); if (z != null) n.nodeValue = z; });
+  document.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el => {
+    if (el.closest(I18N_SKIP)) return;
+    ["placeholder", "title", "aria-label"].forEach(a => {
+      const v = el.getAttribute(a);
+      const z = v ? zhTextLookup(v) : null;
+      if (z != null) el.setAttribute(a, z);
+    });
+  });
+  zhBanner();
+  if (ZH_UI["page.title"]) document.title = ZH_UI["page.title"];
+  const md = document.querySelector('meta[name="description"]');
+  if (md && ZH_UI["page.description"]) md.setAttribute("content", ZH_UI["page.description"]);
+}
+document.querySelectorAll("[data-lang-set]").forEach(b => {
+  const on = b.dataset.langSet === LANG;
+  b.classList.toggle("active", on);
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.addEventListener("click", () => setLang(b.dataset.langSet));
+});
 
 // ---------- BOOT ----------
 render(); // renders empty state instantly
@@ -1788,7 +1978,9 @@ loadData().then(() => {
     const t = d.type || 'weekly';
     if (t === 'weekly' && !d.day) DAILY_DEAL_KEYS.add(d.venue + '||' + d.title);
   });
+  if (IS_ZH) applyStaticZh();
   render();
+  if (IS_ZH) document.documentElement.classList.remove("i18n-loading");
   document.dispatchEvent(new Event('venuedata-ready')); // lets a #venue/<slug> deep-link open on load
 }); // re-renders once data is loaded
 </script>
@@ -1900,14 +2092,16 @@ loadData().then(() => {
   }
   function timeAgo(iso){
     var s = Math.floor((Date.now() - new Date(iso).getTime())/1000);
-    if (s < 60) return 'just now';
-    var m = Math.floor(s/60); if (m < 60) return m + 'm ago';
-    var h = Math.floor(m/60); if (h < 24) return h + 'h ago';
-    var d = Math.floor(h/24); if (d < 7) return d + 'd ago';
-    return new Date(iso).toLocaleDateString('en-NZ', { day:'numeric', month:'short' });
+    if (s < 60) return t('just now');
+    var m = Math.floor(s/60); if (m < 60) return IS_ZH ? t('{n} min ago', { n: m }) : m + 'm ago';
+    var h = Math.floor(m/60); if (h < 24) return IS_ZH ? t('{n} hr ago', { n: h }) : h + 'h ago';
+    var d = Math.floor(h/24); if (d < 7) return IS_ZH ? t('{n} days ago', { n: d }) : d + 'd ago';
+    return new Date(iso).toLocaleDateString(IS_ZH ? 'zh-CN' : 'en-NZ', { day:'numeric', month:'short' });
   }
   function paintStars(wrap, value){ wrap.querySelectorAll('.vr-star').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.star) <= value); }); }
-  function summaryText(avg, count){ return !count ? 'No ratings yet — tap a star to be the first' : '<b>' + avg.toFixed(1) + '</b> &#9733; (' + count + ' rating' + (count === 1 ? '' : 's') + ')'; }
+  function summaryText(avg, count){
+    if (IS_ZH) return !count ? t('No ratings yet — tap a star to be the first') : '<b>' + avg.toFixed(1) + '</b> &#9733;（' + t('{n} ratings', { n: count }) + '）';
+    return !count ? 'No ratings yet — tap a star to be the first' : '<b>' + avg.toFixed(1) + '</b> &#9733; (' + count + ' rating' + (count === 1 ? '' : 's') + ')'; }
   function hydrateRating(wrap){
     var slug = wrap.dataset.vrSlug;
     var summary = wrap.querySelector('[data-vr-summary]');
@@ -1922,12 +2116,12 @@ loadData().then(() => {
       star.addEventListener('mouseenter', function(){ paintStars(wrap, Number(star.dataset.star)); });
       star.addEventListener('click', function(){
         var val = Number(star.dataset.star);
-        paintStars(wrap, val); summary.textContent = 'Saving…'; localStorage.setItem('wd_vote_' + slug, String(val));
+        paintStars(wrap, val); summary.textContent = t('Saving…'); localStorage.setItem('wd_vote_' + slug, String(val));
         fetch('/.netlify/functions/rate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ venue_slug: slug, stars: val, device_id: deviceId() }) })
           .then(function(r){ return r.json(); }).then(function(res){
-            if (res && res.ok) { summary.innerHTML = summaryText(res.avg, res.count) + ' &middot; <span class="vr-yours">you: ' + val + '&#9733;</span>'; }
-            else { summary.innerHTML = 'Could not save — try again'; }
-          }).catch(function(){ summary.innerHTML = 'Could not save — try again'; });
+            if (res && res.ok) { summary.innerHTML = summaryText(res.avg, res.count) + ' &middot; <span class="vr-yours">' + t('you:') + ' ' + val + '&#9733;</span>'; }
+            else { summary.innerHTML = t('Could not save — try again'); }
+          }).catch(function(){ summary.innerHTML = t('Could not save — try again'); });
       });
     });
     wrap.querySelector('.vr-stars').addEventListener('mouseleave', function(){ paintStars(wrap, mine || Math.round(state.avg)); });
@@ -1940,20 +2134,20 @@ loadData().then(() => {
     var input = wrap.querySelector('[data-vc-input]');
     var note = wrap.querySelector('[data-vc-note]');
     sbGet('comments?venue_slug=eq.' + encodeURIComponent(slug) + '&select=body,created_at&order=created_at.desc&limit=100').then(function(rows){
-      if (!rows || !rows.length) { list.innerHTML = '<p class="sd-hint">No comments yet. Say something!</p>'; return; }
+      if (!rows || !rows.length) { list.innerHTML = '<p class="sd-hint">' + t('No comments yet. Say something!') + '</p>'; return; }
       list.innerHTML = rows.map(commentHtml).join('');
     });
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var b = (input.value || '').trim(); if (!b) return;
       var hp = form.querySelector('.vc-hp').value; var btn = form.querySelector('.vc-submit');
-      btn.disabled = true; note.textContent = 'Posting…';
+      btn.disabled = true; note.textContent = t('Posting…');
       fetch('/.netlify/functions/comment', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ venue_slug: slug, body: b, hp: hp }) })
         .then(function(r){ return r.json(); }).then(function(res){
           btn.disabled = false;
-          if (res && res.ok && res.comment) { if (list.querySelector('.sd-hint')) list.innerHTML = ''; list.insertAdjacentHTML('afterbegin', commentHtml(res.comment)); input.value = ''; note.textContent = 'Posted — thanks!'; }
-          else { note.textContent = (res && res.error) ? res.error : 'Could not post — try again'; }
-        }).catch(function(){ btn.disabled = false; note.textContent = 'Could not post — try again'; });
+          if (res && res.ok && res.comment) { if (list.querySelector('.sd-hint')) list.innerHTML = ''; list.insertAdjacentHTML('afterbegin', commentHtml(res.comment)); input.value = ''; note.textContent = t('Posted — thanks!'); }
+          else { note.textContent = (res && res.error) ? res.error : t('Could not post — try again'); }
+        }).catch(function(){ btn.disabled = false; note.textContent = t('Could not post — try again'); });
     });
   }
   window.hydrateVenueSocial = function(container){
@@ -1979,8 +2173,8 @@ loadData().then(() => {
   function ensureLeaflet(){ if (window.L && window.L.markerClusterGroup) return Promise.resolve();
     return Promise.all([loadCss(CDN.lcss), loadCss(CDN.mcss1), loadCss(CDN.mcss2)]).then(function(){ return loadJs(CDN.ljs); }).then(function(){ return loadJs(CDN.mjs); }); }
   function buildDaySelect(){
-    var opts = ['<option value="all">Every day</option>'];
-    DAYS.forEach(function(d){ opts.push('<option value="'+d+'">'+d+'</option>'); });
+    var opts = ['<option value="all">' + t('Every day') + '</option>'];
+    DAYS.forEach(function(d){ opts.push('<option value="'+d+'">'+t(d)+'</option>'); });
     daySel.innerHTML = opts.join('');
     daySel.value = new Date().toLocaleDateString('en-NZ', { weekday:'long' });
   }
@@ -1992,9 +2186,9 @@ loadData().then(() => {
     var shown = deals.filter(function(d){ var s = dealSlug(d); if (_seenDeal[s]) return false; _seenDeal[s] = true; return true; }).slice(0,4);
     // Each deal gets its OWN add button so you pick the one you want, instead of a single
     // button that dumped every one of the venue's deals into the plan at once.
-    var items = shown.map(function(d){ var t = (d.start && d.end) ? formatTime(d.start)+'–'+formatTime(d.end) : (d.start ? 'from '+formatTime(d.start) : ''); return '<div class="map-popup-deal"><span class="map-popup-when">'+(d.day || 'Deal')+(t ? ' · '+t : '')+'</span><br>'+(d.title || '')+'<button type="button" class="map-popup-add-one" data-plan-add="'+dealSlug(d)+'" data-plan-label-on="&#10003; In plan" data-plan-label-off="&#43; Plan">&#43; Plan</button></div>'; }).join('');
+    var items = shown.map(function(d){ var tm = (d.start && d.end) ? formatTime(d.start)+'–'+formatTime(d.end) : (d.start ? (IS_ZH ? t('from {time}', { time: formatTime(d.start) }) : 'from '+formatTime(d.start)) : ''); return '<div class="map-popup-deal"><span class="map-popup-when">'+t(d.day || 'Deal')+(tm ? ' · '+tm : '')+'</span><br>'+(tc(d.title) || '')+'<button type="button" class="map-popup-add-one" data-plan-add="'+dealSlug(d)+'" data-plan-label-on="&#10003; '+t('In plan')+'" data-plan-label-off="&#43; '+t('Plan')+'">&#43; '+t('Plan')+'</button></div>'; }).join('');
     return '<div class="map-popup-name">'+name+'</div>'+items+
-      '<a class="map-popup-btn" data-map-venue="'+slug+'">View details &amp; rate &rarr;</a>';
+      '<a class="map-popup-btn" data-map-venue="'+slug+'">'+t('View details &amp; rate')+' &rarr;</a>';
   }
   function rebuild(){
     if (!map) return;
@@ -2007,10 +2201,11 @@ loadData().then(() => {
       var deals = dealsForVenueOnDay(name, day); if (!deals.length) return;
       n++; var mk = L.marker([v.lat, v.lng]); mk.bindPopup(popupHtml(name, deals)); cluster.addLayer(mk); markers[name] = mk;
     });
-    countEl.textContent = n + ' venue' + (n === 1 ? '' : 's') + (day === 'all' ? '' : ' on ' + day);
+    countEl.textContent = IS_ZH ? t('{n} venues', { n: n }) + (day === 'all' ? '' : '（' + t(day) + '）')
+                                : n + ' venue' + (n === 1 ? '' : 's') + (day === 'all' ? '' : ' on ' + day);
   }
   function openMap(){
-    view.classList.add('open'); view.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; countEl.textContent = 'Loading map…';
+    view.classList.add('open'); view.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; countEl.textContent = t('Loading map…');
     ensureLeaflet().then(function(){
       if (!map){ map = L.map(canvas).setView(AKL, 13); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map); buildDaySelect(); daySel.addEventListener('change', rebuild); }
       setTimeout(function(){
@@ -2023,16 +2218,16 @@ loadData().then(() => {
           if (b && b.isValid()){ map.fitBounds(b, { padding: [40, 40], maxZoom: 15 }); didFit = true; }
         }
       }, 80);
-    }).catch(function(){ countEl.textContent = 'Map failed to load — check your connection'; });
+    }).catch(function(){ countEl.textContent = t('Map failed to load — check your connection'); });
   }
   function closeMap(){ view.classList.remove('open'); view.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
   document.getElementById('mapViewBtn').addEventListener('click', openMap);
   document.getElementById('mapCloseBtn').addEventListener('click', closeMap);
   document.getElementById('mapLocateBtn').addEventListener('click', function(){
-    if (!map || !navigator.geolocation){ countEl.textContent = 'Location not available'; return; }
-    countEl.textContent = 'Finding you…';
-    navigator.geolocation.getCurrentPosition(function(pos){ var ll = [pos.coords.latitude, pos.coords.longitude]; if (meMarker) map.removeLayer(meMarker); meMarker = L.circleMarker(ll, { radius:8, color:'#2563eb', fillColor:'#3b82f6', fillOpacity:0.9, weight:2 }).addTo(map).bindPopup('You are here'); map.setView(ll, 15); rebuild(); },
-      function(){ countEl.textContent = 'Location unavailable (permission denied?)'; });
+    if (!map || !navigator.geolocation){ countEl.textContent = t('Location not available'); return; }
+    countEl.textContent = t('Finding you…');
+    navigator.geolocation.getCurrentPosition(function(pos){ var ll = [pos.coords.latitude, pos.coords.longitude]; if (meMarker) map.removeLayer(meMarker); meMarker = L.circleMarker(ll, { radius:8, color:'#2563eb', fillColor:'#3b82f6', fillOpacity:0.9, weight:2 }).addTo(map).bindPopup(t('You are here')); map.setView(ll, 15); rebuild(); },
+      function(){ countEl.textContent = t('Location unavailable (permission denied?)'); });
   });
   document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-map-venue]'); if (b){ e.preventDefault(); closeMap(); location.hash = 'venue/' + b.getAttribute('data-map-venue'); } });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && view.classList.contains('open')) closeMap(); });
@@ -2067,10 +2262,10 @@ loadData().then(() => {
     }
     function hideAc(){ acBox.classList.remove('show'); acBox.innerHTML = ''; active = -1; }
     function renderAc(){
-      if (!items.length){ acBox.innerHTML = '<div class="map-ac-none">No matching venue with a deal on</div>'; acBox.classList.add('show'); return; }
+      if (!items.length){ acBox.innerHTML = '<div class="map-ac-none">' + t('No matching venue with a deal on') + '</div>'; acBox.classList.add('show'); return; }
       acBox.innerHTML = items.map(function(name, i){
         var v = VENUES_MAP[name] || {};
-        var sub = v.suburb || '';
+        var sub = v.suburb ? t(v.suburb) : '';
         return '<div class="map-ac-item' + (i === active ? ' active' : '') + '" role="option" data-i="' + i + '">' +
                '<b>' + name + '</b>' + (sub ? '<div class="map-ac-sub">' + sub + '</div>' : '') + '</div>';
       }).join('');
@@ -2138,6 +2333,7 @@ loadData().then(() => {
 // visitor opens the panel, and re-lights whenever a newer id appears. tag: "New" | "Added" | "Update".
 (function(){
   var SITE_UPDATES = [
+    { id:"2026-09-19-refresh", date:"2026-09-19", tag:"Update", text:"Full September refresh across all five areas. Every venue re-checked on its own website, Facebook and Instagram, plus a fresh Google Maps sweep: 25 new deals, 62 upcoming events through to November, finished specials taken down only where the venue itself shows they have ended, and 51 new venues added." },
     { id:"2026-08-17-showfilter", date:"2026-08-17", tag:"New", text:"New Show row at the top of the filters. Tap Events only to see just the events and activities on a day, or Food only and Drinks only to skip straight to the eating and drinking. Suggested by a reader on Facebook, and it works the same way on every one of our city sites." },
     { id:"2026-08-12-event-of-month", date:"2026-08-12", tag:"New", text:"Event of the month — one standout local event now sits pinned at the top of the page. First up: the Devonport Thrift Market at Stone Oven, Saturday 29 August, 3pm to 6.30pm. Vintage, secondhand and Y2K across 12 vendors, plus burgers, music and matcha." },
     { id:"2026-08-12-belmont", date:"2026-08-12", tag:"New", text:"Belmont and Bayswater now have their own area filter. The Lake Road strip was being filed under Devonport, so it never showed up properly. Fourteen venues there now, including the Rose Centre with four events coming up." },
@@ -2163,15 +2359,19 @@ loadData().then(() => {
   function fmt(iso){ return (typeof formatEventDate === "function") ? formatEventDate(iso) : iso; }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
 
+  function buildList(){
   list.innerHTML = SITE_UPDATES.map(function(u){
     return '<div class="wn-item">' +
-             '<span class="wn-tag ' + tagClass(u.tag) + '">' + esc(u.tag) + '</span>' +
+             '<span class="wn-tag ' + tagClass(u.tag) + '">' + esc(tc(u.tag)) + '</span>' +
              '<div class="wn-body">' +
-               '<div class="wn-text">' + esc(u.text) + '</div>' +
+               '<div class="wn-text">' + esc(tc(u.text)) + '</div>' +
                '<div class="wn-date">' + esc(fmt(u.date)) + '</div>' +
              '</div>' +
            '</div>';
   }).join("");
+  }
+  // Chinese mode waits for the translation files; English builds immediately as before.
+  if (IS_ZH) I18N_READY.then(function(){ buildList(); paintBadge(); }); else buildList();
 
   // unseen = number of entries newer than the last one the visitor acknowledged
   var lastSeen = null;
@@ -2184,7 +2384,7 @@ loadData().then(() => {
     unseen = idx === -1 ? SITE_UPDATES.length : idx;
   }
   function paintBadge(){
-    if(unseen > 0){ badge.textContent = unseen > 1 ? (unseen + " new") : "NEW"; badge.style.display = ""; }
+    if(unseen > 0){ badge.textContent = unseen > 1 ? (IS_ZH ? t("{n} new", { n: unseen }) : (unseen + " new")) : t("NEW"); badge.style.display = ""; }
     else { badge.style.display = "none"; }
   }
   paintBadge();
@@ -2194,7 +2394,7 @@ loadData().then(() => {
     open = !open;
     panel.style.display = open ? "block" : "none";
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    state.innerHTML = open ? "Hide &#9652;" : "Show &#9662;";
+    state.innerHTML = open ? t("Hide") + " &#9652;" : t("Show") + " &#9662;";
     if(open && unseen > 0){
       unseen = 0; paintBadge();
       try { localStorage.setItem(SEEN_KEY, SITE_UPDATES[0].id); } catch(e){}
@@ -2226,9 +2426,9 @@ loadData().then(() => {
     if (!e || !e.rep) return null;
     var d = e.rep;
     var when = (e.days && e.days.size) ? formatDayRange(e.days)
-             : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : 'Every day');
+             : (d.type === 'one-off' && d.date ? formatEventDate(d.date) : t('Every day'));
     var time = (d.start && d.end) ? formatTime(d.start) + '–' + formatTime(d.end)
-             : (d.start ? 'from ' + formatTime(d.start) : '');
+             : (d.start ? (IS_ZH ? t('from {time}', { time: formatTime(d.start) }) : 'from ' + formatTime(d.start)) : '');
     var v = (typeof VENUES_MAP !== 'undefined') && VENUES_MAP[d.venue];
     var lat = (v && typeof v.lat === 'number') ? v.lat : null;
     var lng = (v && typeof v.lng === 'number') ? v.lng : null;
@@ -2303,6 +2503,9 @@ loadData().then(() => {
   }
   function legHtml(a, b){
     var g = legInfo(a, b); if (!g) return '';
+    if (IS_ZH) return '<div class="wd-plan-leg">' + (g.walkMin <= 15
+      ? '&#128694; ' + t('{n} min walk ({dist})', { n: g.walkMin, dist: g.dist }) + ' &middot; &#128663; ' + t('{n} min drive', { n: g.driveMin })
+      : '&#128663; ' + t('{n} min drive ({dist})', { n: g.driveMin, dist: g.dist })) + '</div>';
     var txt = (g.walkMin <= 15)
       ? '&#128694; ' + g.walkMin + ' min walk (' + g.dist + ') &middot; &#128663; ' + g.driveMin + ' min'
       : '&#128663; ' + g.driveMin + ' min drive (' + g.dist + ')';
@@ -2310,6 +2513,9 @@ loadData().then(() => {
   }
   function legText(a, b){
     var g = legInfo(a, b); if (!g) return '';
+    if (IS_ZH) return g.walkMin <= 15
+      ? t('{n} min walk ({dist})', { n: g.walkMin, dist: g.dist }) + ' · ' + t('{n} min drive', { n: g.driveMin })
+      : t('{n} min drive ({dist})', { n: g.driveMin, dist: g.dist });
     return (g.walkMin <= 15)
       ? g.walkMin + ' min walk (' + g.dist + ') · ' + g.driveMin + ' min drive'
       : g.driveMin + ' min drive (' + g.dist + ')';
@@ -2321,26 +2527,48 @@ loadData().then(() => {
     var copyBtn = panel.querySelector('[data-plan-copy]'), shareBtn = panel.querySelector('[data-plan-share]'), clearBtn = panel.querySelector('[data-plan-clearall]');
     var empty = items.length === 0;
     copyBtn.disabled = empty; shareBtn.disabled = empty; clearBtn.style.display = empty ? 'none' : 'block';
-    if (empty){ listEl.innerHTML = '<p class="wd-plan-empty">Your plan is empty.<br>Open the map and tap <b>+ Add to plan</b> on a deal to start building a night out.</p>'; return; }
+    if (empty){ listEl.innerHTML = '<p class="wd-plan-empty">' + t('Your plan is empty.<br>Open the map and tap <b>+ Add to plan</b> on a deal to start building a night out.') + '</p>'; return; }
     var html = '';
-    items.forEach(function(it, i){
+    items.forEach(function(it0, i){
+      var it = display(it0);
       var meta = [it.venue, it.suburb].filter(Boolean).join(' · ');
       var when = [it.when, it.time].filter(Boolean).join(' · ');
       html += '<div class="wd-plan-item" draggable="true" data-idx="' + i + '">' +
         '<div class="wd-plan-move">' +
-          '<button type="button" data-plan-up aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
-          '<button type="button" data-plan-down aria-label="Move down"' + (i === items.length - 1 ? ' disabled' : '') + '>&#9660;</button>' +
+          '<button type="button" data-plan-up aria-label="' + t('Move up') + '"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
+          '<button type="button" data-plan-down aria-label="' + t('Move down') + '"' + (i === items.length - 1 ? ' disabled' : '') + '>&#9660;</button>' +
         '</div>' +
         '<div class="wd-plan-item-body"><div class="wd-plan-item-title">' + esc(it.title) + '</div>' +
           '<div class="wd-plan-item-meta">' + esc(meta) + (when ? '<br>' + esc(when) : '') + '</div></div>' +
-        '<button type="button" class="wd-plan-remove" data-plan-remove aria-label="Remove from plan">&times;</button>' +
+        '<button type="button" class="wd-plan-remove" data-plan-remove aria-label="' + t('Remove from plan') + '">&times;</button>' +
       '</div>';
-      if (i < items.length - 1) html += legHtml(it, items[i + 1]);
+      if (i < items.length - 1) html += legHtml(it0, items[i + 1]);
     });
     listEl.innerHTML = html;
   }
 
+  // Stored plan items hold English text from when they were added. In Chinese mode the
+  // display is rebuilt from the slug (and the slug itself is never changed).
+  function display(it){
+    if (!IS_ZH) return it;
+    var f = itemFromSlug(it.slug) || it;
+    return { slug: it.slug, title: tc(f.title), venue: f.venue, suburb: f.suburb ? t(f.suburb) : '', when: f.when, time: f.time, lat: f.lat, lng: f.lng };
+  }
+
   function planText(){
+    if (IS_ZH) {
+      var zl = [t('My {site} plan', { site: SITE_NAME }), ''];
+      items.forEach(function(it0, i){
+        var it = display(it0);
+        var where = [it.venue, it.suburb].filter(Boolean).join('，');
+        var when = [it.when, it.time].filter(Boolean).join(' · ');
+        zl.push((i + 1) + '. ' + it.title + (where ? '（' + where + '）' : ''));
+        if (when) zl.push('   ' + when);
+        if (i < items.length - 1){ var leg = legText(it0, items[i + 1]); if (leg) zl.push('   ↳ ' + leg); }
+      });
+      zl.push('', t('Found on {url}', { url: SITE_URL }));
+      return zl.join('\n');
+    }
     var lines = ['My ' + SITE_NAME + ' plan', ''];
     items.forEach(function(it, i){
       var where = [it.venue, it.suburb].filter(Boolean).join(', ');
@@ -2402,19 +2630,20 @@ loadData().then(() => {
   panel.querySelector('[data-plan-copy]').addEventListener('click', function(){ copyText(planText(), this); });
   panel.querySelector('[data-plan-share]').addEventListener('click', function(){
     var text = planText(), btn = this;
-    if (navigator.share){ navigator.share({ title: 'My ' + SITE_NAME + ' plan', text: text }).catch(function(){}); }
+    if (navigator.share){ navigator.share({ title: IS_ZH ? t('My {site} plan', { site: SITE_NAME }) : 'My ' + SITE_NAME + ' plan', text: text }).catch(function(){}); }
     else copyText(text, btn);
   });
-  panel.querySelector('[data-plan-clearall]').addEventListener('click', function(){ if (window.confirm('Clear your whole plan?')) clearAll(); });
+  panel.querySelector('[data-plan-clearall]').addEventListener('click', function(){ if (window.confirm(t('Clear your whole plan?'))) clearAll(); });
 
   function copyText(text, btn){
-    var flash = function(){ if (!btn) return; var o = btn.innerHTML; btn.innerHTML = 'Copied!'; setTimeout(function(){ btn.innerHTML = o; }, 1400); };
+    var flash = function(){ if (!btn) return; var o = btn.innerHTML; btn.innerHTML = t('Copied!'); setTimeout(function(){ btn.innerHTML = o; }, 1400); };
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(flash, function(){ fallbackCopy(text); flash(); }); }
     else { fallbackCopy(text); flash(); }
   }
   function fallbackCopy(text){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); }
 
   render();
+  if (IS_ZH) { I18N_READY.then(render); document.addEventListener('venuedata-ready', render); }
   // Re-sync add-button state whenever the deal list or a modal re-renders.
   new MutationObserver(function(){ refreshButtons(); }).observe(document.body, { childList:true, subtree:true });
 
