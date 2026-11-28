@@ -910,7 +910,8 @@
     "source_quote": "Music in Parks North - Funk Date: 07 Jan 2027 Time: 6:00 pm-9:00 pm Venue: Milford Beach Reserve, Craig Road, Milford, Auckland",
     "confidence": "high",
     "verified_date": "2026-11-27",
-    "type": "special"
+    "type": "special",
+    "event_of_month": true
   },
   {
     "venue": "Bruce Mason Centre",
@@ -942,7 +943,8 @@
     "source_quote": "Music in Parks: Opera in the Park - North Date: 08 Jan 2027 Time: 6:00 pm-8:00 pm Venue: Milford Beach Reserve, Craig Road, Milford, Auckland",
     "confidence": "high",
     "verified_date": "2026-11-27",
-    "type": "special"
+    "type": "special",
+    "event_of_month": true
   },
   {
     "venue": "Milford Reserve",
@@ -958,7 +960,8 @@
     "source_quote": "Music in Parks North - Pop Date: 09 Jan 2027 Time: 6:00 pm-9:00 pm Venue: Milford Beach Reserve, Craig Road, Milford, Auckland",
     "confidence": "high",
     "verified_date": "2026-11-27",
-    "type": "special"
+    "type": "special",
+    "event_of_month": true
   },
   {
     "venue": "Milford Reserve",
