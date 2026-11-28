@@ -534,7 +534,7 @@ function setLang(l) {
 
 <!-- Info banner -->
 <div id="infoBanner" class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
-  229 deals across 52 venues &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford &middot; Updated September 2026
+  288 deals across 60 venues &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd &middot; Updated November 2026
 </div>
 
 <!-- Community action notice. Points at the Community Action section further down the page.
@@ -559,7 +559,7 @@ function setLang(l) {
   <div class="max-w-4xl mx-auto px-4 py-5 flex items-start justify-between gap-4">
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Local Deals, by Day</h1>
-      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki &amp; Milford, all in one place.</p>
+      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd, all in one place.</p>
       <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> <span id="dealCountLabel">deals</span> &middot; updated weekly</p>
     </div>
     <!-- These buttons used to sit in a shrink-0 block that could not wrap, so on a phone the
@@ -683,6 +683,7 @@ function setLang(l) {
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Takapuna"  style="border-color:var(--border);">Takapuna</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Hauraki"   style="border-color:var(--border);">Hauraki</button>
         <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Milford"   style="border-color:var(--border);">Milford</button>
+        <button class="filter-chip active px-3 py-1 rounded-full text-sm border" data-suburb="Northcote Rd" style="border-color:var(--border);">Northcote Rd</button>
         <button id="allSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Select every suburb we cover">All areas</button>
         <button id="clearSuburbsBtn" class="px-3 py-1 rounded-full text-sm border shrink-0" style="border-color:var(--border);color:var(--ink-muted);background:var(--card);" title="Turn every suburb off so one tap picks just the one you want">Clear all</button>
       </div>
@@ -806,7 +807,7 @@ function setLang(l) {
   <p data-hub-links class="mb-2">Browse by day: <a href="/monday-deals/" style="text-decoration:underline;">Monday</a> &middot; <a href="/tuesday-deals/" style="text-decoration:underline;">Tuesday</a> &middot; <a href="/wednesday-deals/" style="text-decoration:underline;">Wednesday</a> &middot; <a href="/thursday-deals/" style="text-decoration:underline;">Thursday</a> &middot; <a href="/friday-deals/" style="text-decoration:underline;">Friday</a> &middot; <a href="/saturday-deals/" style="text-decoration:underline;">Saturday</a> &middot; <a href="/sunday-deals/" style="text-decoration:underline;">Sunday</a>
      &middot; <a href="/happy-hours/" style="text-decoration:underline;">Happy hours</a> &middot; <a href="/quiz-nights/" style="text-decoration:underline;">Quiz nights</a></p>
   <p>Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.</p>
-  <p class="mt-1">Local Deals, by Day &middot; Devonport, Belmont, Takapuna, Hauraki &amp; Milford</p>
+  <p class="mt-1">Local Deals, by Day &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd</p>
 </footer>
 
 <script>
@@ -883,7 +884,10 @@ function catLabel(c) { return t(CAT_LABELS[c] || c); }
 // up by Takapuna. Belmont and Bayswater are contiguous — the boundary runs mid-block on
 // Bayswater Ave — so they pair naturally and Hauraki stands on its own.
 // Ordered south to north, following the Lake Road corridor out from the ferry.
-const SUBURB_ORDER       = ["Devonport","Belmont/Bayswater","Takapuna","Hauraki","Milford"];
+// "Northcote Rd" (added 2026-11-28) is the strip just west of the motorway from Takapuna,
+// which Maps files variously as Takapuna, Hillcrest or Northcote 0627. It is named for the
+// road on purpose: it does not claim to cover Northcote or Hillcrest as a whole.
+const SUBURB_ORDER       = ["Devonport","Belmont/Bayswater","Takapuna","Hauraki","Milford","Northcote Rd"];
 const selectedSuburbs    = new Set(SUBURB_ORDER);
 const selectedCategories = new Set(Object.keys(CAT_LABELS));
 let viewMode          = "all";   // "all" | "food" | "drinks" | "events" — the Show switcher
@@ -2333,6 +2337,8 @@ loadData().then(() => {
 // visitor opens the panel, and re-lights whenever a newer id appears. tag: "New" | "Added" | "Update".
 (function(){
   var SITE_UPDATES = [
+    { id:"2026-11-28-refresh", date:"2026-11-28", tag:"Update", text:"Full November refresh, plus a new Northcote Rd area: Bushman's Grill's weekend lunch feasts and The Beer Spot's Tuesday quiz and Sunday live music. Every venue re-checked, over 70 new deals added, 28 more upcoming events, and finished specials taken down only where the venue itself shows they have ended." },
+    { id:"2026-11-28-chinese", date:"2026-11-28", tag:"New", text:"The site now reads in Chinese. Tap 中文 at the top to switch, and it remembers your choice." },
     { id:"2026-09-19-refresh", date:"2026-09-19", tag:"Update", text:"Full September refresh across all five areas. Every venue re-checked on its own website, Facebook and Instagram, plus a fresh Google Maps sweep: 25 new deals, 62 upcoming events through to November, finished specials taken down only where the venue itself shows they have ended, and 51 new venues added." },
     { id:"2026-08-17-showfilter", date:"2026-08-17", tag:"New", text:"New Show row at the top of the filters. Tap Events only to see just the events and activities on a day, or Food only and Drinks only to skip straight to the eating and drinking. Suggested by a reader on Facebook, and it works the same way on every one of our city sites." },
     { id:"2026-08-12-event-of-month", date:"2026-08-12", tag:"New", text:"Event of the month — one standout local event now sits pinned at the top of the page. First up: the Devonport Thrift Market at Stone Oven, Saturday 29 August, 3pm to 6.30pm. Vintage, secondhand and Y2K across 12 vendors, plus burgers, music and matcha." },

@@ -31,6 +31,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://local-deals-by-day.co.nz/venue/bushman-s-grill.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://local-deals-by-day.co.nz/venue/calimero-pizza-devonport.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -248,6 +254,12 @@
   </url>
   <url>
     <loc>https://local-deals-by-day.co.nz/venue/taylors-on-hurstmere.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://local-deals-by-day.co.nz/venue/the-beer-spot.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

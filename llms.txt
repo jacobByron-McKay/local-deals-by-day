@@ -1,6 +1,6 @@
 # Local Deals by Day
 
-> A free, independent guide to weekly recurring deals, happy hours, quiz nights and community events across Auckland's North Shore, New Zealand, organised by day of the week. Covers Devonport, Belmont, Bayswater, Takapuna, Hauraki and Milford, along the Lake Road corridor. No account, no app, no paid placement, no advertising.
+> A free, independent guide to weekly recurring deals, happy hours, quiz nights and community events across Auckland's North Shore, New Zealand, organised by day of the week. Covers Devonport, Belmont, Bayswater, Takapuna, Hauraki and Milford, along the Lake Road corridor, plus the Northcote Rd strip just west of the motorway. No account, no app, no paid placement, no advertising.
 
 Run by one person, not a company. Every deal is verified by hand against the venue's own website, Facebook page or Instagram before it is published, and each record stores the source URL and a direct quote from it. Nothing is scraped into the site unchecked. Deals that cannot be confirmed with a day, a time and a price are not published at all.
 
@@ -10,25 +10,25 @@ The site deliberately lists small independent local businesses. Deals from very 
 
 As at 2026-11-28:
 
-- **283 deals** across **58 venues**
-- **341 venues** tracked in total
-- **99 dated events** in the community calendar
+- **288 deals** across **60 venues**
+- **347 venues** tracked in total
+- **100 dated events** in the community calendar
 
 ### Deals by day of the week
 
 - **Monday**: 20 deals
-- **Tuesday**: 43 deals
+- **Tuesday**: 44 deals
 - **Wednesday**: 43 deals
 - **Thursday**: 49 deals
-- **Friday**: 45 deals
-- **Saturday**: 28 deals
-- **Sunday**: 38 deals
+- **Friday**: 46 deals
+- **Saturday**: 29 deals
+- **Sunday**: 40 deals
 - **Every day** (runs all week): 17 deals
 
 ### Deals by category
 
-- **Food deals**: 135
-- **Entertainment, live music and gigs**: 38
+- **Food deals**: 138
+- **Entertainment, live music and gigs**: 40
 - **Drink deals**: 38
 - **Happy hours**: 33
 - **General discounts**: 22
@@ -40,6 +40,7 @@ As at 2026-11-28:
 - **Devonport**: 91 deals
 - **Milford**: 70 deals
 - **Hauraki**: 15 deals
+- **Northcote Rd**: 5 deals
 - **Belmont/Bayswater**: 1 deals
 
 ## Key pages
@@ -52,14 +53,14 @@ As at 2026-11-28:
 Static pages, no JavaScript required, each listing that day's deals grouped by suburb with times, prices and a link to the venue page.
 
 - [What's on in Auckland on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 36 deals.
-- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 58 deals.
+- [What's on in Auckland on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 59 deals.
 - [What's on in Auckland on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 59 deals.
 - [What's on in Auckland on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 65 deals.
-- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 60 deals.
-- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 43 deals.
-- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 51 deals.
+- [What's on in Auckland on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 61 deals.
+- [What's on in Auckland on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 44 deals.
+- [What's on in Auckland on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 53 deals.
 - [Happy hours in Auckland](https://local-deals-by-day.co.nz/happy-hours/): 33 deals.
-- [Quiz nights in Auckland](https://local-deals-by-day.co.nz/quiz-nights/): 9 deals.
+- [Quiz nights in Auckland](https://local-deals-by-day.co.nz/quiz-nights/): 10 deals.
 - [All days and categories](https://local-deals-by-day.co.nz/deals-index.html)
 - [Hub sitemap](https://local-deals-by-day.co.nz/sitemap-hubs.xml)
 
@@ -98,12 +99,14 @@ Each venue with deals has its own static HTML page listing that venue's deals wi
 - [St Maree, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/st-maree.html)
 - [The Lake House Cafe, Takapuna - 4 deals](https://local-deals-by-day.co.nz/venue/the-lake-house-cafe.html)
 - [Anokha Indian Restaurant, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/anokha-indian-restaurant.html)
+- [Bushman's Grill, Northcote Rd - 3 deals](https://local-deals-by-day.co.nz/venue/bushman-s-grill.html)
 - [Milford Beach Pizza, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/milford-beach-pizza.html)
 - [The Hub Milford, Milford - 3 deals](https://local-deals-by-day.co.nz/venue/the-hub-milford.html)
 - [Waitemata Golf Club, Devonport - 3 deals](https://local-deals-by-day.co.nz/venue/waitemata-golf-club.html)
 - [Cat Castle Cat Cafe & Hotel, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/cat-castle-cat-cafe-and-hotel.html)
 - [Harmony Hall, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/harmony-hall.html)
 - [Nirvana Bar, Milford - 2 deals](https://local-deals-by-day.co.nz/venue/nirvana-bar.html)
+- [The Beer Spot, Northcote Rd - 2 deals](https://local-deals-by-day.co.nz/venue/the-beer-spot.html)
 - [The Vic (Victoria Theatre), Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/the-vic-victoria-theatre.html)
 - [Tok Tok, Takapuna - 2 deals](https://local-deals-by-day.co.nz/venue/tok-tok.html)
 - [Belmont Turkish Cafe, Belmont/Bayswater - 1 deal](https://local-deals-by-day.co.nz/venue/belmont-turkish-cafe.html)

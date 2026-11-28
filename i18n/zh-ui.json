@@ -2,9 +2,8 @@
  "_about": "UI strings for the Chinese mode of auckland-weekly-deals.html, keyed by the exact English text. {name} placeholders are filled in by t(). Static page text is matched on its words with leading/trailing emoji and arrows stripped. See I18N.md.",
  "page.title": "Local Deals by Day｜德文波特、塔卡普纳和米尔福德每周优惠、欢乐时光与活动",
  "page.description": "德文波特、贝尔蒙特、塔卡普纳、豪拉基和米尔福德（奥克兰北岸）每周优惠、欢乐时光、问答之夜和本地活动，每周更新。可按星期、区域和类别筛选。",
-
  "Local Deals, by Day": "每日本地优惠",
- "Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki & Milford, all in one place.": "德文波特、贝尔蒙特、塔卡普纳、豪拉基和米尔福德的固定特价与活动，一站看全。",
+ "Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki, Milford & Northcote Rd, all in one place.": "德文波特、贝尔蒙特、塔卡普纳、豪拉基、米尔福德和诺斯科特路的固定特价与活动，一站看全。",
  "deals": "项优惠",
  "events": "项活动",
  "updated weekly": "每周更新",
@@ -19,14 +18,12 @@
  "{venues} venues, {deals} deals": "{venues} 家店铺，共 {deals} 项优惠",
  "Updated {year}-{month}": "{year}年{month}月更新",
  "and": "和",
-
  "What's new": "最新动态",
  "NEW": "新",
  "{n} new": "{n} 条新动态",
  "Show": "显示",
  "Hide": "隐藏",
  "Follow on Facebook for all updates": "关注我们的 Facebook，获取全部更新",
-
  "Event of the month": "本月精选活动",
  "Open in Google Maps": "在 Google 地图中打开",
  "More info": "更多信息",
@@ -36,7 +33,6 @@
  "Last day tomorrow": "明天是最后一天",
  "On now, {n} days left": "正在进行，还剩 {n} 天",
  "Last day today": "今天是最后一天",
-
  "Search deals, venues, happy hours, markets…": "搜索优惠、店铺、欢乐时光、集市…",
  "Select your suburb/s": "选择区域",
  "More filters": "更多筛选",
@@ -48,6 +44,7 @@
  "Takapuna": "塔卡普纳",
  "Hauraki": "豪拉基",
  "Milford": "米尔福德",
+ "Northcote Rd": "诺斯科特路",
  "All areas": "全部区域",
  "Clear all": "全部取消",
  "Select every suburb we cover": "选中我们覆盖的全部区域",
@@ -94,7 +91,6 @@
  "Confidence": "可信度",
  "High only": "仅高可信度",
  "Close filters": "关闭筛选",
-
  "Today": "今天",
  "{n} deals": "{n} 项优惠",
  "{n} events": "{n} 项活动",
@@ -121,7 +117,6 @@
  "Unverified": "未核实",
  "{n} venues: {list}": "{n} 家店：{list}",
  "Team Sheets": "球队名单",
-
  "Community Action": "社区行动",
  "local campaigns": "本地倡议",
  "Petitions and causes locals have asked us to pass on.": "本地居民请我们帮忙转发的请愿和公益倡议。",
@@ -130,13 +125,11 @@
  "Upcoming Events": "近期活动",
  "one-off & seasonal": "单次和季节性",
  "Not this week, but worth keeping an eye on.": "不在本周，但值得关注。",
-
  "Browse by day:": "按星期浏览：",
  "Happy hours": "欢乐时光",
  "Quiz nights": "问答之夜",
  "Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.": "发现我们漏掉的优惠或活动，或者信息有变？请点上方的“联系我们”告诉我们。",
- "Local Deals, by Day · Devonport, Belmont, Takapuna, Hauraki & Milford": "Local Deals by Day · 德文波特、贝尔蒙特、塔卡普纳、豪拉基和米尔福德",
-
+ "Local Deals, by Day · Devonport, Belmont, Takapuna, Hauraki, Milford & Northcote Rd": "Local Deals by Day · 德文波特、贝尔蒙特、塔卡普纳、豪拉基、米尔福德和诺斯科特路",
  "Venue details": "店铺详情",
  "Close": "关闭",
  "Map &amp; directions": "地图与路线",
@@ -164,7 +157,6 @@
  "Post": "发布",
  "About {venue}": "关于 {venue}",
  "Other deals here — tap to rate:": "这家店的其他优惠，点击即可评分：",
-
  "just now": "刚刚",
  "{n} min ago": "{n} 分钟前",
  "{n} hr ago": "{n} 小时前",
@@ -178,7 +170,6 @@
  "Posting…": "正在发布…",
  "Posted — thanks!": "已发布，谢谢！",
  "Could not post — try again": "发布失败，请重试",
-
  "Deals map": "优惠地图",
  "Search a venue on the map…": "在地图上搜索店铺…",
  "Search a venue on the map": "在地图上搜索店铺",
@@ -195,7 +186,6 @@
  "You are here": "你在这里",
  "Location unavailable (permission denied?)": "无法获取位置（是否未授权定位？）",
  "No matching venue with a deal on": "没有找到有优惠的相关店铺",
-
  "My plan": "我的计划",
  "Close plan": "关闭计划",
  "Copy as text": "复制为文字",
@@ -212,7 +202,6 @@
  "Found on {url}": "来自 {url}",
  "Clear your whole plan?": "确定清空整个计划吗？",
  "Copied!": "已复制！",
-
  "restaurant": "餐厅",
  "cafe": "咖啡馆",
  "takeaway": "外卖店",

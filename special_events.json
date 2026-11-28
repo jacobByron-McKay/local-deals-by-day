@@ -1682,5 +1682,20 @@
     "type": "special",
     "venue": "Taylors on Hurstmere",
     "verified_date": "2026-11-27"
+  },
+  {
+    "venue": "The Beer Spot",
+    "suburb": "Northcote Rd",
+    "address": "54 Northcote Road, Takapuna, Auckland 0627",
+    "title": "Sip and Sculpt",
+    "date": "2026-12-10",
+    "end_date": null,
+    "start": "18:30",
+    "end": "21:00",
+    "desc": "Guided air-dry clay sculpting evening with a drink, run by Littlefoot Creations. Ticketed, no experience needed.",
+    "category": "activity",
+    "source_url": "https://thebeerspot.co.nz/northcote",
+    "source_quote": "10 DEC Sip and Sculpt Thursday 6:30pm - 9:00pm Tickets ... Our talented instructor will guide you through creating your very own masterpiece from air dry clay.",
+    "confidence": "high"
   }
 ]

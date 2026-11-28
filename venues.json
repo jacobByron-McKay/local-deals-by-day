@@ -9058,7 +9058,7 @@
     "instagram": "http://instagram.com/downlownz",
     "google_rating": 3.3,
     "is_chain": false,
-    "notes": "A prior 'Downlow Burgers' listing was flagged in CLAUDE.md as a ghost/mis-geocoded (Vancouver) entry. This is a real, currently-operating Takapuna Maps listing at 484 Lake Rd (reviews mention a '$9 deal') \u2014 treat as a fresh/reopened entry, separate from the old ghost flag (2026-07-10).",
+    "notes": "A prior 'Downlow Burgers' listing was flagged in earlier project notes as a ghost/mis-geocoded (Vancouver) entry. This is a real, currently-operating Takapuna Maps listing at 484 Lake Rd (reviews mention a '$9 deal') \u2014 treat as a fresh/reopened entry, separate from the old ghost flag (2026-07-10).",
     "lat": -36.788596,
     "lng": 174.771918,
     "hours": {
@@ -10137,7 +10137,7 @@
     "facebook": null,
     "instagram": null,
     "is_chain": false,
-    "notes": "Found via Google Maps 'sushi Milford Auckland' sweep. 147 reviews. This is very likely the venue behind the CLAUDE.md 'Soul Sushi' low-confidence lead - no business called 'Soul Sushi' could be found in Milford/Auckland via Facebook search (only an unrelated Armenian page), so that lead appears to have been a misremembered/garbled name for this venue. No weekly deal found in the time available.",
+    "notes": "Found via Google Maps 'sushi Milford Auckland' sweep. 147 reviews. This is very likely the venue behind an earlier 'Soul Sushi' low-confidence lead - no business called 'Soul Sushi' could be found in Milford/Auckland via Facebook search (only an unrelated Armenian page), so that lead appears to have been a misremembered/garbled name for this venue. No weekly deal found in the time available.",
     "hours": {
       "mon": [],
       "tue": [
@@ -14567,5 +14567,341 @@
     "is_chain": false,
     "status": "open",
     "notes": "Added 2026-11-28 North Shore refresh (B7). Found incidentally while checking Ju Zu (B7, 27 Nov 2026). New Greek restaurant from the team behind Mama (Newmarket); NZ Herald first-look 17 Nov 2026, Urban List 18 Nov 2026 'set to open on Hurstmere Road in late November', IG bio 'Opening this Thursday'. Own menu page: 'Open seven days from noon until late'; weekday lunch of pitas/souvlaki; 'From 3pm till 5pm weekdays, we offer an afternoon menu' (no prices seen, so no deal recorded). Not in any tracked or DISC file. Recheck the afternoon menu for prices once trading."
+  },
+  {
+    "venue": "The Beer Spot",
+    "suburb": "Northcote Rd",
+    "address": "54 Northcote Road, Takapuna, Auckland 0627",
+    "category_hint": "bar-pub",
+    "website": "https://thebeerspot.co.nz/northcote",
+    "facebook": "https://www.facebook.com/thebeerspotnz",
+    "instagram": "https://www.instagram.com/thebeerspot",
+    "google_maps_url": "https://www.google.com/maps/place/The+Beer+Spot/data=!4m7!3m6!1s0x6d0d39b36a111cb7:0xf73c768d1e0ef110!8m2!3d-36.7939442!4d174.7461921!16s%2Fg%2F11cn8pkmkc!19sChIJtxwRarM5DW0REPEOHo12PPc",
+    "google_rating": 4.7,
+    "google_reviews": 1179,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.7939442,
+    "lng": 174.7461921,
+    "geocode_precision": "exact",
+    "notes": "Craft beer bar with a weekly food truck, Northcote Rd just west of the motorway. Own site lists a Tuesday quiz, Sunday live music and dated events.",
+    "hours": {
+      "mon": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ]
+    }
+  },
+  {
+    "venue": "Pat's Garage",
+    "suburb": "Northcote Rd",
+    "address": "31 Northcote Road, Northcote, Auckland 0627",
+    "category_hint": "bar-pub",
+    "website": null,
+    "facebook": "https://www.facebook.com/PatsGarageNZ",
+    "instagram": "https://www.instagram.com/patsgaragenz/",
+    "google_maps_url": "https://www.google.com/maps/place/Pat%27s+Garage/data=!4m7!3m6!1s0x6d318b84da1d08bf:0x54f6e2d9a87c7130!8m2!3d-36.7910595!4d174.7486943!16s%2Fg%2F1thl10wg!19sChIJvwgd2oSLMW0RMHF8qNni9lQ",
+    "google_rating": 4.5,
+    "google_reviews": 162,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.7910595,
+    "lng": 174.7486943,
+    "geocode_precision": "exact",
+    "notes": "Sports bar. No website (Maps lists the Facebook page). No weekly deal found on 27 Nov 2026; Facebook not yet read.",
+    "hours": {
+      "mon": [
+        [
+          "10:30",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:30",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:30",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:30",
+          "23:59"
+        ]
+      ],
+      "fri": [
+        [
+          "10:30",
+          "23:59"
+        ]
+      ],
+      "sat": [
+        [
+          "10:30",
+          "23:59"
+        ]
+      ],
+      "sun": [
+        [
+          "10:30",
+          "21:00"
+        ]
+      ]
+    }
+  },
+  {
+    "venue": "The Backyard Bar & Restaurant",
+    "suburb": "Northcote Rd",
+    "address": "Poenamo Hotel, 31 Northcote Road, Hillcrest, Auckland 0627",
+    "category_hint": "bar-restaurant",
+    "website": "https://www.thebackyard.co.nz/",
+    "facebook": "https://www.facebook.com/backyardbarnz/",
+    "instagram": "https://www.instagram.com/thebackyardbar/",
+    "google_maps_url": "https://www.google.com/maps/place/The+Backyard+Bar+%26+Restaurant/data=!4m7!3m6!1s0x6d0d39b43aa2b717:0x2bfd6b5527f9d748!8m2!3d-36.7908028!4d174.7491131!16s%2Fg%2F1tgn9t3b!19sChIJF7eiOrQ5DW0RSNf5J1Vr_Ss",
+    "google_rating": 4.0,
+    "google_reviews": 694,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.7908028,
+    "lng": 174.7491131,
+    "geocode_precision": "exact",
+    "notes": "Bar and restaurant at the Poenamo Hotel. No weekly deal found on its own site on 27 Nov 2026.",
+    "phone": "09 419 6299",
+    "hours": {
+      "mon": [
+        [
+          "10:30",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:30",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:30",
+          "01:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:30",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:30",
+          "01:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:30",
+          "01:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:30",
+          "01:00"
+        ]
+      ]
+    }
+  },
+  {
+    "venue": "Bushman's Grill",
+    "suburb": "Northcote Rd",
+    "address": "31 Northcote Road, Hillcrest, Auckland 0627",
+    "category_hint": "restaurant",
+    "website": "https://www.bushmansgrill.co.nz/",
+    "facebook": "https://www.facebook.com/BushmansGrill",
+    "instagram": "https://www.instagram.com/bushmansgrill/",
+    "google_maps_url": "https://www.google.com/maps/place/Bushman%27s+Grill/data=!4m7!3m6!1s0x6d0d39b424bc7ce3:0x6e73c195a3bde30!8m2!3d-36.7909021!4d174.7489471!16s%2Fg%2F1hdz112gs!19sChIJ43y8JLQ5DW0RMN47Whk85wY",
+    "google_rating": 4.6,
+    "google_reviews": 1843,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.7909021,
+    "lng": 174.7489471,
+    "geocode_precision": "exact",
+    "notes": "Flame grill restaurant. Weekend lunch specials on its own /specials/ page (image poster).",
+    "hours": {
+      "mon": [],
+      "tue": [
+        [
+          "17:00",
+          null
+        ]
+      ],
+      "wed": [
+        [
+          "17:00",
+          null
+        ]
+      ],
+      "thu": [
+        [
+          "17:00",
+          null
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "venue": "Rollers Bakery",
+    "suburb": "Northcote Rd",
+    "address": "54 Northcote Road, Northcote, Auckland 0627",
+    "category_hint": "bakery",
+    "website": null,
+    "facebook": null,
+    "instagram": null,
+    "google_maps_url": "https://www.google.com/maps/place/Rollers+Bakery/data=!4m7!3m6!1s0x6d0d39f17b465e1d:0x7fc9487c09922113!8m2!3d-36.7938598!4d174.746028!16s%2Fg%2F11rptx1cbd!19sChIJHV5Ge_E5DW0REyGSCXxIyX8",
+    "google_rating": 4.7,
+    "google_reviews": 332,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.7938598,
+    "lng": 174.746028,
+    "geocode_precision": "exact",
+    "notes": "Bakery. No website (Maps links to Instagram). No deal found on 27 Nov 2026; Instagram not yet read."
+  },
+  {
+    "venue": "Takapuna Golf Clubhouse",
+    "suburb": "Northcote Rd",
+    "address": "Takapuna Golf Course, 27/1 Northcote Road, Hillcrest, Auckland 0627",
+    "category_hint": "bar-restaurant",
+    "website": "https://www.tgolf.co.nz/clubhouse",
+    "facebook": null,
+    "instagram": null,
+    "google_maps_url": "https://www.google.com/maps/place/Takapuna+Golf+Clubhouse/data=!4m7!3m6!1s0x6d0d39286efc08e5:0x93da7d8bb9dbfa79!8m2!3d-36.789203!4d174.7482518!16s%2Fg%2F11rtz4rf0t!19sChIJ5Qj8big5DW0RefrbuYt92pM",
+    "google_rating": 4.5,
+    "google_reviews": 47,
+    "is_chain": false,
+    "status": "open",
+    "lat": -36.789203,
+    "lng": 174.7482518,
+    "geocode_precision": "exact",
+    "notes": "Licensed restaurant and bar at Takapuna Golf Course, open to the public daily per the club site. No deal found on 27 Nov 2026.",
+    "hours": {
+      "mon": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ]
+    }
   }
 ]
