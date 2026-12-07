@@ -26,7 +26,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<!-- Leaflet 1.9.4, self-hosted at the site root (/vendor/, shared with the deals map) because
+     unpkg is unreliable from China. Serve the site root, not this folder, when testing. -->
+<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css">
 <style>
 /* ============================================================================
    Devonport Free Walking Tour
@@ -419,6 +421,18 @@ select, input[type="time"] {
 .pop-actions .pop-btn { margin-top: 0; text-align: center; text-decoration: none; }
 .leaflet-popup-content a.pop-gmaps, a.pop-gmaps { color: #fff; }
 .pop-actions .pop-more { background: #fff; color: var(--accent-ink); border: 1.5px solid var(--accent); }
+/* Chinese mode only: the 高德地图 (Amap) link beside each Google Maps link, and the notice
+   laid over the map when its tiles cannot load (OpenStreetMap is blocked from China). */
+.leaflet-popup-content a.pop-amap, a.pop-amap { background: #fff; color: var(--accent-ink); border: 1.5px solid var(--accent); }
+.amap-fallback {
+  position: absolute; top: 10px; left: 56px; z-index: 1000;   /* just right of the zoom buttons */
+  width: max-content; max-width: calc(100% - 66px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 9px 8px 9px 14px; border-radius: 12px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--card-edge); box-shadow: var(--shadow);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
+}
+.leaflet-container .amap-fallback a { font-weight: 700; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; }
+.amap-fallback button { background: none; border: 0; font-size: 22px; line-height: 1; color: var(--ink-muted); cursor: pointer; min-width: 32px; min-height: 32px; }
 
 /* Footer */
 .ftr { border-top: 1px solid var(--border); background: var(--card); padding: 20px 0 30px; font-size: 13px; color: var(--ink-muted); }
@@ -562,7 +576,7 @@ html[lang="zh-CN"] .cat-group > h4, html[lang="zh-CN"] .mh-cat { letter-spacing:
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

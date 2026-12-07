@@ -1,10 +1,10 @@
 {
  "_about": "Chinese (Simplified) for the Devonport walking tour. \"ui\": interface text keyed by the exact English (t() in app.js, static text in index.html). \"content\": tour-data.json text keyed by i18nKey(English), so changed English shows in English until translated again. Check with: python tools/i18n_missing.py --tour. See I18N.md.",
  "ui": {
-  "page.title": "德文波特免费 City Walk｜自选站点和时长｜Local Deals by Day",
-  "page.description": "德文波特（奥克兰）免费自助徒步路线：咖啡、肉派、司康饼、海军博物馆、海边游泳、冰淇淋和绝美海景。选好你有多少时间，路线自动调整。",
+  "page.title": "奥克兰德文港免费 City Walk｜自选站点和时长｜Local Deals by Day",
+  "page.description": "奥克兰德文港（德文波特）免费自助徒步路线：咖啡、肉派、司康饼、海军博物馆、海边游泳、冰淇淋和绝美海景。选好你有多少时间，路线自动调整。",
   "Free": "免费",
-  "Devonport Free Walking Tour": "德文波特免费 City Walk",
+  "Devonport Free Walking Tour": "德文港免费 City Walk",
   "Self guided. Pick how long you have, tick the stops you want, follow the map.": "自助路线，不用跟团。选好时长，勾选想去的站点，跟着地图走。",
   "Weather": "天气",
   "Deals": "本地优惠",
@@ -23,7 +23,7 @@
   "This walk is free and always will be.": "这条路线免费，而且永远免费。",
   "No bookings, no guide, no tip at the end. Walk it in any order you like.": "不用预订，没有导游，结束时也不用给小费。顺序随你安排。",
   "Want the history as well?": "还想了解历史？",
-  "The Devonport Business Association has a self-guided heritage walk along Victoria Road, about an hour, covering the landmarks, the buildings and the people who lived and worked there.": "德文波特商业协会（Devonport Business Association）有一条沿 Victoria Road 的自助历史步道，约 1 小时，介绍沿途地标、老建筑，以及曾在这里生活和工作的人。",
+  "The Devonport Business Association has a self-guided heritage walk along Victoria Road, about an hour, covering the landmarks, the buildings and the people who lived and worked there.": "德文港商业协会（Devonport Business Association）有一条沿 Victoria Road 的自助历史步道，约 1 小时，介绍沿途地标、老建筑，以及曾在这里生活和工作的人。",
   "Their map (PDF)": "他们的地图（PDF，英文）",
   "Opening hours and prices change. Check with the venue if it matters. Spotted something wrong, or a stop we have missed?": "营业时间和价格可能变动，重要的话请先向店家确认。发现信息有误，或者我们漏掉了好去处？请发邮件给",
   "Follow the walk on Instagram:": "在 Instagram 上关注这条路线：",
@@ -130,12 +130,12 @@
   "Pick one": "任选一家",
   "{n} min from the wharf": "距码头 {n} 分钟",
   "The rest are under the Op shops button at the top.": "其他店铺请点页面顶部的“二手慈善店”按钮查看。",
-  "Devonport op shops": "德文波特二手慈善店",
+  "Devonport op shops": "德文港二手慈善店",
   "{n} in the village, all within a few minutes of the ferry. Most are run by volunteers, so the hours move around.": "镇上共有 {n} 家，离渡轮码头都只有几分钟路程。大多由志愿者经营，所以营业时间常有变动。",
   "Further out, if you have the day": "稍远一些，适合时间充裕的你",
   "These are off the walk. The last one is a bus ride, not a stroll.": "这些不在步行路线上。最后一家要坐公交车，走路不太现实。",
   "The op shop list is being checked. Back shortly.": "二手慈善店列表正在核实中，稍后回来看看。",
-  "Devonport right now": "德文波特此刻天气",
+  "Devonport right now": "德文港此刻天气",
   "Checking...": "正在查询…",
   "See forecast": "查看预报",
   "Feels like {temp}&deg; &middot; wind {wind} km/h": "体感 {temp}&deg; &middot; 风速 {wind} 公里/小时",
@@ -144,7 +144,7 @@
   "Next few hours": "未来几小时",
   "Weather data by Open-Meteo.com": "天气数据来自 Open-Meteo.com",
   "{openmeteo}, which serves New Zealand from the ECMWF and other global models. For an official warning or a marine forecast use {metservice}.": "{openmeteo}，新西兰数据基于欧洲中期天气预报中心（ECMWF）等全球模型。官方预警和海洋预报请看 {metservice}。",
-  "Devonport weather": "德文波特天气",
+  "Devonport weather": "德文港天气",
   "Could not load the live forecast just now.": "暂时无法加载实时天气预报。",
   "Clear": "晴",
   "Mostly clear": "大致晴朗",
@@ -210,11 +210,11 @@
   },
   "h0e28590f_168": {
    "en": "Flat grass and sealed paths, step free from the ferry terminal. Auckland Council lists access from Victoria Road and Flagstaff Terrace. Fine for a pram or a wheelchair.",
-   "zh": "草地平坦，小路都有铺装，从德文波特渡轮码头过来全程无台阶。奥克兰市议会列出的入口在 Victoria Road 和 Flagstaff Terrace。婴儿车和轮椅都可以轻松通行。"
+   "zh": "草地平坦，小路都有铺装，从德文港渡轮码头过来全程无台阶。奥克兰市议会列出的入口在 Victoria Road 和 Flagstaff Terrace。婴儿车和轮椅都可以轻松通行。"
   },
   "h0ef548b9_132": {
    "en": "Save some room. Dulcie, down on the waterfront later in the walk, is the one people come to Devonport for the smoked cheddar scones.",
-   "zh": "留点肚子。路线后半段海滨的 Dulcie，才是大家专程来德文波特吃烟熏切达司康的地方。"
+   "zh": "留点肚子。路线后半段海滨的 Dulcie，才是大家专程来德文港吃烟熏切达司康的地方。"
   },
   "h0fa3abb4_83": {
    "en": "Amazing vegetarian planner tikka pie. Best vege pie I’ve ever had. 100% must try!",
@@ -294,7 +294,7 @@
   },
   "h2d128440_128": {
    "en": "...what a great little spot tucked away in a corner of Devonport! Great atmosphere, lovely service, and absolutely amazing food.",
-   "zh": "……藏在德文波特一角，真是个很棒的小店！氛围很好，服务贴心，食物绝对惊艳。"
+   "zh": "……藏在德文港一角，真是个很棒的小店！氛围很好，服务贴心，食物绝对惊艳。"
   },
   "h2e2197e2_81": {
    "en": "The most overpriced op shop I have ever entered, absolutely shockingly expensive!",
@@ -358,7 +358,7 @@
   },
   "h4823bb43_154": {
    "en": "classic devonport stop. broad selection including a naval section, war section, etc. great cookbook range. friendly staff. always new stock being donated.",
-   "zh": "德文波特的经典一站。种类很广，有海军专区、战争专区等等。烹饪书选择很多。店员友好。总有新捐赠的书上架。"
+   "zh": "德文港的经典一站。种类很广，有海军专区、战争专区等等。烹饪书选择很多。店员友好。总有新捐赠的书上架。"
   },
   "h4ee3bc54_110": {
    "en": "Our family loves this sushi cafe - we can always find a seat, the service is quick, and the food is delicious.",
@@ -386,7 +386,7 @@
   },
   "h54e95db5_17": {
    "en": "Devonport Library",
-   "zh": "Devonport Library（德文波特图书馆）"
+   "zh": "Devonport Library（德文港图书馆）"
   },
   "h559cb7d8_23": {
    "en": "Toilets, shade and wifi",
@@ -450,7 +450,7 @@
   },
   "h5fe19ec6_233": {
    "en": "Step free off the ferry and out onto Marine Square, and the village end of the walk is flat. The terminal sits in the Devonport Wharf building at the bottom of Victoria Road. Getting here costs a ferry fare; being here costs nothing.",
-   "zh": "下渡轮走到 Marine Square 全程无台阶，步行路线的小镇这一段也都是平路。德文波特渡轮码头位于 Victoria Road 坡底的 Devonport Wharf 大楼内。来这里要付渡轮票钱，到了这里则不花一分钱。"
+   "zh": "下渡轮走到 Marine Square 全程无台阶，步行路线的小镇这一段也都是平路。德文港渡轮码头位于 Victoria Road 坡底的 Devonport Wharf 大楼内。来这里要付渡轮票钱，到了这里则不花一分钱。"
   },
   "h60e131a2_7": {
    "en": "Op shop",
@@ -490,7 +490,7 @@
   },
   "h6e88de68_86": {
    "en": "Popped in whilst visiting Devonport in this pub that used to be a Bank of New Zealand.",
-   "zh": "游览德文波特时顺路进了这家酒吧，这里以前是一家 Bank of New Zealand 银行。"
+   "zh": "游览德文港时顺路进了这家酒吧，这里以前是一家 Bank of New Zealand 银行。"
   },
   "h6e8ad243_138": {
    "en": "Rates 1.7 on Google, and almost every low review says the same thing: the prices. Good stock and long hours, but it is not a bargain shop.",
@@ -510,7 +510,7 @@
   },
   "h73a06d20_289": {
    "en": "The whole promenade is flat sealed footpath. Google walking directions give 19 minutes and 1.4 km from the ferry terminal to the Torpedo Bay Navy Museum along King Edward Parade. Auckland Council calls this stretch the Devonport to Naval Base Path. Pram and wheelchair friendly end to end.",
-   "zh": "整条海滨步道都是平坦的铺装人行道。根据谷歌步行导航，从德文波特渡轮码头沿 King Edward Parade 走到鱼雷湾（Torpedo Bay）的海军博物馆需19分钟，全程1.4公里。奥克兰市议会把这一段叫作 Devonport to Naval Base Path。从头到尾都适合婴儿车和轮椅。"
+   "zh": "整条海滨步道都是平坦的铺装人行道。根据谷歌步行导航，从德文港渡轮码头沿 King Edward Parade 走到鱼雷湾（Torpedo Bay）的海军博物馆需19分钟，全程1.4公里。奥克兰市议会把这一段叫作 Devonport to Naval Base Path。从头到尾都适合婴儿车和轮椅。"
   },
   "h752ada13_65": {
    "en": "Free for NZ residents, $15 for international visitors 18 and over",
@@ -598,11 +598,11 @@
   },
   "h99052806_28": {
    "en": "Free Walking Tours Devonport",
-   "zh": "德文波特免费 City Walk"
+   "zh": "德文港免费 City Walk"
   },
   "h99ed8802_16": {
    "en": "Devonport Museum",
-   "zh": "Devonport Museum（德文波特博物馆）"
+   "zh": "Devonport Museum（德文港博物馆）"
   },
   "h9c830bc0_14": {
    "en": "Corelli's Cafe",
@@ -662,7 +662,7 @@
   },
   "had700dda_217": {
    "en": "Flat the whole way from the village along the King Edward Parade footpath. Google walking directions give 19 minutes and 1.4 km from the ferry terminal to the Navy Museum. Pram and wheelchair friendly on the footpath.",
-   "zh": "从小镇沿 King Edward Parade 的人行道一路都是平路。根据谷歌步行导航，从德文波特渡轮码头到海军博物馆需19分钟，全程1.4公里。在人行道上，婴儿车和轮椅都方便通行。"
+   "zh": "从小镇沿 King Edward Parade 的人行道一路都是平路。根据谷歌步行导航，从德文港渡轮码头到海军博物馆需19分钟，全程1.4公里。在人行道上，婴儿车和轮椅都方便通行。"
   },
   "hb08afda6_66": {
    "en": "New Zealand's oldest purpose-built picture theatre, opened in 1912",
@@ -682,7 +682,7 @@
   },
   "hb6198c4a_24": {
    "en": "Devonport Ferry Terminal",
-   "zh": "Devonport Ferry Terminal（德文波特渡轮码头）"
+   "zh": "Devonport Ferry Terminal（德文港渡轮码头）"
   },
   "hb73ab993_31": {
    "en": "The cheese scone was perfection",
@@ -762,7 +762,7 @@
   },
   "hd1081462_30": {
    "en": "Devonport Beach and waterfront",
-   "zh": "Devonport Beach（德文波特海滩与海滨）"
+   "zh": "Devonport Beach（德文港海滩与海滨）"
   },
   "hd1556fe4_12": {
    "en": "Whites Dairy",
@@ -774,7 +774,7 @@
   },
   "hd329b205_97": {
    "en": "Colourful shop selling interesting second -hand goods donated from residents living in Devonport.",
-   "zh": "色彩缤纷的小店，出售德文波特居民捐赠的各种有趣二手物品。"
+   "zh": "色彩缤纷的小店，出售德文港居民捐赠的各种有趣二手物品。"
   },
   "hd3d46963_63": {
    "en": "Very friendly staff! Lots of flavored chocolate to choose from.",
@@ -858,7 +858,7 @@
   },
   "hef6a372e_673": {
    "en": "A real climb, but a short one. Google walking directions from the ferry terminal give 8 minutes and 550 m via Victoria Road and label the route mostly flat, so treat that as the time to the foot of the maunga rather than to the tihi; reviewers put the climb itself at about 10 to 15 minutes. Paths are sealed. The summit road is permanently closed to private motor vehicles, so nobody drives to the top, but people with limited mobility and their drivers can get an access code on the day of their visit to open the barrier arm (Tupuna Maunga Authority). The main entrance on Kerr Street is gated: 7am to 8:30pm in summer and 7am to 7pm in winter (Tupuna Maunga Authority).",
-   "zh": "确实要爬坡，但路程不长。谷歌步行导航显示，从德文波特渡轮码头经 Victoria Road 步行8分钟、550米，并标注路线大部分平坦，所以这个时间应理解为走到火山（maunga）山脚，而不是到山顶（tihi）；据评论者说，爬坡本身大约要10到15分钟。道路都有铺装。山顶车道永久禁止私家机动车通行，所以没有人能开车到山顶；不过据祖先火山管理局（Tūpuna Maunga Authority）介绍，行动不便的人及其司机可以在到访当天获取通行码，打开道闸。Kerr Street 上的主入口设有闸门：夏季7:00至20:30开放，冬季7:00至19:00开放（祖先火山管理局）。"
+   "zh": "确实要爬坡，但路程不长。谷歌步行导航显示，从德文港渡轮码头经 Victoria Road 步行8分钟、550米，并标注路线大部分平坦，所以这个时间应理解为走到火山（maunga）山脚，而不是到山顶（tihi）；据评论者说，爬坡本身大约要10到15分钟。道路都有铺装。山顶车道永久禁止私家机动车通行，所以没有人能开车到山顶；不过据祖先火山管理局（Tūpuna Maunga Authority）介绍，行动不便的人及其司机可以在到访当天获取通行码，打开道闸。Kerr Street 上的主入口设有闸门：夏季7:00至20:30开放，冬季7:00至19:00开放（祖先火山管理局）。"
   },
   "hef81f7f1_61": {
    "en": "Incredible range of books. Plan to spend a long time browsing",

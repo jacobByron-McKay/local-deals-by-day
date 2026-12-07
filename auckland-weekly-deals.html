@@ -123,6 +123,43 @@ function setLang(l) {
   if ((u.searchParams.get("utm_content") || "").toLowerCase() === "zh") u.searchParams.delete("utm_content");
   if (u.toString() === location.href) location.reload(); else location.replace(u.toString());
 }
+
+// ---------- AMAP (高德地图) LINKS, Chinese mode only ----------
+// Google Maps and OpenStreetMap tiles are blocked for visitors roaming on Chinese carriers,
+// so in Chinese mode every venue with real coordinates also gets an Amap link (Amap's
+// marker URI takes LONGITUDE first). English mode never calls any of this.
+// Venues never geocoded on their own sit on a suburb-centre placeholder in venues.json
+// (the Devonport one is the point build_legs.py refuses to route from); a pin there would
+// be confidently wrong, so those get no Amap link at all.
+var AMAP_PLACEHOLDERS = [[-36.82973, 174.79754], [-36.78782, 174.77299]];
+var AMAP_FERRY = { name: "Devonport Ferry Terminal（德文港渡轮码头）", lat: -36.8333687, lng: 174.7956315 };
+function amapUrl(name, lat, lng) {
+  if (typeof lat !== "number" || typeof lng !== "number" || !isFinite(lat) || !isFinite(lng)) return "";
+  for (var i = 0; i < AMAP_PLACEHOLDERS.length; i++) {
+    if (Math.round(lat * 1e5) === Math.round(AMAP_PLACEHOLDERS[i][0] * 1e5) &&
+        Math.round(lng * 1e5) === Math.round(AMAP_PLACEHOLDERS[i][1] * 1e5)) return "";
+  }
+  return "https://uri.amap.com/marker?position=" + lng.toFixed(6) + "," + lat.toFixed(6) +
+    "&name=" + encodeURIComponent(name || "") + "&src=localdealsbyday&coordinate=wgs84&callnative=1";
+}
+function amapAttr(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+// The 高德地图 button for one venue, as HTML. "" in English mode or without real coordinates.
+function amapLink(name, v, cls) {
+  if (!IS_ZH || !v) return "";
+  var u = amapUrl(name, v.lat, v.lng);
+  if (!u) return "";
+  return '<a class="' + cls + '" href="' + amapAttr(u) + '" target="_blank" rel="noopener" data-amap-venue="' +
+    amapAttr(name) + '">高德地图</a>';
+}
+// GA4 event for every Amap click (the best on-site sign of a visitor meaning to go somewhere).
+// Never allowed to throw: gtag can be missing, or its script blocked behind the firewall.
+function trackAmap(name, page) {
+  try { if (typeof window.gtag === "function") window.gtag("event", "amap_click", { venue: name, page: page }); } catch (e) {}
+}
+if (IS_ZH) document.addEventListener("click", function (e) {
+  var a = e.target && e.target.closest && e.target.closest("a[data-amap-venue]");
+  if (a) trackAmap(a.getAttribute("data-amap-venue"), "deals");
+}, true);
 </script>
 <style>
   html.i18n-loading body { visibility: hidden; }
@@ -409,6 +446,15 @@ function setLang(l) {
   .map-count { font-size:12px; color:var(--ink-muted); }
   .map-close { margin-left:auto; background:none; border:0; font-size:26px; line-height:1; color:var(--ink-muted); cursor:pointer; padding:0 4px; }
   .map-canvas { flex:1; width:100%; }
+  /* Chinese mode only: laid over the map when its tiles cannot load (OpenStreetMap is
+     blocked for China-routed phones), pointing at Amap instead of a blank grey map. */
+  .amap-fallback { position:absolute; top:10px; left:54px; z-index:1000;   /* just right of the zoom buttons */
+    width:max-content; max-width:calc(100% - 64px); box-sizing:border-box; display:flex; align-items:center; gap:8px;
+    padding:9px 8px 9px 14px; border-radius:10px; background:var(--card); color:var(--ink); border:1px solid var(--border);
+    box-shadow:0 6px 20px rgba(22,38,58,0.18);
+    font:14px/1.45 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif; }
+  .leaflet-container .amap-fallback a { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+  .amap-fallback button { background:none; border:0; font-size:20px; line-height:1; color:var(--ink-muted); cursor:pointer; padding:2px 4px; }
   /* Map venue search + autocomplete */
   .map-search { position:relative; flex:1 1 190px; min-width:150px; max-width:280px; }
   .map-search input { width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:7px 30px 7px 11px;
@@ -534,7 +580,7 @@ function setLang(l) {
 
 <!-- Info banner -->
 <div id="infoBanner" class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
-  302 deals across 61 venues &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd &middot; Updated November 2026
+  302 deals across 61 venues &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd &middot; Updated December 2026
 </div>
 
 <!-- Community action notice. Points at the Community Action section further down the page.
@@ -1265,6 +1311,16 @@ function renderEventOfMonth() {
   const mapLink = document.getElementById("eomMap");
   if (mapUrl) { mapLink.href = mapUrl; mapLink.style.display = ""; }
   else        { mapLink.style.display = "none"; }
+  if (IS_ZH) {
+    // Built here rather than in the HTML so English mode's markup stays exactly as it was.
+    let am = document.getElementById("eomAmap");
+    const amHtml = amapLink(ev.venue, venue, "eom-btn ghost");
+    if (am) am.remove();
+    if (amHtml) {
+      mapLink.insertAdjacentHTML("afterend", amHtml);
+      mapLink.nextElementSibling.id = "eomAmap";
+    }
+  }
 
   const srcLink = document.getElementById("eomSrc");
   if (ev.source_url) { srcLink.href = ev.source_url; srcLink.style.display = ""; }
@@ -1422,10 +1478,12 @@ function renderVenueProfile(name) {
   const meta = [v.category_hint && t(v.category_hint), v.suburb && t(v.suburb), rating].filter(Boolean).join(" &middot; ");
   const act = [];
   if (v.google_maps_url) act.push(`<a class="vp-btn" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; ${t("Map &amp; directions")}</a>`);
+  const amapBtn = amapLink(name, v, "vp-btn");   // Chinese mode only
+  if (amapBtn) act.push(amapBtn);
   if (v.website)   act.push(`<a class="vp-btn" href="${v.website}" target="_blank" rel="noopener">${t("Website")}</a>`);
   if (v.facebook)  act.push(`<a class="vp-btn" href="${v.facebook}" target="_blank" rel="noopener">Facebook</a>`);
   if (v.instagram) act.push(`<a class="vp-btn" href="${v.instagram}" target="_blank" rel="noopener">Instagram</a>`);
-  const googleBit = v.google_rating ? `<span class="vr-google" title="${t("Google rating")}">Google &#9733; ${v.google_rating}</span>` : "";
+  const googleBit =v.google_rating ? `<span class="vr-google" title="${t("Google rating")}">Google &#9733; ${v.google_rating}</span>` : "";
   const seen = new Set();
   const distinct = deals.filter(d => { const s = dealSlug(d); if (seen.has(s)) return false; seen.add(s); return true; });
   const dealsHtml = distinct.length ? distinct.map(d => {
@@ -1492,7 +1550,7 @@ function renderDealDetail(slug) {
     <div class="vp-actions"><button type="button" class="wd-plan-add wd-plan-add-detail" data-plan-add="${slug}" data-plan-label-on="&#10003; ${t("In your plan")}" data-plan-label-off="&#43; ${t("Add to plan")}" aria-label="${t("Add this deal to your plan")}">&#43; ${t("Add to plan")}</button></div>
     ${d.desc ? `<p class="vp-deal-desc" style="font-size:14px;margin-top:8px;">${tc(d.desc)}</p>` : ""}
     <div class="vp-actions">
-      ${v.google_maps_url ? `<a class="vp-btn primary" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; ${t("Open in Google Maps")}</a>` : ""}
+      ${v.google_maps_url ? `<a class="vp-btn primary" href="${v.google_maps_url}" target="_blank" rel="noopener">&#128205; ${t("Open in Google Maps")}</a>` : ""}${amapLink(d.venue, v, "vp-btn")}
       ${d.source_url ? `<a class="vp-btn" href="${d.source_url}" target="_blank" rel="noopener">${t("Source")}</a>` : ""}
     </div>
 
@@ -1657,7 +1715,13 @@ function renderUpcoming(upcomingDeals) {
 // ---------- UTILS ----------
 function formatTime(t) {
   if (!t) return "";
-  const [h, m] = t.split(":").map(Number);
+  // Accepts "17:00" and the looser values that slipped into the data ("5pm", "5.30pm", "5:30 pm").
+  const tm = String(t).trim().toLowerCase().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/);
+  if (!tm) return String(t);
+  let h = Number(tm[1]);
+  const m = tm[2] ? Number(tm[2]) : 0;
+  if (tm[3] === "pm" && h < 12) h += 12;
+  if (tm[3] === "am" && h === 12) h = 0;
   if (IS_ZH) return `${h}:${String(m || 0).padStart(2, "0")}`;   // 24-hour clock reads best in Chinese
   const period = h >= 12 ? "pm" : "am";
   const h12 = h % 12 === 0 ? 12 : h % 12;
@@ -2164,9 +2228,11 @@ loadData().then(() => {
 <script>
 // Deals map (Leaflet + OpenStreetMap, lazy-loaded on first open)
 (function(){
-  var CDN = { lcss:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', ljs:'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-    mcss1:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css', mcss2:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css',
-    mjs:'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js' };
+  // Self-hosted under /vendor/ (unpkg is unreliable from China). Leaflet must stay at exactly
+  // 1.9.4: the popups rely on its private _adjustPan(). See build-public.mjs for the hashes.
+  var CDN = { lcss:'/vendor/leaflet-1.9.4/leaflet.css', ljs:'/vendor/leaflet-1.9.4/leaflet.js',
+    mcss1:'/vendor/leaflet.markercluster-1.5.3/MarkerCluster.css', mcss2:'/vendor/leaflet.markercluster-1.5.3/MarkerCluster.Default.css',
+    mjs:'/vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js' };
   var AKL = [-36.8330, 174.7960]; // Devonport/Takapuna area
   var view = document.getElementById('mapView'), canvas = document.getElementById('mapCanvas');
   var daySel = document.getElementById('mapDaySelect'), countEl = document.getElementById('mapCount');
@@ -2192,7 +2258,41 @@ loadData().then(() => {
     // button that dumped every one of the venue's deals into the plan at once.
     var items = shown.map(function(d){ var tm = (d.start && d.end) ? formatTime(d.start)+'–'+formatTime(d.end) : (d.start ? (IS_ZH ? t('from {time}', { time: formatTime(d.start) }) : 'from '+formatTime(d.start)) : ''); return '<div class="map-popup-deal"><span class="map-popup-when">'+t(d.day || 'Deal')+(tm ? ' · '+tm : '')+'</span><br>'+(tc(d.title) || '')+'<button type="button" class="map-popup-add-one" data-plan-add="'+dealSlug(d)+'" data-plan-label-on="&#10003; '+t('In plan')+'" data-plan-label-off="&#43; '+t('Plan')+'">&#43; '+t('Plan')+'</button></div>'; }).join('');
     return '<div class="map-popup-name">'+name+'</div>'+items+
-      '<a class="map-popup-btn" data-map-venue="'+slug+'">'+t('View details &amp; rate')+' &rarr;</a>';
+      '<a class="map-popup-btn" data-map-venue="'+slug+'">'+t('View details &amp; rate')+' &rarr;</a>'+
+      amapLink(name, v, 'map-popup-btn');   // Chinese mode only, "" in English
+  }
+  // Chinese mode only. If OpenStreetMap tiles are blocked (China-routed phones), no tile ever
+  // loads and the map is a blank grey box, so after about 6 seconds without a single tile lay
+  // a small notice over it pointing at Amap: the venue whose popup is open, else the ferry.
+  // Counted from the first tile request rather than the first tileerror, because a firewall
+  // often stalls a request for far longer than 6 s before it errors. It goes away by itself
+  // as soon as any tile loads, so a slow but working connection only sees it briefly.
+  var amapFocus = null;   // { href, name } of the open popup's 高德地图 link
+  function watchTiles(layer){
+    var loaded = false, timer = null, box = null;
+    function target(){ return amapFocus || { href: amapUrl(AMAP_FERRY.name, AMAP_FERRY.lat, AMAP_FERRY.lng), name: AMAP_FERRY.name }; }
+    function paint(){
+      if (!box) return;
+      var tg = target(), a = box.querySelector('a');
+      a.href = tg.href; a.setAttribute('data-amap-venue', tg.name);
+    }
+    function show(){
+      if (loaded || box || !map) return;
+      box = L.DomUtil.create('div', 'amap-fallback', map.getContainer());
+      box.setAttribute('role', 'status');
+      box.innerHTML = '<span>地图无法加载？<a target="_blank" rel="noopener">请用高德地图打开</a></span>' +
+        '<button type="button" aria-label="关闭">&times;</button>';
+      L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+      box.querySelector('button').addEventListener('click', function(){ if (box){ box.remove(); box = null; } });
+      paint();
+    }
+    function arm(){ if (!timer && !loaded) timer = setTimeout(show, 6000); }
+    layer.on('loading tileerror', arm);
+    layer.on('tileload', function(){ loaded = true; clearTimeout(timer); if (box){ box.remove(); box = null; } });
+    map.on('popupopen', function(e){
+      var el = e.popup.getElement(), a = el && el.querySelector('a[data-amap-venue]');
+      if (a){ amapFocus = { href: a.href, name: a.getAttribute('data-amap-venue') }; paint(); }
+    });
   }
   function rebuild(){
     if (!map) return;
@@ -2211,7 +2311,7 @@ loadData().then(() => {
   function openMap(){
     view.classList.add('open'); view.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; countEl.textContent = t('Loading map…');
     ensureLeaflet().then(function(){
-      if (!map){ map = L.map(canvas).setView(AKL, 13); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(map); buildDaySelect(); daySel.addEventListener('change', rebuild); }
+      if (!map){ map = L.map(canvas).setView(AKL, 13); var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }); if (IS_ZH) watchTiles(tiles); tiles.addTo(map); buildDaySelect(); daySel.addEventListener('change', rebuild); }
       setTimeout(function(){
         map.invalidateSize(); rebuild();
         // Frame the venues we actually have. The hardcoded AKL centre at z13 shows half of

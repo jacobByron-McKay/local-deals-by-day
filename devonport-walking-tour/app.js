@@ -77,6 +77,40 @@
       return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c];
     });
   }
+
+  /* --------------------------------------------------------- Amap (高德地图) */
+  // Chinese mode only. Google Maps and OpenStreetMap tiles are blocked for
+  // visitors roaming on Chinese carriers, so every Google Maps link on the page
+  // gets a 高德地图 (Amap) link beside it. Amap's marker URI takes LONGITUDE
+  // first. Any other language shows none, so its HTML is exactly as before.
+  var AMAP_ON = I18N.lang === 'zh';
+  var AMAP_FERRY = { slug: 'devonport-ferry-terminal', name: 'Devonport Ferry Terminal', lat: -36.8333687, lng: 174.7956315 };
+  // The shared Devonport placeholder in venues.json (see build_legs.py): a pin
+  // there would be confidently wrong, so it never gets a link.
+  function amapUrl(name, lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number' || !isFinite(lat) || !isFinite(lng)) return '';
+    if (Math.round(lat * 1e5) === -3682973 && Math.round(lng * 1e5) === 17479754) return '';
+    return 'https://uri.amap.com/marker?position=' + lng.toFixed(6) + ',' + lat.toFixed(6) +
+      '&name=' + encodeURIComponent(name || '') + '&src=localdealsbyday&coordinate=wgs84&callnative=1';
+  }
+  // label is the name on Amap's pin, as this page shows it; gaName is the English
+  // name, so the GA4 event reads the same in every language.
+  function amapLink(cls, label, gaName, lat, lng) {
+    if (!AMAP_ON) return '';
+    var u = amapUrl(label, lat, lng);
+    return u ? '<a class="' + cls + '" href="' + esc(u) + '" target="_blank" rel="noopener" data-amap-venue="' +
+      esc(gaName) + '">高德地图</a>' : '';
+  }
+  // GA4 event on every Amap click. Never allowed to throw: gtag can be missing,
+  // or its script blocked behind the firewall.
+  function trackAmap(name) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'amap_click', { venue: name, page: 'tour' }); } catch (e) {}
+  }
+  if (AMAP_ON) document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-amap-venue]');
+    if (a) trackAmap(a.getAttribute('data-amap-venue'));
+  }, true);
+
   /* ----------------------------------------------------------------- photos */
   // Stop photos are self-hosted, openly licensed files (img/stops/). A stop
   // without one, and any photo that fails to load, gets the same placeholder,
@@ -539,12 +573,43 @@
            .setView([DEVONPORT.lat, DEVONPORT.lng], 15);
     // Leaflet's own zoom control, added by hand only so its button titles translate.
     L.control.zoom({ zoomInTitle: t('Zoom in'), zoomOutTitle: t('Zoom out') }).addTo(MAP);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var tiles = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19, attribution: '&copy; OpenStreetMap'
-    }).addTo(MAP);
+    });
+    if (AMAP_ON) watchTiles(tiles);
+    tiles.addTo(MAP);
     MAP.on('click', function () { /* keeps taps from falling through to the page */ });
     LAYER = L.layerGroup().addTo(MAP);
     return MAP;
+  }
+
+  // Chinese mode only. OpenStreetMap tiles are blocked for China-routed phones,
+  // which leaves a blank grey map, so after about 6 seconds without a single
+  // tile, lay a small notice over the map with an Amap link to the ferry
+  // terminal, where every visitor starts. Counted from the first tile request,
+  // not the first tileerror, because a firewall often stalls a request for far
+  // longer than 6 s before it errors. The notice goes as soon as any tile loads.
+  function watchTiles(layer) {
+    var loaded = false, timer = null, box = null;
+    function show() {
+      if (loaded || box || !MAP) return;
+      var f = stopBySlug(AMAP_FERRY.slug) || AMAP_FERRY;
+      var lat = typeof f.lat === 'number' ? f.lat : AMAP_FERRY.lat, lng = typeof f.lng === 'number' ? f.lng : AMAP_FERRY.lng;
+      box = L.DomUtil.create('div', 'amap-fallback', MAP.getContainer());
+      box.setAttribute('role', 'status');
+      box.innerHTML = '<span>地图无法加载？<a href="' + esc(amapUrl(tc(f.name), lat, lng)) +
+        '" target="_blank" rel="noopener" data-amap-venue="' + esc(f.name) + '">请用高德地图打开</a></span>' +
+        '<button type="button" aria-label="关闭">&times;</button>';
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.disableScrollPropagation(box);
+      box.querySelector('button').addEventListener('click', function () { if (box) { box.remove(); box = null; } });
+    }
+    function arm() { if (!timer && !loaded) timer = setTimeout(show, 6000); }
+    layer.on('loading tileerror', arm);
+    layer.on('tileload', function () {
+      loaded = true; clearTimeout(timer);
+      if (box) { box.remove(); box = null; }
+    });
   }
 
   function renderMap(it) {
@@ -579,7 +644,8 @@
         '<span style="color:#5a6478;">' + t('Arrive about {time}', { time: fmtMin(row.arrive) }) + '</span><br>' +
         '<div class="pop-actions">' +
           (s.google_maps_url ? '<a class="pop-btn pop-gmaps" href="' + esc(s.google_maps_url) +
-            '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' : '') +
+            '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' +
+            amapLink('pop-btn pop-amap', tc(s.name), s.name, s.lat, s.lng) : '') +
           '<button type="button" class="pop-btn pop-more" data-pop="' + esc(s.slug) + '">' + t('More about this stop') + '</button>' +
         '</div>',
         // keep the popup clear of the zoom buttons in the top-left corner
@@ -600,7 +666,8 @@
             '<span style="color:#5a6478;">' + t('Op shop option {letter}', { letter: PICK_LETTERS.charAt(k) }) + ' &middot; ' + esc(opHoursToday(o)) + '</span>' +
             '<div class="pop-actions">' +
               (o.google_maps_url ? '<a class="pop-btn pop-gmaps" href="' + esc(o.google_maps_url) +
-                '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' : '') +
+                '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' +
+                amapLink('pop-btn pop-amap', o.name, o.name, o.lat, o.lng) : '') +
             '</div>', { autoPanPaddingTopLeft: L.point(56, 16) });
       });
     });
@@ -724,7 +791,8 @@
             (o.google_rating ? '&#9733; ' + o.google_rating + (o.review_count ? ' ' + (o.review_count === 1 ? t('({n} Google review)', { n: 1 }) : t('({n} Google reviews)', { n: o.review_count })) + ' &middot; ' : ' &middot; ') : '') +
             esc(opHoursToday(o)) + '</p>' +
           (o.google_maps_url ? '<a class="btn small" href="' + esc(o.google_maps_url) +
-            '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' : '') +
+            '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' +
+            amapLink('btn small', o.name, o.name, o.lat, o.lng) : '') +
         '</div>';
       }).join('') +
       '<p class="hint">' + t('The rest are under the Op shops button at the top.') + '</p>';
@@ -775,7 +843,8 @@
       (s.pick ? pickBlock(s) : '<div class="sec-title">' + t('Opening hours') + '</div>' + hoursTable(s)) +
       '<div class="mh-actions">' +
         (s.google_maps_url ? '<a class="btn primary" href="' + esc(s.google_maps_url) +
-          '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' : '') +
+          '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' +
+          amapLink('btn', tc(s.name), s.name, s.lat, s.lng) : '') +
         (s.website ? '<a class="btn" href="' + esc(s.website) + '" target="_blank" rel="noopener">' + t('Website') + '</a>' : '') +
         (s.phone ? '<a class="btn" href="tel:' + esc(s.phone.replace(/\s/g, '')) + '">' + t('Call') + '</a>' : '') +
       '</div>' +
@@ -807,6 +876,7 @@
       slug: 'opshop-' + slug, name: o.name, cat: 'opshop', address: o.address,
       google_rating: o.google_rating, review_count: o.review_count,
       google_maps_url: o.google_maps_url, website: o.website, phone: o.phone,
+      lat: o.lat, lng: o.lng,   // only read by the Chinese-mode Amap link
       hours: opHoursForTable(o.hours), photo: o.photo, photo_credit: o.photo_credit,
       reviews: o.reviews || [],
       writeup: o.writeup || '', free: false, dwell_min: o.dwell_min || 20,
@@ -844,7 +914,8 @@
           }).join('') +
           '<div class="mh-actions">' +
             (o.google_maps_url ? '<a class="btn small primary" href="' + esc(o.google_maps_url) +
-              '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' : '') +
+              '" target="_blank" rel="noopener">' + t('Open in Google Maps') + '</a>' +
+              amapLink('btn small', o.name, o.name, o.lat, o.lng) : '') +
             (o.website ? '<a class="btn small" href="' + esc(o.website) +
               '" target="_blank" rel="noopener">' + t('Website') + '</a>' : '') +
           '</div></div>';
