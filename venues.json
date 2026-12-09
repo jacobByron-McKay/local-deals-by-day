@@ -682,7 +682,7 @@
   {
     "venue": "Nicolino Restaurant & Cube Bar",
     "suburb": "Devonport",
-    "address": "Devonport",
+    "address": "103 Victoria Road, Devonport, Auckland",
     "category_hint": "restaurant-bar",
     "website": "https://nicolino.co.nz",
     "facebook": "https://www.facebook.com/NicolinoRestaurantCubeBar",
@@ -691,8 +691,8 @@
     "is_chain": false,
     "google_rating": 4.5,
     "google_maps_url": "https://www.google.com/maps/place/The+Nicolino+Restaurant+%26+Cube+Bar/@-36.8290156,174.797656,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37c33a12871d:0x603997a8ba9b412a!8m2!3d-36.8290156!4d174.797656!16s%2Fg%2F1tdqhnm4",
-    "lat": -36.829731,
-    "lng": 174.797538,
+    "lat": -36.8290887,
+    "lng": 174.7976116,
     "hours": {
       "mon": [
         [
@@ -736,7 +736,8 @@
           "21:00"
         ]
       ]
-    }
+    },
+    "geocode_source": "OSM named place (Nominatim), 2026-12-10"
   },
   {
     "venue": "Hemingways Devonport",
@@ -901,7 +902,7 @@
   {
     "venue": "Danryu",
     "suburb": "Devonport",
-    "address": "Devonport",
+    "address": "10 Victoria Road, Devonport, Auckland",
     "category_hint": "restaurant",
     "website": null,
     "facebook": null,
@@ -910,8 +911,8 @@
     "is_chain": false,
     "google_rating": 4.9,
     "google_maps_url": "https://www.google.com/maps/search/Danryu+Devonport+Auckland",
-    "lat": -36.829731,
-    "lng": 174.797538,
+    "lat": -36.830356,
+    "lng": 174.7981227,
     "hours": {
       "mon": [],
       "tue": [
@@ -950,7 +951,8 @@
           "21:30"
         ]
       ]
-    }
+    },
+    "geocode_source": "OSM named place (Nominatim), 2026-12-10"
   },
   {
     "venue": "The Flying Rickshaw",
@@ -1558,7 +1560,7 @@
   {
     "venue": "Tiny Triumphs",
     "suburb": "Devonport",
-    "address": "Devonport",
+    "address": "Clarence Street, Devonport, Auckland",
     "category_hint": "bar",
     "website": "https://tinytriumphs.co.nz (currently returns a server error \u2014 site appears down)",
     "facebook": "https://www.facebook.com/TinyTriumphs/",
@@ -1567,8 +1569,8 @@
     "is_chain": false,
     "google_rating": 4.7,
     "google_maps_url": "https://www.google.com/maps/search/Tiny+Triumphs+Devonport+Auckland",
-    "lat": -36.829731,
-    "lng": 174.797538,
+    "lat": -36.8307353,
+    "lng": 174.7971478,
     "hours": {
       "mon": [
         [
@@ -1612,7 +1614,8 @@
           "23:00"
         ]
       ]
-    }
+    },
+    "geocode_source": "OSM named place (Nominatim), 2026-12-10"
   },
   {
     "venue": "Signal Hill",
@@ -3505,9 +3508,8 @@
     "notes": "Mexican cantina (Joylab/Star Group)",
     "google_rating": 4.7,
     "google_maps_url": "https://www.google.com/maps/place/Rosie's+Red-Hot+Cantina+-+Takapuna/@-36.7871483,174.7740358,17z/data=!3m1!4b1!4m6!3m5!1s0x6d0d37d7ce9fb9cd:0x7cb095ebd1cbf382!8m2!3d-36.7871483!4d174.7740358!16s%2Fg%2F11w9x6d9hr",
-    "lat": -36.787821,
-    "lng": 174.772991,
-    "geo_approx": true,
+    "lat": -36.7871483,
+    "lng": 174.7740358,
     "hours": {
       "mon": [
         [
@@ -3551,7 +3553,8 @@
           "21:00"
         ]
       ]
-    }
+    },
+    "geocode_source": "Google Maps place link on file, 2026-12-10"
   },
   {
     "venue": "Sake Bar Nippon",

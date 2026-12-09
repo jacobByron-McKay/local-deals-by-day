@@ -1,10 +1,10 @@
 {
  "_about": "Chinese (Simplified) for the Devonport walking tour. \"ui\": interface text keyed by the exact English (t() in app.js, static text in index.html). \"content\": tour-data.json text keyed by i18nKey(English), so changed English shows in English until translated again. Check with: python tools/i18n_missing.py --tour. See I18N.md.",
  "ui": {
-  "page.title": "奥克兰德文港免费 City Walk｜自选站点和时长｜Local Deals by Day",
+  "page.title": "奥克兰德文波特（德文港）免费 City Walk｜自选站点和时长｜Local Deals by Day",
   "page.description": "奥克兰德文港（德文波特）免费自助徒步路线：咖啡、肉派、司康饼、海军博物馆、海边游泳、冰淇淋和绝美海景。选好你有多少时间，路线自动调整。",
   "Free": "免费",
-  "Devonport Free Walking Tour": "德文港免费 City Walk",
+  "Devonport Free Walking Tour": "德文波特免费 City Walk",
   "Self guided. Pick how long you have, tick the stops you want, follow the map.": "自助路线，不用跟团。选好时长，勾选想去的站点，跟着地图走。",
   "Weather": "天气",
   "Deals": "本地优惠",
@@ -598,7 +598,7 @@
   },
   "h99052806_28": {
    "en": "Free Walking Tours Devonport",
-   "zh": "德文港免费 City Walk"
+   "zh": "德文波特免费 City Walk"
   },
   "h99ed8802_16": {
    "en": "Devonport Museum",

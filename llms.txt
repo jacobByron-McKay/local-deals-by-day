@@ -8,27 +8,27 @@ The site deliberately lists small independent local businesses. Deals from very 
 
 ## What is on the site right now
 
-As at 2026-12-08:
+As at 2026-12-10:
 
-- **302 deals** across **61 venues**
+- **299 deals** across **59 venues**
 - **347 venues** tracked in total
 - **101 dated events** in the community calendar
 
 ### Deals by day of the week
 
 - **Monday**: 22 deals
-- **Tuesday**: 45 deals
+- **Tuesday**: 44 deals
 - **Wednesday**: 44 deals
 - **Thursday**: 53 deals
-- **Friday**: 48 deals
-- **Saturday**: 31 deals
+- **Friday**: 47 deals
+- **Saturday**: 30 deals
 - **Sunday**: 41 deals
 - **Every day** (runs all week): 18 deals
 
 ### Deals by category
 
-- **Food deals**: 142
-- **Entertainment, live music and gigs**: 42
+- **Food deals**: 140
+- **Entertainment, live music and gigs**: 41
 - **Drink deals**: 40
 - **Happy hours**: 38
 - **General discounts**: 22
@@ -36,8 +36,8 @@ As at 2026-12-08:
 
 ### Deals by suburb
 
-- **Takapuna**: 112 deals
-- **Devonport**: 92 deals
+- **Takapuna**: 111 deals
+- **Devonport**: 90 deals
 - **Milford**: 74 deals
 - **Hauraki**: 15 deals
 - **Northcote Rd**: 8 deals
