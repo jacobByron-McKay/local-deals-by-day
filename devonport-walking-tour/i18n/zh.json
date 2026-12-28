@@ -168,6 +168,7 @@
   "Stop following me": "停止定位",
   "Could not get your location": "无法获取你的位置",
   "Stops and hours last checked {date}.": "站点和营业时间最后核实于 {date}。",
+  "Holiday hours: until 5 January some places open later or close early, so check before you go.": "假日营业时间：1月5日前，部分店家会晚开门或提早关门，出发前请先确认。",
   "The walk did not load": "路线没有加载出来",
   "Something went wrong fetching the tour. Give the page a refresh.": "加载路线时出了点问题，请刷新页面。"
  },

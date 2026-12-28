@@ -1379,7 +1379,11 @@
       });
 
       if (DATA.meta && DATA.meta.name) {
-        $('tourName').textContent = tc(DATA.meta.name);
+        // The green pill already says Free, so the name does not say it twice.
+        // The Chinese name has to match the printed poster, so there the pill goes.
+        var brand = tc(DATA.meta.name).replace(/^Free\s+/i, '');
+        $('tourName').textContent = brand;
+        if (brand.indexOf(t('Free')) !== -1) document.querySelector('.pill-free').style.display = 'none';
         // The <title> in the HTML is written for search ("Devonport Free Walking
         // Tour", which is what a tourist types) and is deliberately left alone.
         // Only the on-page brand name follows the data.
@@ -1410,6 +1414,12 @@
 
       wire();
       renderAll();
+      // Summer holidays: shows up to and including 5 January, NZ time, then stops by
+      // itself. Here and not in renderSummary, which runs again on every tap.
+      if (new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date()) <= '2027-01-05') {
+        $('summary').insertAdjacentHTML('afterend', '<p class="tip-row" id="holidayNote" style="margin-top:12px;">' +
+          t('Holiday hours: until 5 January some places open later or close early, so check before you go.') + '</p>');
+      }
       I18N.shown();
       primeSun();
     })
