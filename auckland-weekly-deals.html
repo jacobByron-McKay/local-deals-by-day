@@ -631,6 +631,42 @@ if (IS_ZH) document.addEventListener("click", function (e) {
   </div>
 </header>
 
+<!-- NYE:START -->
+<!-- New Year's panel, written by generate-nye.mjs. New Year's Eve rows come off at noon on 1 Jan (NZ), the panel at the end of 1 Jan. -->
+<section id="nyePanel" class="max-w-4xl mx-auto px-4 pt-4" aria-labelledby="nyeTitle">
+  <style>
+    .nye-card { background:var(--card); border:1px solid var(--card-edge, var(--border)); border-left:4px solid var(--accent); border-radius:.75rem; padding:.8rem 1rem .9rem; }
+    .nye-title { font-size:1.125rem; line-height:1.5rem; font-weight:700; color:var(--ink); }
+    .nye-line { font-size:.875rem; line-height:1.3rem; color:var(--ink-muted); margin-top:.15rem; }
+    .nye-list { list-style:none; margin:.55rem 0 0; padding:0; font-size:.875rem; line-height:1.25rem; color:var(--ink); }
+    .nye-list li { display:flex; gap:.6rem; padding:.2rem 0; }
+    .nye-when { flex:0 0 4.8rem; font-weight:600; color:var(--accent); }
+    .nye-btn { display:inline-block; margin-top:.6rem; background:var(--accent); color:#fff; font-size:.875rem; font-weight:600; border-radius:999px; padding:.45rem 1rem; text-decoration:none; }
+    .nye-btn:hover { filter:brightness(1.08); }
+    .nye-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  </style>
+  <div class="nye-card">
+    <h2 id="nyeTitle" class="nye-title">New Year&#39;s Eve in Devonport and Takapuna</h2>
+    <p class="nye-line" data-nye-line>Thursday 31 December. Sky Tower fireworks go off at midnight across the harbour.</p>
+    <ul class="nye-list">
+      <li data-nye="eve"><span class="nye-when">Thu 8pm</span><span>Dinner, DJ and dancing at Devon on the Wharf, $150</span></li>
+      <li data-nye="eve"><span class="nye-when">Thu 6pm</span><span>Matt Peart live at Hauraki Social Club</span></li>
+    </ul>
+    <a class="nye-btn" href="/new-years-eve/">See all 4 New Year&#39;s events</a>
+  </div>
+  <script>
+  (function(){
+    var p=document.getElementById('nyePanel'), now=Date.now(), eveOff=Date.UTC(2027,0,0,23), dayOff=Date.UTC(2027,0,1,11);
+    if(now>=eveOff){
+      p.querySelectorAll('[data-nye="eve"],[data-nye-line]').forEach(function(x){x.remove();});
+      document.getElementById('nyeTitle').textContent="New Year's Day in Devonport and Takapuna";
+    }
+    if(now>=dayOff||!p.querySelector('[data-nye]'))p.remove();
+  })();
+  </script>
+</section>
+<!-- NYE:END -->
+
 <!-- Devonport Free Walking Tour entry.
      The tour is a separate page under /devonport-walking-tour/ rather than an overlay in
      here, because it carries its own map, routing, daylight maths and weather, and none of
@@ -851,7 +887,7 @@ if (IS_ZH) document.addEventListener("click", function (e) {
   <!-- Crawlable links into the static day/category hub pages (node generate-hubs.mjs). These exist so search engines and AI crawlers, which
        mostly do not run JavaScript, can reach the deal data at all: the list above is rendered client-side from deals.json. -->
   <p data-hub-links class="mb-2">Browse by day: <a href="/monday-deals/" style="text-decoration:underline;">Monday</a> &middot; <a href="/tuesday-deals/" style="text-decoration:underline;">Tuesday</a> &middot; <a href="/wednesday-deals/" style="text-decoration:underline;">Wednesday</a> &middot; <a href="/thursday-deals/" style="text-decoration:underline;">Thursday</a> &middot; <a href="/friday-deals/" style="text-decoration:underline;">Friday</a> &middot; <a href="/saturday-deals/" style="text-decoration:underline;">Saturday</a> &middot; <a href="/sunday-deals/" style="text-decoration:underline;">Sunday</a>
-     &middot; <a href="/happy-hours/" style="text-decoration:underline;">Happy hours</a> &middot; <a href="/quiz-nights/" style="text-decoration:underline;">Quiz nights</a></p>
+     &middot; <a href="/happy-hours/" style="text-decoration:underline;">Happy hours</a> &middot; <a href="/quiz-nights/" style="text-decoration:underline;">Quiz nights</a> &middot; <a href="/new-years-eve/" data-nye-link style="text-decoration:underline;">New Year&#39;s Eve 2026</a></p>
   <p>Spotted a deal or event we're missing, or one that's changed? Use the Contact button above.</p>
   <p class="mt-1">Local Deals, by Day &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd</p>
 </footer>
@@ -1274,6 +1310,8 @@ function eventOfMonthCountdown(ev) {
 function renderEventOfMonth() {
   const panel = document.getElementById("eomPanel");
   if (!panel) return;
+  // The New Year's panel takes this spot while it is up (generate-nye.mjs); it removes itself after 1 January.
+  if (document.getElementById("nyePanel")) { panel.style.display = "none"; return; }
 
   // Soonest still-live flagged event wins, so a future one can be queued behind the
   // current one and takes over by itself.

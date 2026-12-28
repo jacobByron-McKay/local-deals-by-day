@@ -1715,5 +1715,41 @@
     "source_url": "https://www.facebook.com/thepatriotdevonport",
     "source_quote": "Drag Queen Bingo Double Trouble Xmas Special, Thu 17 Dec 2026 7pm, $10pp incl. a glass of prosecco on arrival (own FB event, posted 16 Nov 2026)",
     "confidence": "high"
+  },
+  {
+    "venue": "Devon on the Wharf",
+    "suburb": "Devonport",
+    "address": "Devonport Wharf",
+    "title": "New Year's Eve Extravaganza at Devon on the Wharf",
+    "date": "2026-12-31",
+    "start": "20:00",
+    "end": null,
+    "desc": "Three course set menu with a drink on arrival, a DJ and live entertainment for $150 a person. The poster lists belly dancers at 9.30pm, Brazilian dancers at 10.45pm, then DJ and dancing from 11.30pm with the Sky Tower fireworks at midnight.",
+    "category": "entertainment",
+    "source_url": "https://www.devononthewharf.nz/newyearseve",
+    "source_quote": "Thu, Dec 31 \u00b7 8:00 pm / $150pp - 3 course set menu. drink on arrival, DJ, live entertainment.",
+    "confidence": "high",
+    "verified_date": "2026-12-29",
+    "type": "special",
+    "price": "$150",
+    "booking_url": "https://bookings.nowbookit.com/?accountid=19ebd5f6-bf23-477d-b877-21abf1f2ef33&venueid=11031&theme=light&colors=hex,009688&date=2026-12-31&serviceids=event_HVAAHGJG0DSJD_1793137846814",
+    "nye_type": "dinner"
+  },
+  {
+    "venue": "Hauraki Social Club",
+    "suburb": "Hauraki",
+    "address": "1/335 Lake Road, Hauraki, Auckland 0622",
+    "title": "Thursday live music with Matt Peart on New Year's Eve",
+    "date": "2026-12-31",
+    "start": "18:00",
+    "end": null,
+    "desc": "Matt Peart plays from 6pm in the regular Thursday live music slot. It's a normal Thursday night, not a ticketed New Year's Eve party.",
+    "category": "entertainment",
+    "source_url": "https://haurakisocialclub.co.nz",
+    "source_quote": "Live Music 6pm Next Thu, 31 Dec FEATURING MATT PEART",
+    "confidence": "medium",
+    "verified_date": "2026-12-29",
+    "type": "special",
+    "nye_type": "party"
   }
 ]
