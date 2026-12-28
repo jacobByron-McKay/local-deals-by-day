@@ -10,9 +10,9 @@ The site deliberately lists small independent local businesses. Deals from very 
 
 As at 2026-12-29:
 
-- **299 deals** across **59 venues**
+- **300 deals** across **59 venues**
 - **347 venues** tracked in total
-- **103 dated events** in the community calendar
+- **108 dated events** in the community calendar
 
 ### New Year's Eve 2026 and New Year's Day 2027
 
@@ -20,22 +20,23 @@ Full list with times, prices, venues and sources: [New Year's Eve 2026](https://
 
 - **Thursday live music with Matt Peart on New Year's Eve**, Hauraki Social Club, Hauraki (Thu 31 Dec from 18:00)
 - **New Year's Eve Extravaganza at Devon on the Wharf**, Devon on the Wharf, Devonport (Thu 31 Dec from 20:00; $150)
+- **Free Summer Holiday Fun**, Torpedo Bay Navy Museum, Devonport (Fri 1 Jan from 10:00)
 
 ### Deals by day of the week
 
 - **Monday**: 22 deals
 - **Tuesday**: 44 deals
-- **Wednesday**: 44 deals
-- **Thursday**: 53 deals
+- **Wednesday**: 45 deals
+- **Thursday**: 52 deals
 - **Friday**: 47 deals
-- **Saturday**: 30 deals
+- **Saturday**: 31 deals
 - **Sunday**: 41 deals
 - **Every day** (runs all week): 18 deals
 
 ### Deals by category
 
-- **Food deals**: 140
-- **Entertainment, live music and gigs**: 41
+- **Food deals**: 142
+- **Entertainment, live music and gigs**: 40
 - **Drink deals**: 40
 - **Happy hours**: 38
 - **General discounts**: 22
@@ -43,7 +44,7 @@ Full list with times, prices, venues and sources: [New Year's Eve 2026](https://
 
 ### Deals by suburb
 
-- **Takapuna**: 111 deals
+- **Takapuna**: 112 deals
 - **Devonport**: 90 deals
 - **Milford**: 74 deals
 - **Hauraki**: 15 deals
@@ -61,10 +62,10 @@ Static pages, no JavaScript required, each listing that day's deals grouped by s
 
 - [What's on in Takapuna, Devonport & Milford on a Monday](https://local-deals-by-day.co.nz/monday-deals/): 38 deals.
 - [What's on in Takapuna, Devonport & Milford on a Tuesday](https://local-deals-by-day.co.nz/tuesday-deals/): 60 deals.
-- [What's on in Takapuna, Devonport & Milford on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 60 deals.
-- [What's on in Takapuna, Devonport & Milford on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 69 deals.
+- [What's on in Takapuna, Devonport & Milford on a Wednesday](https://local-deals-by-day.co.nz/wednesday-deals/): 61 deals.
+- [What's on in Takapuna, Devonport & Milford on a Thursday](https://local-deals-by-day.co.nz/thursday-deals/): 68 deals.
 - [What's on in Takapuna, Devonport & Milford on a Friday](https://local-deals-by-day.co.nz/friday-deals/): 63 deals.
-- [What's on in Takapuna, Devonport & Milford on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 46 deals.
+- [What's on in Takapuna, Devonport & Milford on a Saturday](https://local-deals-by-day.co.nz/saturday-deals/): 47 deals.
 - [What's on in Takapuna, Devonport & Milford on a Sunday](https://local-deals-by-day.co.nz/sunday-deals/): 54 deals.
 - [Happy hours in Takapuna, Devonport & Milford](https://local-deals-by-day.co.nz/happy-hours/): 38 deals.
 - [Quiz nights in Takapuna, Devonport & Milford](https://local-deals-by-day.co.nz/quiz-nights/): 10 deals.
@@ -114,6 +115,7 @@ Each venue with deals has its own static HTML page listing that venue's deals wi
 - [Cat Castle Cat Cafe & Hotel, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/cat-castle-cat-cafe-and-hotel.html)
 - [Harmony Hall, Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/harmony-hall.html)
 - [Nirvana Bar, Milford - 2 deals](https://local-deals-by-day.co.nz/venue/nirvana-bar.html)
+- [Takapuna Surf Club, Takapuna - 2 deals](https://local-deals-by-day.co.nz/venue/takapuna-surf-club.html)
 - [The Beer Spot, Northcote Rd - 2 deals](https://local-deals-by-day.co.nz/venue/the-beer-spot.html)
 - [The Vic (Victoria Theatre), Devonport - 2 deals](https://local-deals-by-day.co.nz/venue/the-vic-victoria-theatre.html)
 - [Tok Tok, Takapuna - 2 deals](https://local-deals-by-day.co.nz/venue/tok-tok.html)
@@ -129,7 +131,6 @@ Each venue with deals has its own static HTML page listing that venue's deals wi
 - [Stone Oven Bakery & Cafe, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/stone-oven-bakery-and-cafe.html)
 - [Takapuna Boating Club, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-boating-club.html)
 - [Takapuna Sunday Market, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-sunday-market.html)
-- [Takapuna Surf Club, Takapuna - 1 deal](https://local-deals-by-day.co.nz/venue/takapuna-surf-club.html)
 - [Talay Thai Restaurant, Milford - 1 deal](https://local-deals-by-day.co.nz/venue/talay-thai-restaurant.html)
 - [The Bunker, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/the-bunker.html)
 - [Torpedo Bay Cafe, Devonport - 1 deal](https://local-deals-by-day.co.nz/venue/torpedo-bay-cafe.html)
