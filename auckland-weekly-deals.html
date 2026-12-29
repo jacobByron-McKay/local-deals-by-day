@@ -897,6 +897,498 @@ window.WDX = window.WDX || (function(){
     font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:1px; }
   .wdg-n .wdg-err { font-weight:600; color:#b91c1c; }
 </style>
+<script id="wd-saved-js">
+// ---------- SAVED DEALS AND EVENTS ----------
+// A heart on every deal and event card keeps it in a list on this device (localStorage only,
+// nothing is sent anywhere, not even an analytics event). The Saved screen shows them with
+// today's details from the data files, deals and events together under each date from today
+// on: a weekly deal under every day it runs this coming week, an event under its next date.
+// All / Deals / Events narrow the list. Separate from My plan, which is untouched.
+// Opens from the Saved button or a #saved link.
+(function(){
+  var ON = true;                       // false switches the feature off
+  var KEY = 'wd_saved_v1', HINT_KEY = 'wd_saved_hint';
+  var X = window.WDX;
+  if (!X) return;
+  var store = X.store(), tr = X.tr, esc = X.esc, DAYN = X.DAYN;
+  var ID_RX = /^[a-z0-9][a-z0-9-]{0,159}$/;
+
+  var items = [], index = {};
+  function load(){
+    var raw = null, list = [];
+    try { raw = JSON.parse((store && store.getItem(KEY)) || 'null'); } catch (e) {}
+    if (raw && Array.isArray(raw.items)) list = raw.items;
+    items = []; index = {};
+    list.forEach(function(it){
+      if (!it || (it.k !== 'd' && it.k !== 'e') || !ID_RX.test(String(it.id)) || index[it.k + '|' + it.id]) return;
+      items.push(it); index[it.k + '|' + it.id] = it;
+    });
+  }
+  function persist(){ try { if (!store) return false; store.setItem(KEY, JSON.stringify({ v: 1, items: items })); return true; } catch (e) { return false; } }
+  load();
+
+  var evIdx = null, evLen = -1;
+  function events(){
+    if (typeof SPECIAL_EVENTS === 'undefined' || !Array.isArray(SPECIAL_EVENTS)) return {};
+    if (evIdx && evLen === SPECIAL_EVENTS.length) return evIdx;
+    evIdx = {}; evLen = SPECIAL_EVENTS.length;
+    SPECIAL_EVENTS.forEach(function(ev){ var k = X.eventKey(ev); if (k && !evIdx[k]) evIdx[k] = ev; });
+    return evIdx;
+  }
+  function dealEntry(id){ return (typeof DEAL_SLUGS !== 'undefined' && DEAL_SLUGS && DEAL_SLUGS[id]) || null; }
+  function cut(s){ return String(s == null ? '' : s).slice(0, 140); }
+  function snap(kind, id){
+    var r = kind === 'd' ? (dealEntry(id) || {}).rep : events()[id];
+    return r ? { t: cut(r.title), v: cut(r.venue), s: cut(r.suburb), dt: kind === 'e' ? cut(r.date || '') : '' } : {};
+  }
+
+  // Called by renderCard() and renderEventCard(). There can be 600 cards, so only the first few get
+  // their heart in the page's first draw. The rest leave an empty hidden marker that is filled in
+  // straight after, so the hearts never hold up the first deals appearing.
+  var FIRST = 20, CHUNK = 200, drawn = 0, waiting = false;
+  window.wdSaveBtn = function(kind, id){
+    if (id && typeof id === 'object') id = X.eventKey(id);
+    if (!ON || !id || !ID_RX.test(id)) return '';
+    if (!waiting) { waiting = true; drawn = 0; afterPaint(fillSlots); }
+    return ++drawn > FIRST ? '<i hidden data-wds-slot="' + kind + '|' + id + '"></i>' : saveBtn(kind, id);
+  };
+  function afterPaint(fn){
+    var go = false, run = function(){ if (go) return; go = true; fn(); };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function(){ setTimeout(run, 60); });
+    setTimeout(run, 1500);                     // a page in the background gets no animation frames
+  }
+  function fillSlots(){
+    var list = document.querySelectorAll('[data-wds-slot]'), n = Math.min(list.length, CHUNK);
+    for (var i = 0; i < n; i++) {
+      var p = list[i].getAttribute('data-wds-slot'), j = p.indexOf('|');
+      list[i].outerHTML = saveBtn(p.slice(0, j), p.slice(j + 1));
+    }
+    if (list.length > n) setTimeout(fillSlots, 30); else waiting = false;
+  }
+  function saveBtn(kind, id){
+    var on = !!index[kind + '|' + id];
+    return '<button type="button" class="wds-btn" data-wds="' + kind + '|' + id + '" aria-pressed="' + on + '" aria-label="' +
+      esc(kind === 'd' ? tr('Save this deal') : tr('Save this event')) + '">' + btnText(on) + '</button>';
+  }
+  // The heart is part of the text rather than a ::before box: there is one of these on every
+  // card, so the lighter the better for how fast the list lays out.
+  function btnText(on){ return (on ? '\u2665\ufe0e ' : '\u2661 ') + esc(on ? tr('Saved') : tr('Save')); }
+
+  function paintButtons(sk){
+    var list = document.querySelectorAll(sk ? '[data-wds="' + sk + '"]' : '[data-wds]');
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i], on = !!index[b.getAttribute('data-wds')], p = on ? 'true' : 'false';
+      if (b.getAttribute('aria-pressed') !== p) {
+        b.setAttribute('aria-pressed', p);
+        b.innerHTML = btnText(on);
+      }
+    }
+  }
+
+  var fab = null, toastEl = null, toastTimer = null;
+  function counted(){ return items.length; }
+  function paintFab(bump){
+    if (!fab) return;
+    var n = counted();
+    fab.querySelector('.wds-fab-tx').textContent = tr('Saved');
+    fab.querySelector('.wds-fab-n').textContent = n;
+    fab.setAttribute('aria-label', tr('Open your saved deals and events ({n})', { n: n }));
+    fab.classList.toggle('show', ON && n > 0);
+    if (bump) { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+  }
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 4200);
+  }
+
+  function setSaved(kind, id, on){
+    var sk = kind + '|' + id;
+    if (!!index[sk] === on) return true;
+    if (on) {
+      var it = snap(kind, id); it.k = kind; it.id = id; it.at = Date.now();
+      items.push(it); index[sk] = it;
+    } else {
+      var old = index[sk];
+      items = items.filter(function(x){ return x !== old; });
+      delete index[sk];
+    }
+    var ok = persist();
+    paintButtons(sk);
+    paintFab(on);
+    if (!ok) toast(tr("This browser isn't letting the site keep anything, so this will be gone when you close the page."));
+    else if (on) {
+      var seen = null;
+      try { seen = store.getItem(HINT_KEY); } catch (e) {}
+      if (!seen) { toast(tr('Saved on this device. Tap Saved at the bottom of the screen to see them all.')); try { store.setItem(HINT_KEY, '1'); } catch (e) {} }
+    }
+    return ok;
+  }
+
+  document.addEventListener('click', function(e){
+    if (!ON || !e.target || !e.target.closest) return;
+    var b = e.target.closest('[data-wds]');
+    if (b) {
+      e.preventDefault();
+      var p = b.getAttribute('data-wds'), i = p.indexOf('|');
+      setSaved(p.slice(0, i), p.slice(i + 1), !index[p]);
+      return;
+    }
+    var r = e.target.closest('[data-wds-remove]');
+    if (r) {
+      var q = r.getAttribute('data-wds-remove'), j = q.indexOf('|');
+      setSaved(q.slice(0, j), q.slice(j + 1), false);
+      var row = r.closest('.wds-item'); if (row) row.parentNode.removeChild(row);
+      return;
+    }
+    if (e.target.closest('[data-wds-clear-old]')) { clearOld(); return; }
+    var tab = e.target.closest('[data-wds-tab]');
+    if (tab) { activeTab = tab.getAttribute('data-wds-tab'); renderScreen(); return; }
+    var jump = e.target.closest('[data-wds-jump]');
+    if (jump) { var h = document.getElementById('wds-g-' + jump.getAttribute('data-wds-jump')); if (h) h.scrollIntoView({ block: 'start' }); return; }
+    if (e.target.closest('[data-wds-close]')) { closeScreen(true); return; }
+    if (fab && e.target.closest('.wds-fab')) { if (location.hash !== '#saved') { pushed = true; location.hash = 'saved'; } else route(); }
+  });
+
+  // Another tab saved or removed something: follow it here.
+  window.addEventListener('storage', function(e){
+    if (e.key !== KEY) return;
+    load(); paintButtons(); paintFab(false);
+    if (isOpen) renderScreen();
+  });
+
+  // ----- the Saved screen -----
+  var screen = null, listEl = null, isOpen = false, fromSaved = false, activeTab = null, opener = null, pageY = 0, pushed = false;
+
+  function timeText(r){
+    var f = typeof formatTime === 'function' ? formatTime : function(x){ return x; };
+    if (r.start && r.end) return f(r.start) + ' - ' + f(r.end);
+    return r.start ? tr('from {time}', { time: f(r.start) }) : '';
+  }
+  function dayRange(set){
+    if (typeof formatDayRange === 'function') { try { return formatDayRange(set); } catch (e) {} }
+    return DAYN.filter(function(d){ return set.has(d); }).map(function(d){ return d.slice(0, 3); }).join(', ');
+  }
+  function dateText(iso){
+    if (typeof formatEventDate === 'function') { try { return formatEventDate(iso); } catch (e) {} }
+    return X.fmtDay(iso);
+  }
+  function placeText(r){
+    var sub = r.suburb ? (typeof suburbLabel === 'function' ? suburbLabel(r.suburb) : tr(r.suburb)) : '';
+    return [r.venue, sub].filter(Boolean).join(' \u00b7 ');
+  }
+  function nextAnnual(md, today){
+    if (!/^\d{2}-\d{2}$/.test(md || '')) return null;
+    var y = +today.slice(0, 4), d = y + '-' + md;
+    return d >= today ? d : (y + 1) + '-' + md;
+  }
+  var fmts = {};
+  function fmt(iso, kind, fallback){
+    var loc = X.zh() ? 'zh-CN' : 'en-NZ', p = iso.split('-'), key = loc + kind;
+    try {
+      var f = fmts[key] || (fmts[key] = new Intl.DateTimeFormat(loc, kind === 'w' ? { weekday:'short', timeZone:'UTC' } : { day:'numeric', month:'short', timeZone:'UTC' }));
+      return f.format(new Date(Date.UTC(+p[0], p[1] - 1, +p[2])));
+    } catch (e) { return fallback; }
+  }
+  function dayLabel(iso){ return tr(X.weekday(iso)) + ' ' + fmt(iso, 'dm', iso); }
+  function shortDay(iso){ return fmt(iso, 'w', X.weekday(iso).slice(0, 3)); }
+  function rowHtml(kind, id, title, lines, extra, opts){
+    opts = opts || {};
+    var t = kind === 'd' && !opts.gone
+      ? '<button type="button" class="wds-title" data-deal-open="' + id + '">' + esc(title) + '</button>'
+      : '<div class="wds-title">' + esc(title) + '</div>';
+    // Events carry the same Event badge as their cards in the main list.
+    if (kind === 'e') t = '<span class="cat-badge cat-event wds-kind">' + esc(tr('Event')) + '</span>' + t;
+    var meta = lines.filter(Boolean).map(function(l){ return '<div class="wds-meta">' + l + '</div>'; }).join('');
+    var ctl = opts.gone
+      ? '<button type="button" class="wds-rm" data-wds-remove="' + kind + '|' + id + '">' + esc(tr('Remove')) + '</button>'
+      : saveBtn(kind, id);
+    return '<div class="wds-item' + (opts.old ? ' wds-old' : '') + '"><div class="wds-body">' + t + meta + (extra || '') + '</div>' + ctl + '</div>';
+  }
+  function groupHtml(gid, label, rows, today){
+    if (!rows.length) return '';
+    return '<h3 class="wds-day" id="wds-g-' + gid + '">' + esc(label) + (today ? ' <span class="wds-today">' + esc(tr('Today')) + '</span>' : '') + '</h3>' + rows.join('');
+  }
+  function byTime(a, b){ return (X.hm(a.r.start) || '99') < (X.hm(b.r.start) || '99') ? -1 : (X.hm(a.r.start) || '99') > (X.hm(b.r.start) || '99') ? 1 : String(a.r.title).localeCompare(String(b.r.title)); }
+  function byDate(a, b){ var da = a.date || '', db = b.date || ''; return da < db ? -1 : da > db ? 1 : byTime(a, b); }
+
+  var WEEK = 7;                                // dates from today that weekly deals are listed under
+  function dealRow(x){
+    var r = x.r, n = x.en.days ? x.en.days.size : 0, when = '';
+    if ((r.type || 'weekly') === 'weekly') when = n > 1 && n < 7 ? dayRange(x.en.days) : (n === 1 ? '' : tr('Every day'));
+    return rowHtml('d', x.it.id, X.tcx(r.title), [esc(placeText(r)), esc([timeText(r), when].filter(Boolean).join(' \u00b7 '))]);
+  }
+  function oldDealRow(x){ return rowHtml('d', x.it.id, X.tcx(x.r.title), [esc(placeText(x.r)), esc(dateText(x.date))], '', { old: true }); }
+  function evRow(x, old){
+    var r = x.r, when = '';
+    // The day heading already gives the date, so only say more when the card's own dates differ.
+    if (r.date) when = old ? dateText(r.date) : (x.date && x.date !== r.date ? dateText(r.date) + ' \u00b7 ' + tr('on now') : '');
+    else if (r.days && r.days.length) when = dayRange(new Set(r.days));
+    var src = r.source_url && /^https?:\/\//.test(r.source_url) ? ' <a href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(tr('source')) + '</a>' : '';
+    var extra = (r.desc ? '<div class="wds-desc">' + esc(X.tcx(r.desc)) + '</div>' : '') +
+      (!old && typeof window.wdGoingRow === 'function' ? window.wdGoingRow(r) : '');
+    return rowHtml('e', x.it.id, X.tcx(r.title), [esc(placeText(r)), esc([when, timeText(r)].filter(Boolean).join(' \u00b7 ')) + src], extra, { old: old });
+  }
+  function goneRow(it){
+    return rowHtml(it.k, it.id, it.t || tr(it.k === 'd' ? 'Deal' : 'Event'), [esc([it.v, it.s].filter(Boolean).join(' \u00b7 ')),
+      esc(tr('Not on the site at the moment. It may have finished or be taking a break.'))], '', { gone: true, old: true });
+  }
+
+  function renderScreen(){
+    if (!screen) return;
+    var now = X.nzNow(), today = now.d;
+    var dealsReady = typeof DEAL_SLUGS !== 'undefined' && DEAL_SLUGS && Object.keys(DEAL_SLUGS).length > 0;
+    var week = [], days = {}, old = [], gone = [], nDeals = 0, nEvents = 0, evs = events();
+    for (var w = 0; w < WEEK; w++) week.push(X.addDays(today, w));
+    if (!activeTab) activeTab = 'a';
+    function put(d, x){ if (!X.isoOk(d) || d < today) d = today; x.date = d; (days[d] || (days[d] = [])).push(x); }
+    items.forEach(function(it){
+      if (it.k === 'd') nDeals++; else nEvents++;
+      if (activeTab !== 'a' && it.k !== activeTab) return;
+      if (it.k === 'd') {
+        var en = dealEntry(it.id);
+        if (!en || !en.rep) { if (dealsReady) gone.push(it); return; }
+        var r = en.rep, type = r.type || 'weekly';
+        if (type === 'one-off') {
+          if (r.date && r.date < today) old.push({ it: it, r: r, en: en, date: r.date });
+          else put(r.date, { it: it, r: r, en: en });
+        } else if (type === 'annual') put(nextAnnual(r.month_day, today), { it: it, r: r, en: en });
+        else {
+          // Weekly: under each date this coming week that it runs, starting today.
+          var every = !en.days || !en.days.size || en.days.size === 7, hit = false;
+          week.forEach(function(d){ if (every || en.days.has(X.weekday(d))) { put(d, { it: it, r: r, en: en }); hit = true; } });
+          if (!hit) put(today, { it: it, r: r, en: en });
+        }
+      } else {
+        var ev = evs[it.id];
+        if (!ev) { if (dealsReady) gone.push(it); return; }
+        var occ = X.occurrence(ev, now), y = { it: it, r: ev };
+        if (occ) put(occ, y);
+        else if (ev.date || (ev.runs_to && ev.runs_to < today)) { y.date = ev.date; old.push(y); }
+        else put(ev.runs_from, y);               // on for a season with no set days: from today, or from when it starts
+      }
+    });
+
+    var fixed = screen.querySelectorAll('[data-wds-t]');            // labels, in the page's language
+    for (var f = 0; f < fixed.length; f++) fixed[f].textContent = tr(fixed[f].getAttribute('data-wds-t'));
+    screen.querySelector('.wds-seg').setAttribute('aria-label', tr('Show'));
+    var seg = screen.querySelectorAll('[data-wds-tab]'), num = { a: items.length, d: nDeals, e: nEvents };
+    for (var s = 0; s < seg.length; s++) {
+      var k = seg[s].getAttribute('data-wds-tab');
+      seg[s].setAttribute('aria-pressed', k === activeTab ? 'true' : 'false');
+      seg[s].querySelector('.wds-seg-n').textContent = num[k];
+    }
+
+    var html = '';
+    if (!dealsReady) html = '<p class="wds-empty">' + esc(tr('Loading\u2026')) + '</p>';
+    else if (!items.length) html = '<p class="wds-empty">' + esc(tr('Nothing saved yet.')) + '<br>' + esc(tr('Tap the heart on any deal or event and it will show up here, sorted by day.')) + '</p>';
+    else {
+      var dates = Object.keys(days).sort(), parts = [], later = null;
+      dates.forEach(function(d){
+        parts.push(groupHtml('d' + d, dayLabel(d), days[d].sort(byTime).map(function(x){ return x.it.k === 'e' ? evRow(x, false) : dealRow(x); }), d === today));
+        if (!later && d > week[WEEK - 1]) later = d;
+      });
+      // Day buttons: today, then the six days after it, in order. A day with nothing saved stays
+      // in the row, greyed out, so the row always reads as this coming week.
+      var jumps = '';
+      if (dates.length > 1) {
+        jumps = '<div class="wds-jump">' + week.map(function(d){
+          return '<button type="button"' + (days[d] ? ' data-wds-jump="d' + d + '"' : ' disabled') + '>' + esc(d === today ? tr('Today') : shortDay(d)) + '</button>';
+        }).join('') + (later ? '<button type="button" data-wds-jump="d' + later + '">' + esc(tr('Later')) + '</button>' : '') + '</div>';
+      }
+      old.sort(byDate);
+      var oldRows = old.map(function(x){ return x.it.k === 'e' ? evRow(x, true) : oldDealRow(x); });
+      var oldEvents = old.some(function(x){ return x.it.k === 'e'; });
+      if (!parts.length && !oldRows.length && !gone.length) html = '<p class="wds-empty">' + esc(tr(activeTab === 'e' ? 'No saved events yet.' : activeTab === 'd' ? 'No saved deals yet.' : 'Nothing saved yet.')) + '</p>';
+      else html = jumps + parts.join('') +
+        (oldRows.length ? groupHtml('old', tr('Finished'), oldRows) + (oldEvents ? '<button type="button" class="wds-clear" data-wds-clear-old>' + esc(tr('Clear finished events')) + '</button>' : '') : '') +
+        groupHtml('gone', tr('No longer listed'), gone.map(goneRow));
+    }
+    listEl.innerHTML = html;
+  }
+
+  function clearOld(){
+    var now = X.nzNow(), evs = events(), keep = [];
+    items.forEach(function(it){
+      var ev = it.k === 'e' ? evs[it.id] : null;
+      if (ev && !X.occurrence(ev, now) && (ev.date || (ev.runs_to && ev.runs_to < now.d))) delete index[it.k + '|' + it.id];
+      else keep.push(it);
+    });
+    items = keep;
+    if (!persist()) toast(tr("This browser isn't letting the site keep anything, so this will be gone when you close the page."));
+    paintButtons(); paintFab(false); renderScreen();
+  }
+
+  function build(){
+    if (screen) return;
+    screen = document.createElement('div');
+    screen.className = 'wds-screen'; screen.hidden = true;
+    screen.setAttribute('role', 'dialog'); screen.setAttribute('aria-modal', 'true'); screen.setAttribute('aria-labelledby', 'wds-title');
+    screen.innerHTML = '<div class="wds-wrap">' +
+      '<div class="wds-top"><button type="button" class="wds-back" data-wds-close><span aria-hidden="true">&larr;</span> <span data-wds-t="Back"></span></button>' +
+      '<h2 class="wds-h" id="wds-title" data-wds-t="Saved"></h2></div>' +
+      '<div class="wds-seg" role="group">' +
+        '<button type="button" data-wds-tab="a" aria-pressed="true"><span data-wds-t="All"></span> (<span class="wds-seg-n">0</span>)</button>' +
+        '<button type="button" data-wds-tab="d" aria-pressed="false"><span data-wds-t="Deals"></span> (<span class="wds-seg-n">0</span>)</button>' +
+        '<button type="button" data-wds-tab="e" aria-pressed="false"><span data-wds-t="Events"></span> (<span class="wds-seg-n">0</span>)</button></div>' +
+      '<p class="wds-note" data-wds-t="Saved on this device only. No account needed, nothing is sent to us."></p>' +
+      '<div data-wds-list></div></div>';
+    document.body.appendChild(screen);
+    listEl = screen.querySelector('[data-wds-list]');
+  }
+  function lockPage(){ if (isOpen && !screen.classList.contains('wds-under')) document.body.style.overflow = 'hidden'; }
+  function openScreen(){
+    build();
+    screen.classList.remove('wds-under');
+    if (!isOpen) {
+      isOpen = true;
+      pageY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      opener = document.activeElement;
+      activeTab = 'a';                         // every time it opens, start on All
+      renderScreen();
+      screen.hidden = false;
+      screen.scrollTop = 0;
+      document.documentElement.classList.add('wds-open');
+      var back = screen.querySelector('.wds-back'); if (back) back.focus({ preventScroll: true });
+    }
+    lockPage();
+    setTimeout(lockPage, 0);
+  }
+  function closeScreen(byButton){
+    if (!isOpen) return;
+    isOpen = false; fromSaved = false;
+    screen.hidden = true;
+    screen.classList.remove('wds-under');
+    document.documentElement.classList.remove('wds-open');
+    document.body.style.overflow = '';
+    if (byButton && location.hash === '#saved') {
+      // Opened with the Saved button and nothing opened from it since: step back, as the phone's own
+      // Back button would. Otherwise take #saved off the address without adding to the history.
+      if (pushed) { pushed = false; history.back(); }
+      else { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { location.hash = ''; } }
+    }
+    pushed = false;
+    var y = pageY;
+    window.scrollTo(0, y);
+    requestAnimationFrame(function(){ window.scrollTo(0, y); });
+    if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function route(){
+    var h = location.hash;
+    if (h === '#saved') { if (ON) openScreen(); return; }
+    if (/^#(deal|venue)\//.test(h)) { if (isOpen) { fromSaved = true; screen.classList.add('wds-under'); } return; }
+    if (isOpen && fromSaved) {
+      // Back from a deal opened in the Saved list: stay on the Saved list.
+      fromSaved = false; pushed = false;
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#saved'); } catch (e) {}
+      openScreen();
+      return;
+    }
+    closeScreen(false);
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('keydown', function(e){
+    if (!isOpen || screen.classList.contains('wds-under') || document.querySelector('.wd-plan-panel.open')) return;
+    if (e.key === 'Escape') { closeScreen(true); return; }
+    if (e.key !== 'Tab') return;
+    // Keep keyboard focus on the Saved screen while it covers the page.
+    var f = screen.querySelectorAll('button:not([disabled]), a[href]');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!screen.contains(a)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('venuedata-ready', function(){ if (isOpen) { renderScreen(); setTimeout(lockPage, 0); } else if (location.hash === '#saved') route(); });
+
+  function boot(){
+    if (!ON) return;
+    fab = document.createElement('button');
+    fab.type = 'button'; fab.className = 'wds-fab';
+    fab.innerHTML = '<span class="wds-fab-tx"></span><span class="wds-fab-n">0</span>';
+    toastEl = document.createElement('div');
+    toastEl.className = 'wds-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(fab);
+    document.body.appendChild(toastEl);
+    paintFab(false);
+    if (typeof I18N_READY !== 'undefined' && I18N_READY && I18N_READY.then) I18N_READY.then(function(){ paintFab(false); });
+    if (location.hash === '#saved') route();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+<style id="wd-saved-css">
+  /* Save control on deal and event cards. The padding is pulled back in with a negative margin,
+     so the tap area is big without making the card's action row any taller. */
+  .wds-btn { display:inline-block; margin:-12px -6px; padding:12px 6px; border:0; background:none; white-space:nowrap;
+    font:inherit; font-size:12px; font-weight:600; line-height:1; color:var(--ink-muted); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .wds-btn[aria-pressed="true"] { color:#be123c; }
+  @media (hover:hover) { .wds-btn:hover { color:#be123c; } }
+  .wds-btn:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; border-radius:8px; }
+  button.wds-fab { position:fixed; right:16px; bottom:16px; z-index:45; display:none; align-items:center; gap:7px; min-height:44px; padding:0 14px;
+    border-radius:999px; border:1.5px solid var(--accent); background:var(--card, #fff); color:var(--accent); font:inherit; font-size:14px;
+    font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+  .wds-fab::before { content:"\2665\FE0E"; color:#be123c; font-size:16px; }
+  button.wds-fab.show { display:inline-flex; }
+  .wds-fab.bump { animation:wds-bump .32s ease; }
+  @keyframes wds-bump { 0%{ transform:scale(1); } 40%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+  .wds-fab-n { min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--accent); color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+  .wd-plan-fab.show ~ button.wds-fab { bottom:72px; }
+  html.wds-open button.wds-fab { display:none; }
+  /* The Saved screen: full screen on a phone, a centred column on a computer. */
+  .wds-screen { position:fixed; inset:0; z-index:1250; background:var(--paper, #f6f9fb); color:var(--ink); overflow-y:auto;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .wds-screen[hidden] { display:none; }
+  .wds-screen.wds-under { visibility:hidden; }
+  .wds-wrap { max-width:42rem; margin:0 auto; padding:0 16px 96px; }
+  .wds-top { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:10px 0;
+    background:var(--paper, #f6f9fb); border-bottom:1px solid var(--border); }
+  button.wds-back { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 15px 0 11px; border:1px solid var(--border);
+    border-radius:999px; background:var(--card, #fff); color:var(--ink); font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .wds-h { flex:1; min-width:0; margin:0; font-size:18px; font-weight:800; line-height:1.2; }
+  .wds-seg { display:flex; gap:6px; margin:12px 0 4px; }
+  .wds-seg button { flex:1; min-height:44px; border:1px solid var(--border); border-radius:10px; background:var(--card, #fff); color:var(--ink);
+    font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .wds-seg button[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--paper, #fff); }
+  .wds-note { margin:8px 0 0; font-size:12px; line-height:1.45; color:var(--ink-muted); }
+  /* Narrow enough that today and the six days after it fit on one row at 375 wide. */
+  .wds-jump { display:flex; flex-wrap:wrap; gap:5px; margin:12px 0 0; }
+  .wds-jump button { min-height:36px; padding:0 8px; border:1px solid var(--border); border-radius:999px; background:var(--card, #fff);
+    color:var(--ink); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+  .wds-jump button[disabled] { opacity:.4; cursor:default; }
+  .wds-kind { display:inline-block; margin:0 0 5px; padding:2px 8px; border-radius:4px; line-height:1.4; }
+  .wds-day { display:flex; align-items:center; gap:8px; margin:20px 0 8px; font-size:13px; font-weight:800; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink-muted); scroll-margin-top:76px; }
+  .wds-today { padding:2px 7px; border-radius:6px; border:1px solid var(--today-border, #e6c65c); background:var(--today, #fff4d6);
+    color:var(--today-ink, #3d2a00); font-size:10px; }
+  .wds-item { display:flex; gap:10px; align-items:flex-start; margin-bottom:8px; padding:12px; background:var(--card, #fff);
+    border:1px solid var(--card-edge, var(--border)); border-radius:var(--card-radius, 10px); }
+  .wds-item.wds-old { opacity:.6; }
+  .wds-body { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .wds-title { display:block; margin:0; padding:0; border:0; background:none; font:inherit; font-size:15px; font-weight:700; line-height:1.3;
+    color:var(--ink); text-align:left; }
+  button.wds-title { cursor:pointer; }
+  @media (hover:hover) { button.wds-title:hover { text-decoration:underline; } }
+  .wds-meta { margin-top:3px; font-size:12px; line-height:1.4; color:var(--ink-muted); }
+  .wds-meta a { color:var(--accent); text-decoration:underline; }
+  .wds-desc { margin-top:4px; font-size:13px; line-height:1.45; color:var(--ink-muted); display:-webkit-box; -webkit-line-clamp:2;
+    -webkit-box-orient:vertical; overflow:hidden; }
+  .wds-item button.wds-btn { flex:none; display:inline-flex; align-items:center; margin:0; min-height:40px; padding:0 11px; border:1px solid var(--border); border-radius:999px; background:var(--card, #fff); }
+  button.wds-rm { flex:none; min-height:40px; padding:0 12px; border:1px solid var(--border); border-radius:999px; background:var(--card, #fff);
+    font:inherit; font-size:12px; font-weight:600; color:var(--ink-muted); cursor:pointer; }
+  .wds-item .wdg-row { margin-top:8px; }
+  .wds-empty { margin:44px 8px; text-align:center; font-size:14px; line-height:1.6; color:var(--ink-muted); }
+  .wds-clear { margin:2px 0 0; padding:10px 0; border:0; background:none; font:inherit; font-size:13px; font-weight:600;
+    color:var(--ink-muted); text-decoration:underline; cursor:pointer; }
+  .wds-toast { position:fixed; left:50%; bottom:88px; z-index:1260; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px);
+    padding:10px 14px; border-radius:10px; background:#16263a; color:#fff; font-size:13px; line-height:1.4; box-shadow:0 6px 20px rgba(0,0,0,0.25);
+    opacity:0; pointer-events:none; transition:opacity .2s; }
+  .wds-toast.show { opacity:1; }
+  .wd-plan-fab.show ~ .wds-toast { bottom:136px; }
+</style>
 </head>
 <body>
 
@@ -1987,6 +2479,7 @@ function renderCard(d) {
         <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
           <button type="button" class="wd-deal-rate" data-deal-open="${dealSlug(d)}" aria-label="${t("Rate and review this deal")}">&#9733; ${t("Rate &amp; review")}</button>
           <button type="button" class="wd-plan-add" data-plan-add="${dealSlug(d)}" data-plan-label-on="&#10003; ${t("In plan")}" data-plan-label-off="&#43; ${t("Plan")}" aria-label="${t("Add this deal to your plan")}">&#43; ${t("Plan")}</button>
+          ${typeof wdSaveBtn === "function" ? wdSaveBtn("d", dealSlug(d)) : ""}
           ${dateTag}
           ${timeStr ? `<span>&#128336; ${timeStr}</span>` : ""}
           ${d.verified_date ? `<span>&middot; ${t("verified {date}", { date: d.verified_date })}</span>` : ""}
@@ -2024,6 +2517,7 @@ function renderEventCard(ev) {
       <h4 class="font-semibold ${ev.featured ? "text-[17px]" : "text-[15px]"} leading-snug">${tc(ev.title)}</h4>
       <p class="text-sm mt-1 leading-relaxed" style="color:var(--ink-muted);">${tc(ev.desc)}</p>
       <div class="flex items-center gap-3 mt-2 text-xs flex-wrap" style="color:var(--ink-muted);">
+        ${typeof wdSaveBtn === "function" ? wdSaveBtn("e", ev) : ""}
         <span>&#128197; ${dateStr}</span>
         ${timeStr ? `<span>${timeStr}</span>` : ""}
         ${ev.teamsheet_url
