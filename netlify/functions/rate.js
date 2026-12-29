@@ -18,8 +18,8 @@ function rateLimited(ip) {
   return rec.n > MAX_PER_WINDOW;
 }
 
-function sb(path, opts) {
-  return fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+async function sb(path, opts) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     ...opts,
     headers: {
       apikey: SECRET,
@@ -28,6 +28,9 @@ function sb(path, opts) {
       ...(opts && opts.headers),
     },
   });
+  // A refused read or write must reach the visitor as "could not save", never as a saved rating.
+  if (!res.ok) throw new Error('store ' + res.status);
+  return res;
 }
 
 exports.handler = async (event) => {

@@ -60,6 +60,8 @@ exports.handler = async (event) => {
       },
       body: JSON.stringify({ venue_slug: slug, body }),
     });
+    // A refused write must reach the visitor as "could not post", never as a posted comment.
+    if (!res.ok) throw new Error('store ' + res.status);
     const rows = await res.json();
     const saved = Array.isArray(rows) ? rows[0] : rows;
     return { statusCode: 200, headers: JSON_H, body: JSON.stringify({ ok: true, comment: { body: saved.body, created_at: saved.created_at } }) };
