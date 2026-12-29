@@ -576,6 +576,327 @@ if (IS_ZH) document.addEventListener("click", function (e) {
   .wd-plan-clear:hover { color:#dc2626; }
   @media (max-width:480px){ .wd-plan-panel { width:100%; max-width:100%; } }
 </style>
+<script id="wd-shared-js">
+// ---------- SHARED HELPERS for "I'm going" and Saved ----------
+// NZ dates whatever the visitor's own clock zone is, the next date a recurring event is on, and
+// the event key. Used by both features, so either can be switched on without the other.
+window.WDX = window.WDX || (function(){
+  var DAYN = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function store(){
+    try { localStorage.setItem('wd_x_t', '1'); localStorage.removeItem('wd_x_t'); return localStorage; } catch (e) { return null; }
+  }
+  function zh(){ return typeof IS_ZH !== 'undefined' && IS_ZH && typeof t === 'function'; }
+  function tr(s, vars){
+    if (zh()) return t(s, vars);
+    return vars ? String(s).replace(/\{(\w+)\}/g, function(m, k){ return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m; }) : s;
+  }
+  function tcx(s){ return (zh() && typeof tc === 'function') ? tc(s) : s; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  var cache = null, cacheAt = 0, nzFmt = null, dayFmt = {};
+  function nzNow(){
+    var ms = Date.now();
+    if (cache && ms >= cacheAt && ms - cacheAt < 1000) return cache;
+    var r = null;
+    try {
+      var p = {};
+      nzFmt = nzFmt || new Intl.DateTimeFormat('en-CA', { timeZone:'Pacific/Auckland', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+      nzFmt.formatToParts(new Date(ms)).forEach(function(x){ p[x.type] = x.value; });
+      if (p.year) r = { d: p.year + '-' + p.month + '-' + p.day, t: (p.hour === '24' ? '00' : p.hour) + ':' + p.minute };
+    } catch (e) {}
+    if (!r) { var n = new Date(ms); r = { d: n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate()), t: pad(n.getHours()) + ':' + pad(n.getMinutes()) }; }
+    cache = r; cacheAt = ms;
+    return r;
+  }
+  function utc(iso){ var p = iso.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2])); }
+  function addDays(iso, n){ var d = utc(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function weekday(iso){ return DAYN[(utc(iso).getUTCDay() + 6) % 7]; }
+  function isoOk(s){ return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+  function hm(v){
+    var m = String(v || '').trim().toLowerCase().match(/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?/);
+    if (!m) return null;
+    var h = +m[1], mi = m[2] ? +m[2] : 0;
+    if (m[3] === 'pm' && h < 12) h += 12;
+    if (m[3] === 'am' && h === 12) h = 0;
+    return (h > 23 || mi > 59) ? null : pad(h) + ':' + pad(mi);
+  }
+  // A date stays open until midnight NZ, or until the event finishes if it runs past midnight.
+  function live(ev, d, now){
+    if (d >= now.d) return true;
+    if (addDays(d, 1) !== now.d) return false;
+    var s = hm(ev.start), e = hm(ev.end);
+    return !!(s && e && e < s && now.t < e);
+  }
+  function runsOn(ev, d){
+    if (ev.days.indexOf(weekday(d)) < 0) return false;
+    if (ev.runs_from && d < ev.runs_from) return false;
+    if (ev.runs_to && d > ev.runs_to) return false;
+    if (ev.recurrence !== 'monthly') return true;
+    var nth = Math.floor((+d.slice(8) - 1) / 7) + 1, last = addDays(d, 7).slice(5, 7) !== d.slice(5, 7);
+    return (ev.nth || []).some(function(n){ return n === 'last' ? last : +n === nth; });
+  }
+  // The date an event card stands for right now: its own date, today for a multi-day event that
+  // is already on, or the next date a recurring event runs. Null once it is over.
+  function occurrence(ev, now){
+    if (!ev || ev.club_rugby) return null;
+    now = now || nzNow();
+    if (ev.date) {
+      if (!isoOk(ev.date)) return null;
+      if (live(ev, ev.date, now)) return ev.date;
+      var last = ev.end_date || ev.runs_to;
+      return (isoOk(last) && last >= now.d) ? now.d : null;
+    }
+    if (!Array.isArray(ev.days) || !ev.days.length) return null;
+    var y = addDays(now.d, -1);
+    if (runsOn(ev, y) && live(ev, y, now)) return y;
+    for (var i = 0; i < 70; i++) { var d = addDays(now.d, i); if (runsOn(ev, d)) return d; }
+    return null;
+  }
+  function slugText(s){ return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  // The site's own eventSlug() where it has one; built the same way where it does not.
+  function eventKey(ev){
+    var k = null;
+    if (typeof eventSlug === 'function') { try { k = eventSlug(ev); } catch (e) {} }
+    else {
+      var s = ['event', ev.title || '', ev.date || '', ev.start || '', ev.venue || ''].join('||'), h = 5381;
+      for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+      var v = (typeof VENUES_MAP !== 'undefined' && VENUES_MAP[ev.venue]) || null;
+      var pre = (typeof SITE_SLUG_PREFIX === 'string') ? SITE_SLUG_PREFIX : '';
+      k = (pre + ((v && v._slug) || slugText(ev.venue || 'event')).slice(0, 44) + '-e-' + slugText(ev.title || 'event').slice(0, 40) + '-' + h.toString(36)).slice(0, 120);
+    }
+    return (k && /^[a-z0-9][a-z0-9-]{0,159}$/.test(k)) ? k : null;
+  }
+  function fmtDay(iso){
+    var loc = zh() ? 'zh-CN' : 'en-NZ';
+    try {
+      var f = dayFmt[loc] || (dayFmt[loc] = new Intl.DateTimeFormat(loc, { weekday:'short', day:'numeric', month:'short', timeZone:'UTC' }));
+      return f.format(utc(iso)).replace(',', '');
+    } catch (e) { return iso; }
+  }
+  function idle(f){ if (window.requestIdleCallback) requestIdleCallback(f, { timeout: 2500 }); else setTimeout(f, 300); }
+  return { DAYN: DAYN, store: store, zh: zh, tr: tr, tcx: tcx, esc: esc, nzNow: nzNow, addDays: addDays, weekday: weekday,
+           isoOk: isoOk, hm: hm, occurrence: occurrence, eventKey: eventKey, fmtDay: fmtDay, idle: idle };
+})();
+</script>
+<script id="wd-going-js">
+// ---------- "I'M GOING" ON EVENTS ----------
+// One tap on an event card, no account and no personal details. A tap marks this device for that
+// event on that date (a weekly event's mark belongs to the one date, so it starts again the next
+// week); a second tap takes it off. The browser remembers its own marks. Counts come from the
+// database in one small request once the page is up; if that fails the page carries on without
+// them. Writes go through /.netlify/functions/going, which keeps the secret key server-side.
+(function(){
+  var ON = true;                       // false switches the feature off
+  var SITE = 'nsh';               // this site's code in the database
+  var HOT_MIN = 5;                     // "Hot" shows once this many people are going
+  var MINE_KEY = 'wd_going_v1', DEV_KEY = 'wd_going_device';
+  var SEND_DELAY = 600;                // taps settle for this long before anything is sent
+  var X = window.WDX;
+  if (!X) return;
+  var store = X.store(), tr = X.tr, esc = X.esc;
+
+  function readMine(){ try { var o = JSON.parse((store && store.getItem(MINE_KEY)) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+  function saveMine(){ try { if (store) store.setItem(MINE_KEY, JSON.stringify(mine)); } catch (e) {} }
+
+  var mine = readMine();   // "event-key|YYYY-MM-DD" -> 1: the marks this browser has made
+  var counts = null;       // "event-key|YYYY-MM-DD" -> number going, once loaded
+  var sent = {}, want = {}, timers = {}, busy = {}, memDevice = null, loadedAt = 0, loading = false, ready = false;
+
+  // Forget marks for dates that are over, so the list kept on the device never grows.
+  (function(){
+    var cut = X.addDays(X.nzNow().d, -1), changed = false;
+    for (var k in mine) { var d = k.slice(k.lastIndexOf('|') + 1); if (!X.isoOk(d) || d < cut) { delete mine[k]; changed = true; } }
+    if (changed) saveMine();
+  })();
+
+  // The line beside the button: "for Thu 7 Jan" when the date isn't on the card already, then the
+  // count once there is one. Never "0 going".
+  function metaHtml(k, when, note){
+    if (note) return '<span class="wdg-err">' + esc(note) + '</span>';
+    var n = counts && counts[k], c = '';
+    if (n >= 1) c = (n >= HOT_MIN ? '<span class="wdg-hot">' + esc(tr('Hot')) + '</span>' : '') + '<b>' + esc(tr('{n} going', { n: n })) + '</b>';
+    return esc(when || '') + (when && c ? ' \u00b7 ' : '') + c;
+  }
+
+  // Called by renderEventCard(): the row for one event card, or '' when there is nothing to mark.
+  window.wdGoingRow = function(ev){
+    if (!ON || !ev) return '';
+    var d = X.occurrence(ev), key = d && X.eventKey(ev);
+    if (!key) return '';
+    var k = key + '|' + d, when = (d !== ev.date) ? tr('for {day}', { day: X.fmtDay(d) }) : '';
+    return '<div class="wdg-row" data-wdg="' + k + '">' +
+      '<button type="button" class="wdg-btn" data-wdg-btn aria-pressed="' + (mine[k] ? 'true' : 'false') + '" aria-label="' +
+        esc(tr("I'm going to {title}", { title: X.tcx(ev.title || '') })) + '">' + esc(tr("I'm going")) + '</button>' +
+      '<span class="wdg-n"' + (when ? ' data-when="' + esc(when) + '"' : '') + '>' + metaHtml(k, when) + '</span>' +
+    '</div>';
+  };
+
+  function paint(k, note){
+    var rows = document.querySelectorAll(k ? '[data-wdg="' + k + '"]' : '[data-wdg]');
+    for (var i = 0; i < rows.length; i++) {
+      var rk = rows[i].getAttribute('data-wdg'), b = rows[i].querySelector('[data-wdg-btn]'), n = rows[i].querySelector('.wdg-n');
+      var p = mine[rk] ? 'true' : 'false', html = n ? metaHtml(rk, n.getAttribute('data-when'), note) : '';
+      if (b && b.getAttribute('aria-pressed') !== p) b.setAttribute('aria-pressed', p);
+      if (n && n.innerHTML !== html) n.innerHTML = html;
+    }
+  }
+
+  function deviceId(){
+    var v = null;
+    try { v = store && store.getItem(DEV_KEY); } catch (e) {}
+    if (v && /^[A-Za-z0-9-]{16,64}$/.test(v)) return v;
+    if (memDevice) return memDevice;
+    try { v = crypto.randomUUID(); } catch (e) {
+      var a = new Uint8Array(16);
+      try { crypto.getRandomValues(a); } catch (e2) { for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256); }
+      v = Array.prototype.map.call(a, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+    }
+    memDevice = v;
+    try { if (store) store.setItem(DEV_KEY, v); } catch (e) {}
+    return v;
+  }
+  function fetchT(url, opts, ms){
+    var ctl = (typeof AbortController === 'function') ? new AbortController() : null, tm;
+    if (ctl) { opts.signal = ctl.signal; tm = setTimeout(function(){ ctl.abort(); }, ms); }
+    return fetch(url, opts).then(function(r){ clearTimeout(tm); return r; }, function(e){ clearTimeout(tm); throw e; });
+  }
+  function body(k, on){
+    var i = k.lastIndexOf('|');
+    return JSON.stringify({ site: SITE, event: k.slice(0, i), date: k.slice(i + 1), on: on, device: deviceId(), hp: '' });
+  }
+  function post(k, on){
+    return fetchT('/.netlify/functions/going', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: body(k, on) }, 9000)
+      .then(function(r){ if (r.status === 429) throw 'busy'; if (!r.ok) throw 'fail'; return r.json(); })
+      .then(function(j){ if (!j || !j.ok) throw 'fail'; return j.n; });
+  }
+
+  function toggle(k){
+    var on = !mine[k];
+    if (!(k in sent)) sent[k] = !on;     // before this tap, the database had what the device had
+    if (on) mine[k] = 1; else delete mine[k];
+    saveMine();
+    if (counts) counts[k] = Math.max(0, (counts[k] || 0) + (on ? 1 : -1));
+    want[k] = on;
+    paint(k);
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(function(){ delete timers[k]; flush(k); }, SEND_DELAY);
+    if (typeof wdTrack === 'function') { try { wdTrack('event_going', { item_slug: k.split('|')[0], going: on }); } catch (e) {} }
+  }
+  // Sends this browser's latest choice for one event date, once the taps have settled.
+  function flush(k){
+    if (busy[k]) return;
+    var target = !!want[k];
+    if (target === !!sent[k]) return;
+    busy[k] = true;
+    post(k, target).then(function(n){
+      busy[k] = false; sent[k] = target;
+      if (typeof n === 'number') {
+        if (!counts) counts = {};
+        counts[k] = Math.max(0, n + (!!want[k] === target ? 0 : (want[k] ? 1 : -1)));
+      }
+      paint(k);
+      if (!!want[k] !== target && !timers[k]) flush(k);
+    }, function(err){
+      busy[k] = false;
+      if (timers[k]) return;             // tapped again meanwhile: that tap's send decides
+      var back = !!sent[k], delta = (back ? 1 : 0) - (mine[k] ? 1 : 0);
+      want[k] = back;
+      if (back) mine[k] = 1; else delete mine[k];
+      saveMine();
+      if (counts && delta) counts[k] = Math.max(0, (counts[k] || 0) + delta);
+      var msg = err === 'busy' ? tr('Busy right now, try again soon') : tr("Couldn't save, try again");
+      paint(k, msg);
+      say(msg);
+      setTimeout(function(){ paint(k); }, 4000);
+    });
+  }
+  // One quiet status line for screen readers, so a failed tap is heard; counts arriving are not.
+  var live = null;
+  function say(msg){
+    if (!live) { live = document.createElement('div'); live.className = 'wdg-sr'; live.setAttribute('role', 'status'); document.body.appendChild(live); }
+    live.textContent = '';
+    setTimeout(function(){ live.textContent = msg; }, 50);
+  }
+
+  // Leaving the page with a tap not yet sent: send it on the way out.
+  function sendPending(){
+    for (var k in timers) {
+      clearTimeout(timers[k]); delete timers[k];
+      if (busy[k] || !!want[k] === !!sent[k]) continue;
+      var b = body(k, !!want[k]), ok = false;
+      try { ok = navigator.sendBeacon && navigator.sendBeacon('/.netlify/functions/going', new Blob([b], { type: 'application/json' })); } catch (e) {}
+      if (!ok) { try { fetch('/.netlify/functions/going', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: b, keepalive: true }).catch(function(){}); } catch (e) {} }
+      sent[k] = !!want[k];
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var b = ON && e.target && e.target.closest && e.target.closest('[data-wdg-btn]');
+    var row = b && b.closest('[data-wdg]');
+    if (!row) return;
+    e.preventDefault();
+    toggle(row.getAttribute('data-wdg'));
+  });
+  window.addEventListener('pagehide', sendPending);
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'hidden') sendPending();
+    else if (ready && Date.now() - loadedAt > 10 * 60 * 1000) loadCounts();
+  });
+
+  // Another tab on this site changed a mark: follow it here (that tab does the sending).
+  window.addEventListener('storage', function(e){
+    if (e.key !== MINE_KEY) return;
+    var fresh = readMine(), all = {}, k;
+    for (k in mine) all[k] = 1;
+    for (k in fresh) all[k] = 1;
+    for (k in all) {
+      var a = !!mine[k], b = !!fresh[k];
+      if (a === b) continue;
+      if (counts) counts[k] = Math.max(0, (counts[k] || 0) + (b ? 1 : -1));
+      sent[k] = b; want[k] = b; clearTimeout(timers[k]); delete timers[k];
+    }
+    mine = fresh;
+    paint();
+  });
+
+  function loadCounts(){
+    if (!ON || loading || typeof SUPABASE_URL === 'undefined' || typeof SUPABASE_KEY === 'undefined') return;
+    loading = true;
+    fetchT(SUPABASE_URL + '/rest/v1/rpc/going_counts?p_site=' + SITE,
+      { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } }, 9000)
+      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(rows){
+        if (!Array.isArray(rows)) return;
+        var c = {};
+        rows.forEach(function(r){ if (r && r.event_key && X.isoOk(r.on_date)) c[r.event_key + '|' + r.on_date] = Math.max(0, +r.n || 0); });
+        for (var k in want) if (!!want[k] !== !!sent[k]) c[k] = Math.max(0, (c[k] || 0) + (want[k] ? 1 : -1));
+        counts = c; loadedAt = Date.now();
+        paint();
+      })
+      .catch(function(){})
+      .then(function(){ loading = false; });
+  }
+  if (ON) document.addEventListener('venuedata-ready', function(){ ready = true; X.idle(loadCounts); });
+})();
+</script>
+<style id="wd-going-css">
+  /* "I'm going" row on event cards. Fixed height and a one-line count, so nothing moves when the
+     counts arrive after the page has loaded. Colours come from the look variables. */
+  .wdg-row { display:flex; align-items:center; gap:10px; margin-top:10px; min-height:40px; }
+  button.wdg-btn { flex:none; display:inline-flex; align-items:center; gap:6px; min-height:40px; margin:0; padding:0 15px;
+    border-radius:999px; border:1.5px solid var(--accent); background:var(--card, #fff); color:var(--accent);
+    font:inherit; font-size:13px; font-weight:700; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  @media (hover:hover) { .wdg-btn:hover { background:var(--accent-soft, #eef2f7); } }
+  .wdg-btn[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .wdg-btn[aria-pressed="true"]::before { content:"\2713"; font-weight:800; }
+  .wdg-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .wdg-n { flex:1; min-width:0; font-size:12px; line-height:16px; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .wdg-n b { font-weight:600; color:var(--ink); }
+  .wdg-sr { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .wdg-hot { display:inline-block; margin-right:6px; padding:2px 7px; border-radius:999px; background:#fde8d8; color:#9a3412;
+    font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; vertical-align:1px; }
+  .wdg-n .wdg-err { font-weight:600; color:#b91c1c; }
+</style>
 </head>
 <body>
 
@@ -1714,6 +2035,7 @@ function renderEventCard(ev) {
                 class="${ev.teamsheet_url ? "" : "ml-auto"} underline" style="color:var(--accent);">${t("source")}</a>`
           : ""}
       </div>
+      ${typeof wdGoingRow === "function" ? wdGoingRow(ev) : ""}
     </article>`;
 }
 

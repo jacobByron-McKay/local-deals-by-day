@@ -241,5 +241,12 @@
  "arts-centre": "艺术中心",
  "shopping-centre": "购物中心",
  "park": "公园",
- "other": "其他"
+ "other": "其他",
+ "I'm going": "我要去",
+ "I'm going to {title}": "我要去：{title}",
+ "{n} going": "{n} 人要去",
+ "Hot": "热门",
+ "for {day}": "{day}场",
+ "Couldn't save, try again": "保存失败，请重试",
+ "Busy right now, try again soon": "现在有点忙，请稍后再试"
 }
