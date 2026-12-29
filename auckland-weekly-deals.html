@@ -188,7 +188,7 @@ if (IS_ZH) document.addEventListener("click", function (e) {
     --today-border: #e6c65c;
   }
   /* Community Action cards */
-  .ca-card { background: var(--card); border: 1px solid #a7d3cf; }
+  .ca-card { background: var(--card); border: 1px solid var(--panel-edge); }
   .ca-flag {
     font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
     background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 999px;
@@ -1389,11 +1389,44 @@ window.WDX = window.WDX || (function(){
   .wds-toast.show { opacity:1; }
   .wd-plan-fab.show ~ .wds-toast { bottom:136px; }
 </style>
+
+<style id="ns-theme">
+/* North Shore look option 3: Cheltenham Summer */
+:root{--ink:#22262e;--ink-muted:#565d69;--paper:#fbf8f3;--card:#ffffff;--accent:#a5162d;--accent-soft:#f8eee0;--border:#e8e1d6;--card-edge:#cdc3b3;--today:#fff1d6;--today-border:#f0b429;--today-ink:#3d2a00;--panel:#e5f3f2;--panel-edge:#b0d7d5;--panel2:#fdf3e1;--panel2-edge:#ecd9ae;--banner-bg:#1d4536;--banner-ink:#f7efdc;--header-ink:#22262e;--header-muted:#3b4650;--header-edge:#1f7f80;--hbtn-bg:#a5162d;--hbtn-ink:#ffffff;--hghost-bg:#ffffff;--hghost-ink:#a5162d;--hghost-edge:#a5162d;--bar-bg:rgba(251,248,243,.95);--card-radius:14px;--food-bg:#fdeed3;--food-fg:#7a4e00;--drinks-bg:#dff0ef;--drinks-fg:#0f5557;--hh-bg:#fbe6e8;--hh-fg:#96182c;--ground:#35a3a3;--gh:22px;--sky1:#fff8ec;--sky2:#cbe9e8;--mark:circle(50%);}
+html{background:var(--paper)}
+.ns-banner{background:var(--banner-bg);color:var(--banner-ink)}
+.ns-header{position:relative;overflow:hidden;color:var(--header-ink);border-color:var(--header-edge);
+background:linear-gradient(var(--ground),var(--ground)) bottom/100% var(--gh) no-repeat,linear-gradient(180deg,var(--sky1),var(--sky2))}
+.ns-header .ns-inner{position:relative;z-index:1;padding-bottom:5rem}
+.ns-strip{position:absolute;right:0;bottom:0;width:max(1600px,100%);height:80px;pointer-events:none}
+.ns-sub{color:var(--header-muted)}
+.ns-btn{cursor:pointer;white-space:nowrap}
+.ns-btn-primary{background:var(--hbtn-bg);color:var(--hbtn-ink);border-color:var(--hbtn-bg)}
+.ns-btn-ghost{background:var(--hghost-bg);color:var(--hghost-ink);border-color:var(--hghost-edge)}
+.ns-btn:hover{filter:brightness(1.06)}
+.ns-btn:focus-visible,.filter-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#contactEmail{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 10px}
+@media (max-width:639px){.ns-strip{transform:scale(.7);transform-origin:right bottom}
+.ns-header{background-size:100% calc(var(--gh)*.7),auto}.ns-header .ns-inner{padding-bottom:3.7rem}}
+.filter-chip{background:var(--card);color:var(--ink)}
+.filter-chip[data-suburb].active{background:var(--accent);border-color:var(--accent);color:#fff}
+.wn-badge{background:var(--accent)}
+article.deal-card{border-radius:var(--card-radius);position:relative}
+.cat-food{background:var(--food-bg);color:var(--food-fg)}
+.cat-drinks{background:var(--drinks-bg);color:var(--drinks-fg)}
+.cat-happyhour{background:var(--hh-bg);color:var(--hh-fg)}
+/* Category stripe down the left edge of each card, drawn by the card's first badge in that
+   badge's own colour: no :has(), and no extra layer per card. */
+.deal-card .cat-badge:first-child::before{content:"";position:absolute;inset:-1px;border-radius:var(--card-radius);pointer-events:none;
+border-left:4px solid color-mix(in srgb,currentColor 50%,transparent)}
+.day-section h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.5em;background:var(--accent);clip-path:var(--mark)}
+.day-section.today{border-left-width:4px;border-radius:var(--card-radius)}
+</style>
 </head>
 <body>
 
 <!-- Info banner -->
-<div id="infoBanner" class="bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs text-center py-1.5 px-4">
+<div id="infoBanner" class="ns-banner text-xs text-center py-1.5 px-4">
   304 deals across 61 venues &middot; Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd &middot; Updated December 2026
 </div>
 
@@ -1401,7 +1434,7 @@ window.WDX = window.WDX || (function(){
      Content comes from the first live entry in COMMUNITY_ACTIONS, so it follows whatever is in
      that list rather than being hardcoded. Only shows for a matching suburb, and only until the
      visitor dismisses it. See renderCommunityActions() in the script below. -->
-<div id="communityNotice" class="border-b text-xs px-4 py-2" style="display:none;background:var(--accent-soft);border-color:#a7d3cf;color:var(--ink);">
+<div id="communityNotice" class="border-b text-xs px-4 py-2" style="display:none;background:var(--accent-soft);border-color:var(--panel-edge);color:var(--ink);">
   <div class="max-w-4xl mx-auto flex items-start gap-3">
     <span class="flex-1 leading-relaxed">
       <strong>Community action:</strong>
@@ -1415,12 +1448,13 @@ window.WDX = window.WDX || (function(){
 </div>
 
 <!-- Header -->
-<header class="border-b" style="border-color:var(--border);background:var(--card);">
-  <div class="max-w-4xl mx-auto px-4 py-5 flex items-start justify-between gap-4">
+<header class="ns-header border-b">
+  <svg class="ns-strip ns-m3" viewBox="0 0 1600 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false"><path fill="#6f9299" d="M1000 58C1085 56 1148 45 1187 38l9-1q5-5 11-5l6-3q4-2 8 0l6 3q6 0 11 5l9 1C1286 45 1348 56 1432 58z"/><path fill="#fff" d="M1338 60V46l-8 13zM1339.500 60V50l6 9z"/><path d="M1090 64h20M1262 67h26M1180 71h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path fill="#efdcab" d="M760 80C1000 74 1250 72 1600 69V80z"/><path fill="#857b6e" d="M1452 72V61h148v11z"/><path fill="#a59a8b" d="M1449 59h151v3h-151z"/><path d="M1454 66h146" stroke="#6b6257" stroke-width="1" stroke-dasharray="9 1.500"/><path fill="#d21f3c" d="M1468.7 75a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0M1490.7 77a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0M1438.7 76a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0M1514.7 75a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0"/><path d="M1566 60C1562 46 1548 40 1524 34M1558 45C1560 34 1566 28 1572 18M1546 40C1528 40 1508 36 1486 26M1566 52C1578 44 1590 40 1600 34" stroke="#4d362a" stroke-width="5" stroke-linecap="round" fill="none"/><path fill="#2e6142" d="M1463 24a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M1485 15a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M1508 20a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M1531 15a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M1552 16a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M1575 20a15 15 0 1 0 30 0a15 15 0 1 0 -30 0M1582 12a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M1498 32a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M1447 30a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M1562 30a12 12 0 1 0 24 0a12 12 0 1 0 -24 0M1528 30a10 10 0 1 0 20 0a10 10 0 1 0 -20 0"/><path fill="#3f7a52" d="M1466 20a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M1488 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M1511 16a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M1534 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M1555 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M1578 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M1585 8a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path fill="#d21f3c" d="M1470.4 16a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1466.6 30a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1471.4 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1491 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1488 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1488.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1524.6 21a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1523.6 17a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1511 27a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1540.4 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1539.6 20a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1535.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1562.6 16a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1566 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1569 14a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1586 28a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1582.4 25a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1593 11a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1590.4 17a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1590.6 13a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1585 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1501.6 31a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1514.4 25a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1508 37a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1453 27a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1456.6 29a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1461.4 29a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1564 33a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1573 37a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1566.4 28a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M1533 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M1530.6 25a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M1530.4 27a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0"/></svg>
+  <div class="ns-inner max-w-4xl mx-auto px-4 py-5 flex items-start justify-between gap-4">
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">Local Deals, by Day</h1>
-      <p class="text-sm mt-0.5" style="color:var(--ink-muted);">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd, all in one place.</p>
-      <p class="text-xs mt-1" style="color:var(--ink-muted);"><span id="dealCount">—</span> <span id="dealCountLabel">deals</span> &middot; updated weekly</p>
+      <p class="text-sm mt-0.5 ns-sub">Recurring specials and events across Devonport, Belmont, Takapuna, Hauraki, Milford &amp; Northcote Rd, all in one place.</p>
+      <p class="text-xs mt-1 ns-sub"><span id="dealCount">—</span> <span id="dealCountLabel">deals</span> &middot; updated weekly</p>
     </div>
     <!-- These buttons used to sit in a shrink-0 block that could not wrap, so on a phone the
          header could force the whole page wider than the screen. The page was then horizontally
@@ -1434,8 +1468,8 @@ window.WDX = window.WDX || (function(){
         <button type="button" data-lang-set="en" lang="en">EN</button>
         <button type="button" data-lang-set="zh" lang="zh-CN">中文</button>
       </div>
-      <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border" style="color:#fff;border-color:var(--accent);background:var(--accent);cursor:pointer;">&#128506; Map</button>
-      <button id="contactBtn" class="text-xs underline self-center" style="color:var(--accent);background:none;border:none;cursor:pointer;">Contact</button>
+      <button id="mapViewBtn" class="text-xs font-medium px-3 py-1 rounded-full border ns-btn ns-btn-primary">&#128506; Map</button>
+      <button id="contactBtn" class="text-xs font-medium px-3 py-1 rounded-full border ns-btn ns-btn-ghost">Contact</button>
       <div id="contactEmail" style="display:none;" class="text-xs mt-1" style="color:var(--ink-muted);">
         <a href="mailto:local.deals.by.day@gmail.com" style="color:var(--accent);">local.deals.by.day@gmail.com</a>
         &middot;
@@ -1490,8 +1524,8 @@ window.WDX = window.WDX || (function(){
      from the homepage is a section nobody finds. -->
 <div class="max-w-4xl mx-auto px-4 pt-4">
   <a href="/devonport-walking-tour/"
-     style="display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid #bcdedb;
-            background:linear-gradient(100deg,#e6f3f2,#fbf7ec);border-radius:12px;padding:12px 14px;color:var(--ink);">
+     style="display:flex;align-items:center;gap:12px;text-decoration:none;border:1px solid var(--panel-edge);
+            background:linear-gradient(100deg,var(--panel),var(--panel2));border-radius:12px;padding:12px 14px;color:var(--ink);">
     <span aria-hidden="true" style="font-size:22px;line-height:1;">&#128098;</span>
     <span style="flex:1;min-width:0;">
       <span style="display:block;font-weight:700;font-size:15px;">Free Devonport walking tour</span>
@@ -1509,7 +1543,7 @@ window.WDX = window.WDX || (function(){
 <div id="whatsNewBar" class="max-w-4xl mx-auto px-4 pt-4">
   <button id="whatsNewToggle" type="button" aria-expanded="false"
           class="w-full flex items-center justify-between gap-3 rounded-lg border px-4 py-2.5"
-          style="border-color:#a7d3cf;background:var(--accent-soft);color:var(--ink);cursor:pointer;">
+          style="border-color:var(--panel-edge);background:var(--accent-soft);color:var(--ink);cursor:pointer;">
     <span class="flex items-center gap-2 text-sm font-semibold">
       <span aria-hidden="true">&#128226;</span> What's new
       <span id="whatsNewBadge" class="wn-badge" style="display:none;">NEW</span>
@@ -1550,7 +1584,7 @@ window.WDX = window.WDX || (function(){
 </section>
 
 <!-- Sticky filter bar -->
-<div class="sticky top-0 z-20 border-b backdrop-blur" id="filterBar" style="border-color:var(--border);background:rgba(250,250,247,0.95);">
+<div class="sticky top-0 z-20 border-b backdrop-blur" id="filterBar" style="border-color:var(--border);background:var(--bar-bg);">
   <div class="max-w-4xl mx-auto px-4 py-3 space-y-2">
 
     <!-- Search bar -->
@@ -1563,7 +1597,7 @@ window.WDX = window.WDX || (function(){
     </div>
 
     <!-- Suburb selector — primary entry point (prominent, always visible) -->
-    <div class="rounded-lg border px-3 py-2.5" style="border-color:#a7f3d0;background:#ecfdf5;">
+    <div class="rounded-lg border px-3 py-2.5" style="border-color:var(--panel-edge);background:var(--panel);">
       <div class="flex items-center justify-between gap-2 mb-2">
         <span class="text-sm font-bold flex items-center gap-1.5" style="color:var(--ink);">
           <span>&#128205;</span> Select your suburb/s
@@ -1587,7 +1621,7 @@ window.WDX = window.WDX || (function(){
     </div>
 
     <!-- Seniors quick filter — one tap, always visible (seniors don't need to open More filters) -->
-    <div class="flex items-center gap-2 flex-wrap rounded-lg border px-3 py-2" style="border-color:#f0d9a8;background:#fffaf0;">
+    <div class="flex items-center gap-2 flex-wrap rounded-lg border px-3 py-2" style="border-color:var(--border);background:var(--card);">
       <button id="seniorsQuick" class="filter-chip px-3 py-1.5 rounded-full text-sm font-semibold border" style="border-color:var(--border);">Show senior discounts only</button>
       <button id="seniorsQuickClear" type="button" class="px-3 py-1.5 rounded-full text-sm border" style="display:none;border-color:var(--border);color:var(--ink-muted);background:var(--card);">&#x2715; Show all deals</button>
     </div>
@@ -1596,7 +1630,7 @@ window.WDX = window.WDX || (function(){
          events on a day without scrolling past every food deal. Deliberately sits ABOVE
          "More filters" so it is one tap away on mobile, rather than buried in the Category row
          (which only ever filtered deals, never events). -->
-    <div class="rounded-lg border px-3 py-2.5" style="border-color:#f0cdb4;background:#fdf3ec;">
+    <div class="rounded-lg border px-3 py-2.5" style="border-color:var(--panel2-edge);background:var(--panel2);">
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-sm font-bold flex items-center gap-1.5 shrink-0" style="color:var(--ink);">
           <span>&#128065;</span> Show
@@ -2280,7 +2314,7 @@ function render() {
         <div class="flex items-baseline gap-3 px-4 pt-4 pb-2">
           <h2 class="text-lg font-semibold">${t(day)}</h2>
           ${isToday ? `<span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded"
-                            style="background:var(--today-border);color:#6b4e00;">${t("Today")}</span>` : ""}
+                            style="background:var(--today-border);color:var(--today-ink);">${t("Today")}</span>` : ""}
           <span class="text-xs ml-auto" style="color:var(--ink-muted);">
             ${IS_ZH ? t(viewMode === "events" ? "{n} events" : "{n} deals", { n: totalItems }) : `${totalItems} ${viewMode === "events" ? "event" : "deal"}${totalItems === 1 ? "" : "s"}`}
           </span>
