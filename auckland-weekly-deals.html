@@ -686,7 +686,7 @@ window.WDX = window.WDX || (function(){
 // database in one small request once the page is up; if that fails the page carries on without
 // them. Writes go through /.netlify/functions/going, which keeps the secret key server-side.
 (function(){
-  var ON = true;                       // false switches the feature off
+  var ON = false;                      // false switches the feature off
   var SITE = 'nsh';               // this site's code in the database
   var HOT_MIN = 5;                     // "Hot" shows once this many people are going
   var MINE_KEY = 'wd_going_v1', DEV_KEY = 'wd_going_device';
