@@ -1835,8 +1835,21 @@ let DAILY_DEAL_KEYS   = new Set(); // populated after data load
 
 // ---------- CURRENT WEEK ----------
 // Compute Mon–Sun dates for the current week once on load.
+// NZ's date and time right now, whatever time zone the visitor's phone is on. For anyone in
+// New Zealand this is the same as new Date().
+let nzParts;
+function nzDate() {
+  const now = new Date();
+  try {
+    const p = {};
+    nzParts = nzParts || new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    nzParts.formatToParts(now).forEach(x => { p[x.type] = +x.value; });
+    if (p.year && p.month && p.day) return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+  } catch (e) {}
+  return now;
+}
 function computeWeekDates() {
-  const today = new Date();
+  const today = nzDate();
   const dow = today.getDay(); // 0=Sun
   const daysSinceMonday = dow === 0 ? 6 : dow - 1;
   return Array.from({ length: 7 }, (_, i) => {
@@ -1856,7 +1869,7 @@ const WEEK_DATES   = computeWeekDates();
 const WEEK_ISO_SET = new Set(WEEK_DATES.map(w => w.iso));
 const WEEK_START   = WEEK_DATES[0].iso;
 const TODAY_ISO    = (() => {
-  const t = new Date();
+  const t = nzDate();
   return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
 })();
 
@@ -1868,7 +1881,7 @@ function isActiveNow(record) {
 }
 
 function todayName() {
-  return new Date().toLocaleDateString("en-NZ", { weekday: "long" });
+  return nzDate().toLocaleDateString("en-NZ", { weekday: "long" });
 }
 
 // ---------- DATA LOAD ----------
@@ -3136,7 +3149,7 @@ loadData().then(() => {
     var opts = ['<option value="all">' + t('Every day') + '</option>'];
     DAYS.forEach(function(d){ opts.push('<option value="'+d+'">'+t(d)+'</option>'); });
     daySel.innerHTML = opts.join('');
-    daySel.value = new Date().toLocaleDateString('en-NZ', { weekday:'long' });
+    daySel.value = nzDate().toLocaleDateString('en-NZ', { weekday:'long' });
   }
   function dealsForVenueOnDay(name, day){ var out = []; (DEALS||[]).forEach(function(d){ if (d.venue !== name) return; if (day === 'all' || dealAppliesToDay(d, day)) out.push(d); }); return out; }
   function popupHtml(name, deals){
