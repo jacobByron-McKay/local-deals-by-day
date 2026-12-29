@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Header ---------- */
 .hdr { background: var(--card); border-bottom: 1px solid var(--border); }
-.hdr-in { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.hdr-in { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
 .hdr-txt { flex: 1; min-width: 0; }
 .hdr h1 { font-size: 20px; line-height: 1.2; }
 .hdr .sub { font-size: 13px; color: var(--ink-muted); margin: 2px 0 0; }
@@ -99,6 +99,13 @@ button { font: inherit; color: inherit; }
   padding: 2px 8px; border-radius: 999px; vertical-align: 2px; margin-right: 7px;
 }
 .hdr-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+/* Narrow phones: the buttons get their own row under the title, so the title has the
+   full width and never runs into the language switch. 480px and up keeps one row. */
+@media (max-width: 479px) {
+  .hdr-in { flex-wrap: wrap; }
+  .hdr-txt { flex-basis: 100%; }
+  .hdr-actions { justify-content: flex-start; }
+}
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   min-height: var(--tap); padding: 0 14px; border-radius: 999px;

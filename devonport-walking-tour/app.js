@@ -557,6 +557,8 @@
         photoImg(s.photo, 'thumb', '', true) +
         '</button></li>';
 
+      var closed = closedNote(s);
+      if (closed) out += '<li><p class="tip-row"><strong>' + esc(closed) + '</strong></p></li>';
       if (s.tip) out += '<li><p class="tip-row">' + esc(tc(s.tip)) + '</p></li>';
       return out;
     }).join('');
@@ -685,6 +687,15 @@
     var t = e.target.closest && e.target.closest('[data-pop]');
     if (t) openStop(t.dataset.pop);
   });
+
+  // Days a stop is shut that its weekly hours don't show. Each note goes by itself after
+  // `until`, NZ time. Add the wording to i18n/zh.json too.
+  var CLOSED_NOTES = { dulcie: { until: '2027-01-02', text: 'Shut on 1 and 2 January.' } };
+  function closedNote(s) {
+    var n = CLOSED_NOTES[s.slug];
+    if (!n || new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date()) > n.until) return '';
+    return t(n.text);
+  }
 
   /* ------------------------------------------------------------ stop detail */
   function hoursTable(s) {
@@ -827,6 +838,7 @@
       '<p class="mh-meta">' + esc(s.address || 'Devonport, Auckland') + '</p>' +
       '<div class="mh-stats">' + stats.join('') + '</div>' +
       openLine +
+      (closedNote(s) ? '<p class="tip-row" style="margin-top:12px;"><strong>' + esc(closedNote(s)) + '</strong></p>' : '') +
       reviewsBlock(s) +
       (s.writeup
         ? '<div class="sec-title">' + t('Why it is on the walk') + '</div>' +
